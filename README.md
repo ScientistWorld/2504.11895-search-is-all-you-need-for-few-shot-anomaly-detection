@@ -1,26 +1,105 @@
+# Overview
+
+- **Paper ID:** 2504.11895
+- **Title:** Search is All You Need for Few-shot Anomaly Detection
+- **Domain:** Computer Vision / Industrial Anomaly Detection
+- **TL;DR:** VisionAD uses frozen visual foundation features plus nearest-neighbor patch search to perform few-shot anomaly detection without training.
+
+## Short Summary
+
+The paper studies industrial anomaly detection when only one or a few normal support images are available. It argues that a training-free, vision-only nearest-neighbor search pipeline can beat more elaborate prompt-based or trained few-shot systems. The reproduction packages the official VisionAD implementation around MVTec-AD capsule 1-shot as the first core experiment, with the evaluator separated from the method code.
+
+## Key Results
+
+- On MVTec-AD 1-shot, the paper reports VisionAD mean image AUROC of 97.4 and image AUPR of 99.0.
+- On the capsule category under 1-shot evaluation, the paper reports VisionAD image AUROC of 95.4 compared with PatchCore at 67.8.
+- The reproduced environment starts with DINOv2-Reg ViT-Small for a cheaper smoke/core run while preserving the VisionAD computation.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Detect and localize visual anomalies in industrial inspection images when only a very small number of normal reference images are available for each object class. The task is few-shot anomaly detection: each test image must receive an image-level anomaly score and a pixel-level anomaly heatmap.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Industrial inspection systems often cannot collect many defect-free examples and may have no examples of defects before deployment. A useful solution should work with one or a few normal support images and avoid per-class retraining costs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system assigns higher image scores to defective images than to normal images, produces heatmaps that align with annotated defect masks, works under one-shot support, and preserves the few-shot/training-free constraints used by the benchmark.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+VisionAD shows that a plain visual nearest-neighbor search pipeline can outperform more complex few-shot anomaly-detection systems when paired with strong frozen visual foundation features and carefully chosen augmentations.
+
+## Approach
+
+The method extracts patch tokens from a frozen DINOv2-Reg ViT at several intermediate layers, fuses those layers by averaging their feature tokens, and builds a support memory from the few available normal images. The support memory is expanded with rotations and horizontal/vertical flips. For each query image, the method computes patch-wise cosine nearest-neighbor distances to the support memory, producing an anomaly map. It also evaluates pseudo multi-view variants of the query/support pair and sums the maps. The image anomaly score is the mean of the top 1% highest anomaly-map pixels.
+
+## Main Claims
+
+The primary claim is that this training-free visual search procedure achieves state-of-the-art few-shot anomaly detection on MVTec-AD, VisA, and Real-IAD. Secondary claims are that stronger visual foundation models, multi-layer feature fusion, support augmentation, pseudo multi-view scoring, and class-aware memory each contribute to the final performance.
+
+---
+
+# Evaluation
+
+## Metrics
+
+Image-level detection is measured with AUROC and average precision (reported as image AUPR). Pixel-level localization is measured with pixel AUROC and PRO, where PRO integrates per-region overlap over low false-positive rates. Higher is better for all four quality metrics.
+
+Constraint metrics track the support budget and training cost. `support_images` is the number of normal reference images provided for the class, and `training_steps` is the number of optimization steps used before evaluation. Lower is better for both constraints.
+
+## Baselines and Targets
+
+The reference benchmark records the paper's reported MVTec-AD 1-shot numbers for PatchCore and VisionAD on capsule and bottle. Capsule is the first core target because the paper reports a large image-level gap there; bottle adds a second independently downloadable category to check that the same evaluation pipeline covers another object class.
+
+## Evaluation Protocol
+
+Use the official MVTec-AD class layout. For each category experiment, select one normal training image as support with a fixed random seed, evaluate all test images for that category, resize prediction masks to 256x256 for pixel metrics, and compute scores from saved prediction artifacts. Evaluation code must not import from the method implementation.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 23m | **GPU**: 0.1h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 01:55] - none
+- Read the paper, identified VisionAD as a training-free DINOv2-Reg feature search method, and cloned the official implementation.
+- Added a runnable wrapper around the official DADE algorithm plus a separate evaluator for saved prediction artifacts.
+- Prepared MVTec-AD capsule 1-shot as the first core experiment and started downloading the required data/model resources.
+
+### [2026-05-29 02:14] - core_claim
+- GPU job `c2ec921e-904` ran the actual VisionAD/DADE training-free search pipeline end-to-end on MVTec-AD capsule 1-shot.
+- Reproduced capsule scores: image AUROC 91.90, image AUPR 98.21, pixel AUROC 97.06, PRO 91.15 with one support image and zero training steps.
+- The reproduction beats the paper's PatchCore capsule baseline on the primary image metric and localization metrics, supporting the central claim at reduced backbone scale.
+
+### [2026-05-29 02:23] - core_claim_plus
+- GPU job `b0a7e2fa-8b3` reran capsule and added MVTec-AD bottle under the same 1-shot, zero-training protocol.
+- Reproduced bottle scores: image AUROC 97.38, image AUPR 99.28, pixel AUROC 96.53, PRO 91.63 with one support image and zero training steps.
+- The reproduction now covers two real paper-reported MVTec-AD categories with saved artifacts and method-independent scoring.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

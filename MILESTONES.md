@@ -31,4 +31,4 @@
 - The reproduction now covers two real paper-reported MVTec-AD categories with saved artifacts and method-independent scoring.
 
 ## Stop Justification
-- Reproduction is packaged at `core_claim_plus`. Additional work would mainly broaden category coverage or scale the backbone.
+- Completed at milestone `core_claim_plus`.
