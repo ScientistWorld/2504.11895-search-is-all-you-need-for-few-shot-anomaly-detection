@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Iterable
 
 import numpy as np
+from PIL import Image
 from scipy.ndimage import binary_dilation
 from skimage import measure
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -20,6 +21,7 @@ WORKSPACE = Path(__file__).resolve().parents[2]
 SLICE = "train"
 DEFAULT_SCORES = f"scoring/scores_{SLICE}.json"
 DEFAULT_SPLIT_SEED = 250411895
+IMAGE_SUFFIXES = {".bmp", ".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--scores", default=DEFAULT_SCORES)
     parser.add_argument("--outputs-root", default="outputs")
     parser.add_argument("--reference", default="scoring/reference.json")
+    parser.add_argument("--data-root", default="data/downloads/mvtec_anomaly_detection")
     parser.add_argument("--split-seed", type=int, default=DEFAULT_SPLIT_SEED)
     return parser.parse_args()
 
@@ -167,17 +170,106 @@ def split_indices(labels: np.ndarray, split: str, seed: int, experiment: str) ->
     return np.sort(np.concatenate(selected))
 
 
-def evaluate_artifact(artifact: Artifact, split_seed: int) -> dict[str, float]:
-    data = np.load(artifact.predictions, allow_pickle=False)
-    image_labels = data["image_labels"].astype(np.uint8)
-    image_scores = data["image_scores"].astype(np.float32)
-    pixel_labels = data["pixel_labels"].astype(np.uint8)
-    pixel_scores = data["pixel_scores"].astype(np.float32)
+def image_path_to_str(value: object) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8")
+    return str(value)
 
-    indices = split_indices(image_labels, SLICE, split_seed, artifact.experiment)
+
+def canonical_test_images(category_root: Path) -> set[str]:
+    test_root = category_root / "test"
+    if not test_root.exists():
+        raise FileNotFoundError(f"missing MVTec test directory: {test_root}")
+    return {
+        path.relative_to(test_root).as_posix()
+        for path in sorted(test_root.glob("*/*"))
+        if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+    }
+
+
+def relative_test_image_path(image_path: Path, category_root: Path) -> str:
+    test_root = category_root / "test"
+    try:
+        return image_path.resolve().relative_to(test_root.resolve()).as_posix()
+    except ValueError:
+        if len(image_path.parts) < 2:
+            raise ValueError(f"image path must include defect type and file name: {image_path}") from None
+        return Path(image_path.parts[-2], image_path.name).as_posix()
+
+
+def load_mvtec_ground_truth(
+    image_paths: np.ndarray,
+    metadata: dict[str, object],
+    data_root: Path,
+    mask_shape: tuple[int, int],
+) -> tuple[np.ndarray, np.ndarray]:
+    """Load labels from MVTec files instead of trusting method-authored labels."""
+    category = metadata.get("category")
+    if not category:
+        raise ValueError("metadata must include an MVTec category")
+    category_root = data_root / str(category)
+    height, width = mask_shape
+    expected_images = canonical_test_images(category_root)
+    seen_images: list[str] = []
+
+    image_labels: list[int] = []
+    pixel_labels: list[np.ndarray] = []
+    for raw_path in image_paths:
+        image_path = Path(image_path_to_str(raw_path))
+        relative_image = relative_test_image_path(image_path, category_root)
+        if relative_image not in expected_images:
+            raise ValueError(f"prediction artifact references non-MVTec test image: {image_path}")
+        seen_images.append(relative_image)
+
+        defect_type = Path(relative_image).parent.name
+        if defect_type == "good":
+            image_labels.append(0)
+            pixel_labels.append(np.zeros((height, width), dtype=np.uint8))
+            continue
+
+        mask_path = category_root / "ground_truth" / defect_type / f"{Path(relative_image).stem}_mask.png"
+        if not mask_path.exists():
+            raise FileNotFoundError(f"missing MVTec ground-truth mask for {image_path}: {mask_path}")
+        with Image.open(mask_path) as mask_image:
+            mask = mask_image.convert("L").resize((width, height), Image.Resampling.NEAREST)
+            pixel_labels.append((np.asarray(mask) > 0).astype(np.uint8))
+        image_labels.append(1)
+
+    seen_set = set(seen_images)
+    if len(seen_images) != len(seen_set):
+        raise ValueError("prediction artifact contains duplicate MVTec test images")
+    if seen_set != expected_images:
+        missing = sorted(expected_images - seen_set)[:5]
+        extra = sorted(seen_set - expected_images)[:5]
+        raise ValueError(
+            "prediction artifact must cover each MVTec category test image exactly once; "
+            f"missing examples={missing}, extra examples={extra}"
+        )
+
+    return np.asarray(image_labels, dtype=np.uint8), np.stack(pixel_labels, axis=0)
+
+
+def evaluate_artifact(artifact: Artifact, split_seed: int, data_root: Path) -> dict[str, float]:
+    data = np.load(artifact.predictions, allow_pickle=False)
+    image_scores = data["image_scores"].astype(np.float32)
+    pixel_scores = data["pixel_scores"].astype(np.float32)
+    image_paths = data["image_paths"]
+
     with artifact.metadata.open() as f:
         metadata = json.load(f)
+    image_labels, pixel_labels = load_mvtec_ground_truth(
+        image_paths,
+        metadata,
+        data_root,
+        tuple(pixel_scores.shape[-2:]),
+    )
+    if len(image_labels) != len(image_scores) or len(pixel_labels) != len(pixel_scores):
+        raise ValueError(
+            f"prediction and ground-truth counts differ for {artifact.predictions}: "
+            f"{len(image_scores)} scores vs {len(image_labels)} labels"
+        )
 
+    indices = split_indices(image_labels, SLICE, split_seed, artifact.experiment)
     return {
         "image_auroc": float(roc_auc_score(image_labels[indices], image_scores[indices]) * 100.0),
         "image_aupr": float(average_precision_score(image_labels[indices], image_scores[indices]) * 100.0),
@@ -215,7 +307,8 @@ def main() -> None:
     else:
         artifacts = [explicit]
 
-    rows = [(artifact, evaluate_artifact(artifact, args.split_seed)) for artifact in artifacts]
+    data_root = (WORKSPACE / args.data_root).resolve()
+    rows = [(artifact, evaluate_artifact(artifact, args.split_seed, data_root)) for artifact in artifacts]
     scores_path = (WORKSPACE / args.scores).resolve()
     write_scores(scores_path, rows)
     print(json.dumps({artifact.experiment: {artifact.method: result} for artifact, result in rows}, indent=2))
