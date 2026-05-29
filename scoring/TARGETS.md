@@ -8,8 +8,8 @@ The benchmark evaluates one-shot industrial anomaly detection on all 15 MVTec-AD
 
 For each category:
 
-- **Primary metric:** `image_auroc` (higher is better)
-- **Secondary quality metrics:** `image_aupr`, `pixel_auroc`, `pixel_pro` (higher is better)
+- **Primary metric:** `pixel_pro` (higher is better)
+- **Secondary quality metrics:** `image_auroc`, `image_aupr`, `pixel_auroc` (higher is better)
 - **Constraint metrics:** `support_images`, `training_steps` (lower is better)
 - **How to run:** generate prediction artifacts under `outputs/visionad_mvtec_<category>_1shot/`, then run `bash scripts/evaluate.sh --predictions outputs/visionad_mvtec_<category>_1shot/predictions.npz --metadata outputs/visionad_mvtec_<category>_1shot/metadata.json --experiment mvtec_<category>_1shot`
 
