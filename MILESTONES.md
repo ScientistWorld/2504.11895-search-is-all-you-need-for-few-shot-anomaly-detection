@@ -15,4 +15,4 @@
 - Prepared the next all-category MVTec-AD 1-shot expansion by downloading the full dataset archive and extending the reference table to all 15 categories.
 
 ## Stop Justification
-- Stopping at `core_claim_plus` because the full MVTec-AD 1-shot category suite is reproduced with the paper's actual method and reusable environment. Higher milestones would require additional paper axes not yet packaged here: VisA, Real-IAD, multi-shot, one-for-all, or ViT-Large runs.
+- Completed at milestone `core_claim_plus`.
