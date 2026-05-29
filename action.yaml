@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
-test: true
-milestone: core_claim
-notes: "Regenerate capsule and bottle VisionAD artifacts after fixing support metadata provenance, then re-run evaluation and validation."
+test: false
+milestone: core_claim_plus
+notes: "Continuation audit fixed support metadata provenance, regenerated capsule and bottle VisionAD artifacts in job 51f04aca-1a5, and validation passes."

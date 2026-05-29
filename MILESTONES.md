@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -20,5 +20,9 @@
 - Continued from a reset audit starting at `core_claim`.
 - Found and fixed support metadata provenance so saved metadata records the same seeded one-shot support indices used by the method.
 
+### [2026-05-29 02:41] - core_claim_plus
+- Job `51f04aca-1a5` regenerated capsule and bottle prediction artifacts after the support metadata fix.
+- Validation passed with capsule image AUROC 95.01 and bottle image AUROC 99.92 under one-shot, zero-training VisionAD.
+
 ## Stop Justification
-- Pending regenerated artifacts after the support-metadata audit fix.
+- Completed at milestone `core_claim_plus`. The audited environment packages the actual VisionAD method, reusable evaluation, two real MVTec-AD category targets, regenerated scores, and validated scoring metadata.
