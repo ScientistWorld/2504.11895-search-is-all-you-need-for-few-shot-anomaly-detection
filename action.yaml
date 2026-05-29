@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run VisionAD on all 15 MVTec-AD 1-shot categories using the full downloaded archive, then evaluate saved artifacts into scores.json."
+notes: "Audit restored core_claim_plus; submit the prepared VisionAD run on all 15 MVTec-AD 1-shot categories and evaluate saved artifacts into scores.json."
