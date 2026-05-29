@@ -13,8 +13,8 @@
 # Estimated disk usage after extraction: about 11 GB including archives
 #
 # This script is workspace-local and self-contained. It writes fetched
-# resources under data/downloads/ or ignored method weight paths so a fresh
-# clone can reproduce the benchmark without any pre-placed local caches.
+# resources under data/downloads/ so a fresh clone can reproduce the
+# benchmark without any pre-placed local caches.
 
 set -euo pipefail
 
@@ -22,7 +22,7 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads/mvtec
 mkdir -p data/downloads/mvtec_anomaly_detection
-mkdir -p method/VisionAD/Dinomaly/backbones/weights
+mkdir -p data/downloads/visionad_weights
 
 mvtec_archive=data/downloads/mvtec/mvtec_anomaly_detection.tar.xz
 if [ ! -f "$mvtec_archive" ]; then
@@ -42,8 +42,9 @@ if [ "$missing_mvtec" -eq 1 ]; then
     tar --skip-old-files -xJf "$mvtec_archive" -C data/downloads/mvtec_anomaly_detection
 fi
 
-if [ ! -f method/VisionAD/Dinomaly/backbones/weights/dinov2_vits14_reg4_pretrain.pth ]; then
+dinov2_weight=data/downloads/visionad_weights/dinov2_vits14_reg4_pretrain.pth
+if [ ! -f "$dinov2_weight" ]; then
     curl -L --fail -C - \
-        -o method/VisionAD/Dinomaly/backbones/weights/dinov2_vits14_reg4_pretrain.pth \
+        -o "$dinov2_weight" \
         https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_reg4_pretrain.pth
 fi

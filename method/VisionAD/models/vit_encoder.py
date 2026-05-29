@@ -12,7 +12,9 @@ import os
 from models import models_synclr, models_clip
 _logger = logging.getLogger(__name__)
 
-_WEIGHTS_DIR = "./Dinomaly/backbones/weights"
+_WEIGHTS_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "../../..", "data", "downloads", "visionad_weights")
+)
 os.makedirs(_WEIGHTS_DIR, exist_ok=True)
 
 
