@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: evaluators now derive MVTec labels/masks from dataset files, validate exact category test-set coverage, test scoring no longer depends on train score output, and reference metrics include descriptions. Notes: see DESIGN_NOTES.md."
+notes: "CPU post-hoc run of evaluate_train.sh and evaluate_test.sh over existing outputs to populate split scores."
