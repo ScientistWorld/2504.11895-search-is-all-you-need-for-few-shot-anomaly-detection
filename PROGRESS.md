@@ -15,6 +15,7 @@
 - Downloaded and extracted the full MVTec-AD archive from a verified Hugging Face mirror for the next all-category reproduction job.
 - Completed the all-category MVTec-AD 1-shot reproduction job `2c195dbf-e2b`; all 15 categories produced saved prediction artifacts and `scoring/scores.json` entries.
 - Re-ran `python validate.py --compare` after the all-category job; validation passes, including method/eval separation and saved-artifact scoring checks.
+- Hardened the default evaluator so it reconstructs MVTec image labels and pixel masks from dataset files and enforces one prediction per test image instead of trusting method-authored labels in `predictions.npz`.
 
 ## Results
 
@@ -44,6 +45,7 @@ Final validation after job `2c195dbf-e2b`: `python validate.py --compare` passes
 
 - Optional: run the larger ViT-Large backbone as a separate resource-scaled experiment if more GPU budget is assigned.
 - Optional: add VisA, Real-IAD, multi-shot, or one-for-all experiments from the paper for higher milestones.
+- Pending CPU test job: re-score the existing all-category prediction artifacts with the hardened evaluator and rerun `python validate.py --compare`.
 
 ## Issues
 
@@ -56,6 +58,7 @@ Final validation after job `2c195dbf-e2b`: `python validate.py --compare` passes
 - Retry job `b0a7e2fa-8b3` confirmed the argument-forwarding fix and completed both category evaluations.
 - The paper text, tables, and official code differ on the default backbone/layer selection. The wrapper preserves the official DADE computation and exposes backbone/layers as parameters.
 - The all-category ViT-Small run closely matches the paper's image AUPR and remains within a few points on image/pixel AUROC, but PRO is lower on several categories. This is documented as a scale/evaluation-detail gap, not a failure of the core claim.
+- Continuation audit found that the default evaluator trusted labels and masks stored in method output artifacts. `eval/evaluate_predictions.py` now loads MVTec labels/masks independently from `data/downloads/mvtec_anomaly_detection`; the next CPU job validates that the existing artifacts still score correctly under this stricter evaluator.
 
 ## Deviations from Paper
 

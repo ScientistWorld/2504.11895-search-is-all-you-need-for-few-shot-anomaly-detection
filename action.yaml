@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# CPU validation job for the hardened evaluator.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification complete: core_claim_plus is justified, docs were cleaned for method-agnostic gym use, download URLs were verified, and validate.py passes."
+notes: "Re-score existing all-category MVTec-AD 1-shot artifacts with the hardened default evaluator that loads labels/masks from dataset files, then run validate.py --compare."

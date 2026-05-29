@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-05-29 03:33] - core_claim_plus
+- Hardened the default evaluator to load MVTec labels and masks from dataset files, verify full test-image coverage, and derive the support-image count from recorded support paths.
+- Submitted a CPU validation job to re-score the existing all-category MVTec-AD 1-shot artifacts with the stricter evaluator before final sign-off.
+
 ### [2026-05-29 03:00] - core_claim_plus
 - Completed job `2c195dbf-e2b`, running the official VisionAD/DADE inference pipeline across all 15 MVTec-AD 1-shot categories.
 - Validation passes on saved prediction artifacts for all categories; reproduced mean image AUROC/AUPR/pixel AUROC/PRO are 96.23/98.29/95.58/88.10 versus paper per-category means of 97.35/98.29/96.42/92.48.
