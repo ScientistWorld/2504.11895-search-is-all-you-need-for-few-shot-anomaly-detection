@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic stratified MVTec image split; 90 train metrics, 90 test metrics; primary pixel_pro mean train 83.67 vs test 82.98 (-0.70), with complete method/experiment coverage."
+notes: "Moved the DINOv2 weight fetch and loader path to data/downloads/visionad_weights and verified packaging checks."
