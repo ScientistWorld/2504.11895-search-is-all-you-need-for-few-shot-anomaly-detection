@@ -3,14 +3,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PREDICTIONS="${1:-outputs/visionad_mvtec_capsule_1shot/predictions.npz}"
-METADATA="${2:-outputs/visionad_mvtec_capsule_1shot/metadata.json}"
-EXPERIMENT="${3:-mvtec_capsule_1shot}"
-METHOD="${4:-visionad}"
+if [ "$#" -eq 0 ]; then
+    set -- \
+        --predictions outputs/visionad_mvtec_capsule_1shot/predictions.npz \
+        --metadata outputs/visionad_mvtec_capsule_1shot/metadata.json \
+        --experiment mvtec_capsule_1shot \
+        --method visionad \
+        --scores scoring/scores.json
+fi
 
-python -m eval.evaluate_predictions \
-    --predictions "$PREDICTIONS" \
-    --metadata "$METADATA" \
-    --experiment "$EXPERIMENT" \
-    --method "$METHOD" \
-    --scores scoring/scores.json
+python -m eval.evaluate_predictions "$@"

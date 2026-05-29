@@ -30,6 +30,7 @@ GPU job `c2ec921e-904` completed successfully in about one minute and wrote `out
 
 - Historical MyDrive links guessed from old paths returned 404. The current MVTec download page provided a verified capsule URL.
 - The initial job emitted harmless warnings from albumentations version checks and disabled xFormers; no runtime failure occurred.
+- Expansion job `12d14a48-6fe` failed after writing capsule predictions because `scripts/evaluate.sh` treated option flags as positional arguments. The wrapper now forwards CLI flags directly to `eval.evaluate_predictions`.
 - The paper text, tables, and official code differ on the default backbone/layer selection. The wrapper preserves the official DADE computation and exposes backbone/layers as parameters.
 
 ## Deviations from Paper
