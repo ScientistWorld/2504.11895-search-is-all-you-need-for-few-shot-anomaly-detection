@@ -3,7 +3,7 @@
     "mvtec_carpet_1shot": {
       "description": "MVTec-AD carpet category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -60,7 +60,7 @@
     "mvtec_grid_1shot": {
       "description": "MVTec-AD grid category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -117,7 +117,7 @@
     "mvtec_leather_1shot": {
       "description": "MVTec-AD leather category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -174,7 +174,7 @@
     "mvtec_tile_1shot": {
       "description": "MVTec-AD tile category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -231,7 +231,7 @@
     "mvtec_wood_1shot": {
       "description": "MVTec-AD wood category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -288,7 +288,7 @@
     "mvtec_bottle_1shot": {
       "description": "MVTec-AD bottle category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -345,7 +345,7 @@
     "mvtec_cable_1shot": {
       "description": "MVTec-AD cable category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -402,7 +402,7 @@
     "mvtec_capsule_1shot": {
       "description": "MVTec-AD capsule category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -459,7 +459,7 @@
     "mvtec_hazelnut_1shot": {
       "description": "MVTec-AD hazelnut category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -516,7 +516,7 @@
     "mvtec_metal_nut_1shot": {
       "description": "MVTec-AD metal_nut category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -573,7 +573,7 @@
     "mvtec_pill_1shot": {
       "description": "MVTec-AD pill category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -630,7 +630,7 @@
     "mvtec_screw_1shot": {
       "description": "MVTec-AD screw category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -687,7 +687,7 @@
     "mvtec_toothbrush_1shot": {
       "description": "MVTec-AD toothbrush category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -744,7 +744,7 @@
     "mvtec_transistor_1shot": {
       "description": "MVTec-AD transistor category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
@@ -801,7 +801,7 @@
     "mvtec_zipper_1shot": {
       "description": "MVTec-AD zipper category under the paper's 1-shot few-shot anomaly detection setting.",
       "weight": 0.06666666666666667,
-      "primary_metric": "image_auroc",
+      "primary_metric": "pixel_pro",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,

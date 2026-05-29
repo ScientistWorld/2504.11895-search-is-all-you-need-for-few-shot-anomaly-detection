@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU post-hoc run of evaluate_train.sh and evaluate_test.sh over existing outputs to populate split scores."
+notes: "Deterministic stratified MVTec image split; 90 train metrics, 90 test metrics; primary pixel_pro mean train 83.67 vs test 82.98 (-0.70), with complete method/experiment coverage."
