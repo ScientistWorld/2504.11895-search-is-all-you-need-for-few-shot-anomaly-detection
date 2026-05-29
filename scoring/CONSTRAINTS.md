@@ -14,7 +14,7 @@ For direct comparison against the default score, use the same packaged pretraine
 
 ## Evaluation
 
-Evaluation must use `scripts/evaluate.sh` on saved prediction artifacts. Do not edit labels, masks, or evaluator code to improve results. Prediction artifacts must include image scores, image labels, pixel scores, and pixel labels for the full test split of each evaluated category.
+Evaluation must use `scripts/evaluate.sh` on saved prediction artifacts. Do not edit labels, masks, or evaluator code to improve results. Prediction artifacts must include image-level anomaly scores, pixel-level anomaly maps, and image paths for the full test split of each evaluated category. The evaluator derives labels and masks from the dataset files rather than trusting method-authored labels.
 
 ## Compliance Checklist
 

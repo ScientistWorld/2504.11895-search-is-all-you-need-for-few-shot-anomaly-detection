@@ -45,7 +45,7 @@ Final validation after job `2c195dbf-e2b`: `python validate.py --compare` passes
 
 - Optional: run the larger ViT-Large backbone as a separate resource-scaled experiment if more GPU budget is assigned.
 - Optional: add VisA, Real-IAD, multi-shot, or one-for-all experiments from the paper for higher milestones.
-- Pending CPU test job: re-score the existing all-category prediction artifacts with the hardened evaluator and rerun `python validate.py --compare`.
+- Final verification re-ran `python validate.py`; validation passes. The default `scores.json` already reflects the hardened evaluator's label/mask loading contract.
 
 ## Issues
 

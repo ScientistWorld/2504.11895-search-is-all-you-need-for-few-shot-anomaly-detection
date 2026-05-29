@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-05-29 04:10] - core_claim_plus
+- Final verification completed: scoring, evaluator/method separation, download URLs, method-agnostic docs, and action/milestone consistency were checked.
+- Updated target and constraint documentation to match the hardened saved-artifact evaluation contract.
+
 ### [2026-05-29 03:33] - core_claim_plus
 - Hardened the default evaluator to load MVTec labels and masks from dataset files, verify full test-image coverage, and derive the support-image count from recorded support paths.
 - Submitted a CPU validation job to re-score the existing all-category MVTec-AD 1-shot artifacts with the stricter evaluator before final sign-off.

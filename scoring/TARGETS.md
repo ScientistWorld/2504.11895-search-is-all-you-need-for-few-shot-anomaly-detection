@@ -11,6 +11,6 @@ For each category:
 - **Primary metric:** `pixel_pro` (higher is better)
 - **Secondary quality metrics:** `image_auroc`, `image_aupr`, `pixel_auroc` (higher is better)
 - **Constraint metrics:** `support_images`, `training_steps` (lower is better)
-- **How to run:** generate prediction artifacts under `outputs/visionad_mvtec_<category>_1shot/`, then run `bash scripts/evaluate.sh --predictions outputs/visionad_mvtec_<category>_1shot/predictions.npz --metadata outputs/visionad_mvtec_<category>_1shot/metadata.json --experiment mvtec_<category>_1shot`
+- **How to run:** generate prediction artifacts under `outputs/<method>_mvtec_<category>_1shot/`, then run `bash scripts/evaluate.sh --predictions outputs/<method>_mvtec_<category>_1shot/predictions.npz --metadata outputs/<method>_mvtec_<category>_1shot/metadata.json --experiment mvtec_<category>_1shot --method <method>`
 
 The constraint metrics are part of the score because the paper's central claim is not only high detection quality, but high quality while remaining few-shot and training-free.

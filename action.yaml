@@ -1,6 +1,4 @@
-# CPU validation job for the hardened evaluator.
-action: submit
-gpus: 0
-test: true
+# Final verification complete.
+action: done
 milestone: core_claim_plus
-notes: "Re-score existing all-category MVTec-AD 1-shot artifacts with the hardened default evaluator that loads labels/masks from dataset files, then run validate.py --compare."
+notes: "Verified the core_claim_plus gym: scoring, downloads, evaluator separation, docs, and saved results are ready; only uneditable system-mounted root artifacts remain outside the benchmark code."
