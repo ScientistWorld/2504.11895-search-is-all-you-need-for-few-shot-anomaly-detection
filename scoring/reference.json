@@ -2,7 +2,7 @@
   "experiments": {
     "mvtec_capsule_1shot": {
       "description": "MVTec-AD capsule category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 1.0,
+      "weight": 0.5,
       "primary_metric": "image_auroc",
       "metrics": {
         "image_auroc": {"higher_is_better": true, "coefficient": 1.0},
@@ -28,6 +28,39 @@
           "image_aupr": 99.0,
           "pixel_auroc": 97.5,
           "pixel_pro": 96.2,
+          "support_images": 1,
+          "training_steps": 0
+        }
+      }
+    },
+    "mvtec_bottle_1shot": {
+      "description": "MVTec-AD bottle category under the paper's 1-shot few-shot anomaly detection setting.",
+      "weight": 0.5,
+      "primary_metric": "image_auroc",
+      "metrics": {
+        "image_auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "image_aupr": {"higher_is_better": true, "coefficient": 0.5},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 0.4},
+        "pixel_pro": {"higher_is_better": true, "coefficient": 0.4},
+        "support_images": {"higher_is_better": false, "coefficient": -0.2},
+        "training_steps": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "patchcore": {
+          "type": "baseline",
+          "image_auroc": 99.4,
+          "image_aupr": 99.8,
+          "pixel_auroc": 97.9,
+          "pixel_pro": 93.5,
+          "support_images": 1,
+          "training_steps": 0
+        },
+        "visionad": {
+          "type": "proposed",
+          "image_auroc": 97.3,
+          "image_aupr": 88.3,
+          "pixel_auroc": 96.6,
+          "pixel_pro": 93.3,
           "support_images": 1,
           "training_steps": 0
         }

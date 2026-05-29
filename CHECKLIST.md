@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — reproduced numbers
+- [x] `scoring/scores.json` — reproduced numbers for capsule
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -31,11 +31,12 @@
 
 ## Data
 - [x] Dataset acquired for capsule core experiment
+- [x] Dataset acquired for bottle expansion experiment
 - [x] Pretrained DINOv2-Reg ViT-Small model downloaded
 
 ## Milestones
-- [ ] `method_runs`
-- [ ] `core_claim`
+- [x] `method_runs`
+- [x] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`

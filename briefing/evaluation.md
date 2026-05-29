@@ -8,8 +8,8 @@ Constraint metrics track the support budget and training cost. `support_images` 
 
 ## Baselines and Targets
 
-The reference benchmark records the paper's reported MVTec-AD capsule 1-shot numbers for PatchCore and VisionAD. Capsule is used as the first reproducible target because the paper reports a large image-level gap there and the class can be downloaded independently from MVTec.
+The reference benchmark records the paper's reported MVTec-AD 1-shot numbers for PatchCore and VisionAD on capsule and bottle. Capsule is the first core target because the paper reports a large image-level gap there; bottle adds a second independently downloadable category to check that the same evaluation pipeline covers another object class.
 
 ## Evaluation Protocol
 
-Use the official MVTec-AD class layout. For the capsule experiment, select one normal training image as support with a fixed random seed, evaluate all capsule test images, resize prediction masks to 256x256 for pixel metrics, and compute scores from saved prediction artifacts. Evaluation code must not import from the method implementation.
+Use the official MVTec-AD class layout. For each category experiment, select one normal training image as support with a fixed random seed, evaluate all test images for that category, resize prediction masks to 256x256 for pixel metrics, and compute scores from saved prediction artifacts. Evaluation code must not import from the method implementation.

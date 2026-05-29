@@ -62,7 +62,7 @@ def compute_pro(masks: np.ndarray, scores: np.ndarray, max_fpr: float = 0.3, num
     order = np.argsort(fprs)
     fprs_arr = np.asarray(fprs)[order]
     pros_arr = np.asarray(pros)[order]
-    return float(np.trapz(pros_arr, fprs_arr) / max_fpr)
+    return float(np.trapezoid(pros_arr, fprs_arr) / max_fpr)
 
 
 def parse_args() -> argparse.Namespace:
