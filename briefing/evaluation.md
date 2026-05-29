@@ -8,7 +8,7 @@ Constraint metrics track the support budget and training cost. `support_images` 
 
 ## Baselines and Targets
 
-The reference benchmark records the paper's reported MVTec-AD 1-shot numbers for PatchCore and VisionAD on capsule and bottle. Capsule is the first core target because the paper reports a large image-level gap there; bottle adds a second independently downloadable category to check that the same evaluation pipeline covers another object class.
+The reference benchmark records the paper-reported MVTec-AD 1-shot numbers for the prior baseline and the proposed system on all 15 categories. Reproduced scores are organized per category so future methods can be compared under the same one-support-image budget and the same test splits.
 
 ## Evaluation Protocol
 

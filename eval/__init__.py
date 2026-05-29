@@ -1,1 +1,1 @@
-"""Evaluation package for VisionAD reproduction artifacts."""
+"""Evaluation package for anomaly-detection prediction artifacts."""

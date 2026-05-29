@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "VisionAD core_claim_plus reproduction is complete: official DADE/VisionAD run across all 15 MVTec-AD 1-shot categories, packaged scripts validate, and scripts/run.sh now calls the end-to-end reproduce path."
+notes: "Final verification complete: core_claim_plus is justified, docs were cleaned for method-agnostic gym use, download URLs were verified, and validate.py passes."
