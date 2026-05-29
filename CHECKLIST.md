@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json` — reproduced numbers for capsule
+- [x] `scoring/scores.json` — reproduced numbers for capsule and bottle
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -37,7 +37,7 @@
 ## Milestones
 - [x] `method_runs`
 - [x] `core_claim`
-- [ ] `core_claim_plus`
+- [x] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

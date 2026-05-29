@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -25,5 +25,10 @@
 - Reproduced capsule scores: image AUROC 91.90, image AUPR 98.21, pixel AUROC 97.06, PRO 91.15 with one support image and zero training steps.
 - The reproduction beats the paper's PatchCore capsule baseline on the primary image metric and localization metrics, supporting the central claim at reduced backbone scale.
 
+### [2026-05-29 02:23] - core_claim_plus
+- GPU job `b0a7e2fa-8b3` reran capsule and added MVTec-AD bottle under the same 1-shot, zero-training protocol.
+- Reproduced bottle scores: image AUROC 97.38, image AUPR 99.28, pixel AUROC 96.53, PRO 91.63 with one support image and zero training steps.
+- The reproduction now covers two real paper-reported MVTec-AD categories with saved artifacts and method-independent scoring.
+
 ## Stop Justification
-- Not stopped. Next action expands to a second MVTec-AD category for `core_claim_plus`.
+- Reproduction is packaged at `core_claim_plus`. Additional work would mainly broaden category coverage or scale the backbone.
