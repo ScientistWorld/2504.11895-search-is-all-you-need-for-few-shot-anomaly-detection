@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "mvtec_capsule_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 91.90267251695255,
+          "image_aupr": 98.20743567065622,
+          "pixel_auroc": 97.06006655663035,
+          "pixel_pro": 91.15095415042326,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_bottle_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 97.38095238095238,
+          "image_aupr": 99.2808848534674,
+          "pixel_auroc": 96.52945810065904,
+          "pixel_pro": 91.62881459955824,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    }
+  }
+}
