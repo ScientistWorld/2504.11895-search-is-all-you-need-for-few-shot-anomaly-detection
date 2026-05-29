@@ -59,7 +59,7 @@ Constraint metrics track the support budget and training cost. `support_images` 
 
 ## Baselines and Targets
 
-The reference benchmark records the paper's reported MVTec-AD 1-shot numbers for PatchCore and VisionAD on capsule and bottle. Capsule is the first core target because the paper reports a large image-level gap there; bottle adds a second independently downloadable category to check that the same evaluation pipeline covers another object class.
+The reference benchmark records the paper-reported MVTec-AD 1-shot numbers for the prior baseline and the proposed system on all 15 categories. Reproduced scores are organized per category so future methods can be compared under the same one-support-image budget and the same test splits.
 
 ## Evaluation Protocol
 
@@ -207,6 +207,26 @@ Use the official MVTec-AD class layout. For each category experiment, select one
 ### Iteration 7: gpt-5.5 (packager)
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 7 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 03:00] - core_claim_plus
+- Completed job `2c195dbf-e2b`, running the official VisionAD/DADE inference pipeline across all 15 MVTec-AD 1-shot categories.
+- Validation passes on saved prediction artifacts for all categories; reproduced mean image AUROC/AUPR/pixel AUROC/PRO are 96.23/98.29/95.58/88.10 versus paper per-category means of 97.35/98.29/96.42/92.48.
+- The milestone remains `core_claim_plus`: the core training-free few-shot search claim is reproduced beyond the minimum on the full MVTec-AD category set, while VisA, Real-IAD, multi-shot, and larger-backbone experiments remain unrun.
+
+### [2026-05-29 02:42] - core_claim_plus
+- The official VisionAD/DADE algorithm runs end-to-end on real MVTec-AD data with a frozen DINOv2-Reg ViT backbone, support augmentation, pseudo-view fusion, nearest-neighbor patch scoring, and top-pixel image scoring.
+- Completed capsule and bottle 1-shot evaluations from saved artifacts; reproduced capsule near the paper's image-level result and broadened the core claim to a second MVTec object category.
+- Prepared the next all-category MVTec-AD 1-shot expansion by downloading the full dataset archive and extending the reference table to all 15 categories.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
 - **Jobs**: 7 total (5 completed, 1 failed)
 
 <details>
