@@ -25,4 +25,4 @@
 - Validation passed with capsule image AUROC 95.01 and bottle image AUROC 99.92 under one-shot, zero-training VisionAD.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The audited environment packages the actual VisionAD method, reusable evaluation, two real MVTec-AD category targets, regenerated scores, and validated scoring metadata.
+- Completed at milestone `core_claim_plus`.
