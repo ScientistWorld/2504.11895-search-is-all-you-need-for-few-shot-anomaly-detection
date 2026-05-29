@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json` — reproduced numbers for capsule and bottle
+- [x] `scoring/scores.json` — reproduced numbers for all 15 MVTec-AD 1-shot categories
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
