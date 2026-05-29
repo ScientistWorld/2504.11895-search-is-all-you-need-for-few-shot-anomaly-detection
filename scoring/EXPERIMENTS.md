@@ -1,9 +1,9 @@
 # Experiment Overview
 
-## mvtec_capsule_1shot
+## MVTec-AD 1-Shot Category Suite
 
-This experiment tests the central few-shot industrial inspection claim on one real MVTec-AD object category. A method receives a single normal capsule reference image and is evaluated on the full capsule test split for both image-level anomaly detection and pixel-level defect localization. The experiment also records the support budget and training-step count so that improvements cannot come from using more labeled data or adding a training phase.
+This suite tests few-shot industrial inspection on each of the 15 MVTec-AD categories: carpet, grid, leather, tile, wood, bottle, cable, capsule, hazelnut, metal_nut, pill, screw, toothbrush, transistor, and zipper. Each experiment gives a method a single normal reference image from the category and evaluates on that category's full test split.
 
-## mvtec_bottle_1shot
+The suite measures both image-level anomaly detection and pixel-level defect localization. It also records the support-image budget and training-step count so that future improvements cannot come from using more normal examples or adding supervised training.
 
-This experiment repeats the same one-shot evaluation on the bottle category. It broadens the benchmark beyond the initial capsule target and checks whether a method remains effective on another MVTec-AD object with different defect appearance and class balance. The same benefit and constraint metrics are used.
+The individual experiment keys are `mvtec_<category>_1shot`, matching `scoring/reference.json` and the output directories produced by `scripts/method.sh`.

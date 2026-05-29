@@ -32,6 +32,7 @@
 ## Data
 - [x] Dataset acquired for capsule core experiment
 - [x] Dataset acquired for bottle expansion experiment
+- [x] Full MVTec-AD archive acquired for all-category expansion
 - [x] Pretrained DINOv2-Reg ViT-Small model downloaded
 
 ## Milestones

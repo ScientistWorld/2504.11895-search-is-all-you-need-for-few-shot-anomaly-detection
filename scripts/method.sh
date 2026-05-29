@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 
 rm -f scoring/scores.json
 
-for category in capsule bottle; do
+for category in carpet grid leather tile wood bottle cable capsule hazelnut metal_nut pill screw toothbrush transistor zipper; do
     output_dir="outputs/visionad_mvtec_${category}_1shot"
     experiment="mvtec_${category}_1shot"
 

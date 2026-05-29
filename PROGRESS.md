@@ -11,6 +11,8 @@
 - Verified and downloaded the official MVTec-AD bottle category for an additional core-claim-plus experiment.
 - Ran the same pipeline on capsule and bottle in GPU job `b0a7e2fa-8b3`; both categories produced saved prediction artifacts and scores.
 - Re-ran capsule and bottle in continuation audit job `51f04aca-1a5` after fixing support metadata provenance; regenerated artifacts now record the exact seeded support indices used by inference.
+- Expanded `scoring/reference.json` to all 15 MVTec-AD 1-shot category experiments from the paper's per-category table.
+- Downloaded and extracted the full MVTec-AD archive from a verified Hugging Face mirror for the next all-category reproduction job.
 
 ## Results
 
@@ -27,15 +29,21 @@ GPU job `51f04aca-1a5` completed successfully and wrote prediction artifacts for
 
 Final validation after job `51f04aca-1a5`: `python validate.py --compare` passes, including import separation, saved-artifact evaluation, and no committed `shared/` path dependencies.
 
+## Next Submitted Job
+
+- Run the same VisionAD 1-shot pipeline across all 15 MVTec-AD categories and regenerate `scoring/scores.json` from saved prediction artifacts.
+
 ## Remaining
 
-- Optional: add more MVTec categories to move toward `majority`.
+- Complete the all-category expansion job and compare reproduced means against the paper's MVTec 1-shot table.
 - Optional: run the larger ViT-Large backbone as a separate resource-scaled experiment.
 
 ## Issues
 
 - Continuation audit found that `metadata.json` recorded the first support image paths rather than the seeded shuffled support actually used for inference. This did not affect the method, but it weakened artifact provenance. `method/run_visionad.py` now builds the support tensor from explicit seeded indices and records those same paths/indices in metadata; job `51f04aca-1a5` regenerated artifacts with the corrected metadata.
 - Historical MyDrive links guessed from old paths returned 404. The current MVTec download page provided a verified capsule URL.
+- Old full-dataset MyDrive links now return 404. The current expansion uses a verified Hugging Face mirror of `mvtec_anomaly_detection.tar.xz`; the URL was checked with `curl -I -L --fail` before adding it to `scripts/download.sh`.
+- Extracting the full archive over the earlier capsule/bottle partial download produced harmless file-exists conflicts on the first run; `scripts/download.sh` now uses idempotent extraction and a second run completes cleanly.
 - The initial job emitted harmless warnings from albumentations version checks and disabled xFormers; no runtime failure occurred.
 - Expansion job `12d14a48-6fe` failed after writing capsule predictions because `scripts/evaluate.sh` treated option flags as positional arguments. The wrapper now forwards CLI flags directly to `eval.evaluate_predictions`.
 - Retry job `b0a7e2fa-8b3` confirmed the argument-forwarding fix and completed both category evaluations.
@@ -44,4 +52,4 @@ Final validation after job `51f04aca-1a5`: `python validate.py --compare` passes
 ## Deviations from Paper
 
 - The initial reproduction uses DINOv2-Reg ViT-Small rather than the paper's headline ViT-Large setting to keep the first GPU job small. This is a scale reduction only: the frozen-backbone, multi-layer feature fusion, support augmentation, pseudo multi-view scoring, nearest-neighbor patch search, and top-1% image scoring procedure are preserved.
-- The first benchmark targets are MVTec-AD capsule and bottle rather than the full 15-class mean. Both are real paper-reported categories with independently downloadable data; capsule validates the main gap over PatchCore and bottle broadens coverage to a second object category.
+- The first completed benchmark targets are MVTec-AD capsule and bottle. The current job submission expands the same procedure to all 15 MVTec-AD categories using the full dataset archive.

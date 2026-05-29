@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.63 GB
-# Estimated disk usage after extraction: about 1.18 GB
+# Estimated total download size: 5.31 GB
+# Estimated disk usage after extraction: about 11 GB including archives
 #
 # This script is workspace-local and self-contained. It writes fetched
 # resources under data/downloads/ or ignored method weight paths so a fresh
@@ -24,24 +24,22 @@ mkdir -p data/downloads/mvtec
 mkdir -p data/downloads/mvtec_anomaly_detection
 mkdir -p method/VisionAD/Dinomaly/backbones/weights
 
-if [ ! -f data/downloads/mvtec/capsule.tar.xz ]; then
+mvtec_archive=data/downloads/mvtec/mvtec_anomaly_detection.tar.xz
+if [ ! -f "$mvtec_archive" ]; then
     curl -L --fail -C - \
-        -o data/downloads/mvtec/capsule.tar.xz \
-        'https://www.mydrive.ch/shares/150454/e0ce6dd74eb150f46c0d98131b3703f2/download/420937454-1629958872/capsule.tar.xz'
+        -o "$mvtec_archive" \
+        'https://huggingface.co/datasets/micguida1/mvtech_anomaly_detection/resolve/main/mvtec_anomaly_detection.tar.xz'
 fi
 
-if [ ! -f data/downloads/mvtec/bottle.tar.xz ]; then
-    curl -L --fail -C - \
-        -o data/downloads/mvtec/bottle.tar.xz \
-        'https://www.mydrive.ch/shares/150452/132a93367fb17cdf968dfb5c4013f6e7/download/420937370-1629958698/bottle.tar.xz'
-fi
+missing_mvtec=0
+for category in carpet grid leather tile wood bottle cable capsule hazelnut metal_nut pill screw toothbrush transistor zipper; do
+    if [ ! -d "data/downloads/mvtec_anomaly_detection/${category}" ]; then
+        missing_mvtec=1
+    fi
+done
 
-if [ ! -d data/downloads/mvtec_anomaly_detection/capsule ]; then
-    tar -xJf data/downloads/mvtec/capsule.tar.xz -C data/downloads/mvtec_anomaly_detection
-fi
-
-if [ ! -d data/downloads/mvtec_anomaly_detection/bottle ]; then
-    tar -xJf data/downloads/mvtec/bottle.tar.xz -C data/downloads/mvtec_anomaly_detection
+if [ "$missing_mvtec" -eq 1 ]; then
+    tar --skip-old-files -xJf "$mvtec_archive" -C data/downloads/mvtec_anomaly_detection
 fi
 
 if [ ! -f method/VisionAD/Dinomaly/backbones/weights/dinov2_vits14_reg4_pretrain.pth ]; then
