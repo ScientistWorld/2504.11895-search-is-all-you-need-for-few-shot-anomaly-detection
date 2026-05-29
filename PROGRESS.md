@@ -33,6 +33,7 @@ Final validation: `python validate.py --compare` passes, including import separa
 
 ## Issues
 
+- Continuation audit found that `metadata.json` recorded the first support image paths rather than the seeded shuffled support actually used for inference. This did not affect scores, but it weakened artifact provenance. `method/run_visionad.py` now builds the support tensor from explicit seeded indices and records those same paths/indices in metadata.
 - Historical MyDrive links guessed from old paths returned 404. The current MVTec download page provided a verified capsule URL.
 - The initial job emitted harmless warnings from albumentations version checks and disabled xFormers; no runtime failure occurred.
 - Expansion job `12d14a48-6fe` failed after writing capsule predictions because `scripts/evaluate.sh` treated option flags as positional arguments. The wrapper now forwards CLI flags directly to `eval.evaluate_predictions`.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,5 +16,9 @@
 - Extended the same pipeline to MVTec-AD bottle 1-shot.
 - `python validate.py --compare` passes with saved prediction-artifact evaluation and method/eval import separation.
 
+### [2026-05-29 02:35] - core_claim
+- Continued from a reset audit starting at `core_claim`.
+- Found and fixed support metadata provenance so saved metadata records the same seeded one-shot support indices used by the method.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The environment packages the actual paper method, reusable evaluation, two real MVTec-AD category targets, reproduced scores, and validated scoring metadata.
+- Pending regenerated artifacts after the support-metadata audit fix.

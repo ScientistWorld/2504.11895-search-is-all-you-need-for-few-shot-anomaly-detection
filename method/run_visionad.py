@@ -104,14 +104,9 @@ def main() -> None:
 
     support_dataset = ImageFolder(root=str(category_root / "train"), transform=data_transform)
     support_generator = torch.Generator().manual_seed(args.seed)
-    support_loader = DataLoader(
-        support_dataset,
-        batch_size=args.shots,
-        shuffle=True,
-        generator=support_generator,
-        num_workers=0,
-    )
-    supports, _ = next(iter(support_loader))
+    support_indices = torch.randperm(len(support_dataset), generator=support_generator)[: args.shots].tolist()
+    support_images = [support_dataset[index][0] for index in support_indices]
+    supports = torch.stack(support_images, dim=0)
     supports = supports.unsqueeze(dim=0).to(device)
 
     cwd = os.getcwd()
@@ -180,7 +175,7 @@ def main() -> None:
         image_paths=np.array(image_paths),
     )
 
-    support_paths = [path for path, _ in support_dataset.samples]
+    support_paths = [support_dataset.samples[index][0] for index in support_indices]
     metadata = {
         "dataset": "MVTec-AD",
         "category": args.category,
@@ -192,6 +187,7 @@ def main() -> None:
         "crop_size": args.crop_size,
         "resize_mask": args.resize_mask,
         "support_paths": support_paths[: args.shots],
+        "support_indices": support_indices,
         "support_images": args.shots,
         "training_steps": 0,
         "algorithm": "VisionAD/DADE nearest-neighbor patch search",

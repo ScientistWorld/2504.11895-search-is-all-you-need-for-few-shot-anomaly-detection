@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
-milestone: core_claim_plus
-notes: "Reproduced VisionAD core claim on MVTec-AD capsule 1-shot and extended to bottle 1-shot. Validation passes and environment is packaged."
+test: true
+milestone: core_claim
+notes: "Regenerate capsule and bottle VisionAD artifacts after fixing support metadata provenance, then re-run evaluation and validation."
