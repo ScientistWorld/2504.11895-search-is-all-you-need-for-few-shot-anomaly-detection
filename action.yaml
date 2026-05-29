@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Smoke-test VisionAD on MVTec-AD capsule 1-shot: run the official DADE-style method wrapper, evaluate saved artifacts, and validate scoring."
+milestone: core_claim
+notes: "Run VisionAD on MVTec-AD capsule and bottle 1-shot with saved-artifact evaluation, aiming to extend the reproduction to core_claim_plus."
