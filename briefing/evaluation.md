@@ -1,15 +1,15 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Image-level detection is measured with AUROC and average precision (reported as image AUPR). Pixel-level localization is measured with pixel AUROC and PRO, where PRO integrates per-region overlap over low false-positive rates. Higher is better for all four quality metrics.
+
+Constraint metrics track the support budget and training cost. `support_images` is the number of normal reference images provided for the class, and `training_steps` is the number of optimization steps used before evaluation. Lower is better for both constraints.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The reference benchmark records the paper's reported MVTec-AD capsule 1-shot numbers for PatchCore and VisionAD. Capsule is used as the first reproducible target because the paper reports a large image-level gap there and the class can be downloaded independently from MVTec.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Use the official MVTec-AD class layout. For the capsule experiment, select one normal training image as support with a fixed random seed, evaluate all capsule test images, resize prediction masks to 256x256 for pixel metrics, and compute scores from saved prediction artifacts. Evaluation code must not import from the method implementation.

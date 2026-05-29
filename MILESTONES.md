@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-29 01:55] - none
+- Read the paper, identified VisionAD as a training-free DINOv2-Reg feature search method, and cloned the official implementation.
+- Added a runnable wrapper around the official DADE algorithm plus a separate evaluator for saved prediction artifacts.
+- Prepared MVTec-AD capsule 1-shot as the first core experiment and started downloading the required data/model resources.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. Next action is a GPU test job for `method_runs`.

@@ -1,14 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")/.."
 
-cd /home/user
+python method/run_visionad.py \
+    --data-root data/downloads/mvtec_anomaly_detection \
+    --category capsule \
+    --shots 1 \
+    --seed 1 \
+    --encoder dinov2reg_vit_small_14 \
+    --layers auto \
+    --output-dir outputs/visionad_mvtec_capsule_1shot
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+bash scripts/evaluate.sh

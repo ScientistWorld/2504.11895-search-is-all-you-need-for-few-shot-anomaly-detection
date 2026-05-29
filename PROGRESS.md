@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and inspected the official VisionAD repository.
+- Cloned the official implementation into `method/VisionAD`.
+- Added a wrapper that runs the official DADE/VisionAD computation and writes prediction artifacts.
+- Added method-independent evaluation code for AUROC, AUPR, pixel AUROC, and PRO.
+- Verified live download URLs for the MVTec-AD capsule category and DINOv2-Reg ViT-Small weights.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores are available yet. The next submitted GPU job will run `scripts/reproduce.sh`, write `scoring/scores.json`, and compare it against `scoring/reference.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU smoke/core job and inspect the resulting metrics.
+- If the method executes but metrics are poor, diagnose support selection, preprocessing, layer selection, and backbone scale before claiming `core_claim`.
+- Expand beyond capsule or run the larger backbone if budget remains after the core claim.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Historical MyDrive links guessed from old paths returned 404. The current MVTec download page provided a verified capsule URL.
+- The paper text, tables, and official code differ on the default backbone/layer selection. The wrapper preserves the official DADE computation and exposes backbone/layers as parameters.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The initial reproduction uses DINOv2-Reg ViT-Small rather than the paper's headline ViT-Large setting to keep the first GPU job small. This is a scale reduction only: the frozen-backbone, multi-layer feature fusion, support augmentation, pseudo multi-view scoring, nearest-neighbor patch search, and top-1% image scoring procedure are preserved.
+- The first benchmark target is the MVTec-AD capsule category rather than the full 15-class mean. Capsule is a real paper-reported category with independently downloadable data and a large reported gap over PatchCore, making it suitable for a core-claim experiment.

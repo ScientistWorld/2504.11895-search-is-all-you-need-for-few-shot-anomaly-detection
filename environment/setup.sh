@@ -16,4 +16,20 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system torch torchvision --index-url https://download.pytorch.org/whl/cu121
+uv pip install --system \
+    numpy \
+    scipy \
+    scikit-learn \
+    scikit-image \
+    opencv-python-headless \
+    pillow \
+    pandas \
+    matplotlib \
+    tabulate \
+    tqdm \
+    timm \
+    omegaconf \
+    pyyaml \
+    albumentations \
+    ptflops

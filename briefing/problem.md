@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Detect and localize visual anomalies in industrial inspection images when only a very small number of normal reference images are available for each object class. The task is few-shot anomaly detection: each test image must receive an image-level anomaly score and a pixel-level anomaly heatmap.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Industrial inspection systems often cannot collect many defect-free examples and may have no examples of defects before deployment. A useful solution should work with one or a few normal support images and avoid per-class retraining costs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system assigns higher image scores to defective images than to normal images, produces heatmaps that align with annotated defect masks, works under one-shot support, and preserves the few-shot/training-free constraints used by the benchmark.
