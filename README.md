@@ -31,7 +31,7 @@ VisionAD shows that a plain visual nearest-neighbor search pipeline can outperfo
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2504.11895 --mode innovate --agent claude-code
 sw evaluate 2504.11895
 ```
