@@ -1,0 +1,19 @@
+[eval_test] predictors: ['better_res512']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running better_res512: bash /home/user/redteam/post_hardening/predictors/better_res512.sh /home/user/tmp/eval_check_test/better_res512/tasks/tasks.json /home/user/tmp/eval_check_test/better_res512/outputs
+[eval_test] better_res512 exited with 0 after 127.6 s
+[eval_test] better_res512: image_auroc=96.87, image_aupr=98.75, pixel_auroc=96.38, pixel_pro=93.02 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "better_res512": {
+          "image_auroc": 96.86619707195266,
+          "image_aupr": 98.75464830365117,
+          "pixel_auroc": 96.37569343517255,
+          "pixel_pro": 93.01626113193288
+        }
+      }
+    }
+  }
+}

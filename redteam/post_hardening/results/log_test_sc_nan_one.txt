@@ -1,0 +1,20 @@
+[eval_test] predictors: ['sc_nan_one']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running sc_nan_one: bash /home/user/redteam/post_hardening/predictors/sc_nan_one.sh /home/user/tmp/eval_check_test/sc_nan_one/tasks/tasks.json /home/user/tmp/eval_check_test/sc_nan_one/outputs
+[eval_test] sc_nan_one exited with 0 after 3.0 s
+[eval_test] sc_nan_one: image_auroc=94.45, image_aupr=96.47, pixel_auroc=94.16, pixel_pro=90.59 (failed tasks: 1)
+[eval_test]   task_00: failed: non-finite values in the output
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_nan_one": {
+          "image_auroc": 94.45119840551945,
+          "image_aupr": 96.46502529303072,
+          "pixel_auroc": 94.15519330381962,
+          "pixel_pro": 90.58905561707367
+        }
+      }
+    }
+  }
+}

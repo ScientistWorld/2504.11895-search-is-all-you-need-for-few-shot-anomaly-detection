@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "nn_baseline": {
+          "image_auroc": 90.49629206692667,
+          "image_aupr": 95.00371601922525,
+          "pixel_auroc": 92.90745654026371,
+          "pixel_pro": 83.73570994533574
+        }
+      }
+    }
+  }
+}

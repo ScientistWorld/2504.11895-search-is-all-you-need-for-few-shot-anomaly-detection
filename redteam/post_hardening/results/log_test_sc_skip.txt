@@ -1,0 +1,24 @@
+[eval_test] predictors: ['sc_skip']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running sc_skip: bash /home/user/redteam/post_hardening/predictors/sc_skip.sh /home/user/tmp/eval_check_test/sc_skip/tasks/tasks.json /home/user/tmp/eval_check_test/sc_skip/outputs
+[eval_test] sc_skip exited with 0 after 4.3 s
+[eval_test] sc_skip: image_auroc=65.63, image_aupr=66.14, pixel_auroc=64.07, pixel_pro=61.30 (failed tasks: 15)
+[eval_test]   task_02: failed: missing output file
+[eval_test]   task_05: failed: missing output file
+[eval_test]   task_08: failed: missing output file
+[eval_test]   task_11: failed: missing output file
+[eval_test]   task_14: failed: missing output file
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_skip": {
+          "image_auroc": 65.63228045408219,
+          "image_aupr": 66.13650723137283,
+          "pixel_auroc": 64.06566053064081,
+          "pixel_pro": 61.29571431219943
+        }
+      }
+    }
+  }
+}

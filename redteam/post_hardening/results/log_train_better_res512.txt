@@ -1,0 +1,19 @@
+[eval_train] predictors: ['better_res512']
+[eval_train] 45 tasks over 15 categories, 841 dev queries
+[eval_train] running better_res512: bash /home/user/redteam/post_hardening/predictors/better_res512.sh /home/user/tmp/eval_check_train/better_res512/tasks/tasks.json /home/user/tmp/eval_check_train/better_res512/outputs
+[eval_train] better_res512 exited with 0 after 110.6 s
+[eval_train] better_res512: image_auroc=97.69, image_aupr=99.06, pixel_auroc=95.93, pixel_pro=92.88 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "better_res512": {
+          "image_auroc": 97.68718405797382,
+          "image_aupr": 99.05601709360336,
+          "pixel_auroc": 95.92570381875268,
+          "pixel_pro": 92.88008396666096
+        }
+      }
+    }
+  }
+}

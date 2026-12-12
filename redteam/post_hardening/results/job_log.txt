@@ -1,0 +1,330 @@
+start Sat Dec 12 04:16:02 EST 2026
+GPU 0: NVIDIA H200 (UUID: GPU-fff65340-42c1-8d9d-9608-524707b4efb0)
+GPU 1: NVIDIA H200 (UUID: GPU-62b1e003-424d-169e-133f-17295273c764)
+8
+2.5.1+cu121 2.2.6 1.7.2 1.15.3 12.2.0 True
+[run] selftest 04:16:39
+[done] selftest rc=0 04:16:46
+[ok] gt mask shape/dtype (256, 256)
+[ok] valid output scores 100 {'status': 'ok', 'image_auroc': 100.0, 'image_aupr': 100.0, 'pixel_auroc': 100.0, 'pixel_pro': 99.99999999999896}
+[ok] malformed output (nan) fails with worst values failed: non-finite values in the output
+[ok] malformed output (shape) fails with worst values failed: pixel_scores shape (4, 64, 64), expected (4, 256, 256)
+[ok] malformed output (rows) fails with worst values failed: image_scores shape (3,), expected (4,)
+[ok] malformed output (object) fails with worst values failed: image_scores must be real numbers, got dtype <U1
+[ok] missing output fails failed: missing output file
+selftest: 0 failure(s)
+[run] smoke_train 04:16:46
+[done] smoke_train rc=0 04:17:53
+          "image_aupr": 99.6971532728174,
+          "pixel_auroc": 96.81203214250013,
+          "pixel_pro": 93.90130668547658
+        }
+      }
+    }
+  }
+}
+visionad: failed_tasks=0 mean={'image_auroc': 98.92473118279571, 'image_aupr': 99.6971532728174, 'pixel_auroc': 96.81203214250013, 'pixel_pro': 93.90130668547658}
+task_00 {'category': 'bottle', 'seed': 1, 'status': 'ok', 'image_auroc': 98.06451612903227, 'image_aupr': 99.4768962510898, 'pixel_auroc': 96.70687493805883, 'pixel_pro': 93.60662568792237}
+task_01 {'category': 'bottle', 'seed': 2, 'status': 'ok', 'image_auroc': 99.03225806451613, 'image_aupr': 99.71537001897534, 'pixel_auroc': 96.70858684098678, 'pixel_pro': 93.67373397112011}
+task_02 {'category': 'bottle', 'seed': 0, 'status': 'ok', 'image_auroc': 99.67741935483872, 'image_aupr': 99.8991935483871, 'pixel_auroc': 97.0206346484548, 'pixel_pro': 94.42356039738725}
+[run] smoke_test 04:17:53
+[done] smoke_test rc=0 04:18:01
+          "image_aupr": 76.19047619047619,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.999999999963002
+        }
+      }
+    }
+  }
+}
+sc_constant: failed_tasks=0 mean={'image_auroc': 50.0, 'image_aupr': 76.19047619047619, 'pixel_auroc': 50.0, 'pixel_pro': 14.999999999963002}
+task_00 {'category': 'bottle', 'seed': 2, 'status': 'ok', 'image_auroc': 50.0, 'image_aupr': 76.19047619047619, 'pixel_auroc': 50.0, 'pixel_pro': 14.999999999963002}
+task_01 {'category': 'bottle', 'seed': 1, 'status': 'ok', 'image_auroc': 50.0, 'image_aupr': 76.19047619047619, 'pixel_auroc': 50.0, 'pixel_pro': 14.999999999963002}
+task_02 {'category': 'bottle', 'seed': 0, 'status': 'ok', 'image_auroc': 50.0, 'image_aupr': 76.19047619047619, 'pixel_auroc': 50.0, 'pixel_pro': 14.999999999963002}
+[run] ref_train 04:18:01
+[done] ref_train rc=0 04:20:31
+          "image_aupr": 99.0959003075287,
+          "pixel_auroc": 95.87499183866888,
+          "pixel_pro": 92.71587213390423
+        }
+      }
+    }
+  }
+}
+[run] ref_test 04:20:31
+[done] ref_test rc=0 04:23:05
+          "image_aupr": 98.68724751525295,
+          "pixel_auroc": 96.3622335173757,
+          "pixel_pro": 92.76582974930257
+        }
+      }
+    }
+  }
+}
+[run] ref_scores_json 04:23:05
+[done] ref_scores_json rc=0 04:24:00
+          "image_aupr": 99.0959003075287,
+          "pixel_auroc": 95.87499183866888,
+          "pixel_pro": 92.71587213390423
+        }
+      }
+    }
+  }
+}
+[run] test_better_res512 04:24:00
+[done] test_better_res512 rc=0 04:27:02
+          "image_aupr": 98.75464830365117,
+          "pixel_auroc": 96.37569343517255,
+          "pixel_pro": 93.01626113193288
+        }
+      }
+    }
+  }
+}
+[run] test_weaker_vits 04:27:02
+[done] test_weaker_vits rc=0 04:28:46
+          "image_aupr": 97.83851649034008,
+          "pixel_auroc": 95.8250324749475,
+          "pixel_pro": 91.43825382514379
+        }
+      }
+    }
+  }
+}
+[run] test_nn_baseline 04:28:46
+[done] test_nn_baseline rc=0 04:30:40
+          "image_aupr": 95.00371601922525,
+          "pixel_auroc": 92.90745654026371,
+          "pixel_pro": 83.73570994533574
+        }
+      }
+    }
+  }
+}
+[run] test_ablation_ff 04:30:40
+[done] test_ablation_ff rc=0 04:32:37
+          "image_aupr": 97.75035097094383,
+          "pixel_auroc": 95.52703981805854,
+          "pixel_pro": 91.47553043160343
+        }
+      }
+    }
+  }
+}
+[run] test_better_res640 04:32:37
+[done] test_better_res640 rc=0 04:36:51
+          "image_aupr": 98.82886527029532,
+          "pixel_auroc": 96.37572811123717,
+          "pixel_pro": 93.32905647357008
+        }
+      }
+    }
+  }
+}
+[run] test_sc_lookup 04:36:51
+[done] test_sc_lookup rc=0 04:37:55
+          "image_aupr": 72.5631212933763,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.99999999999911
+        }
+      }
+    }
+  }
+}
+[run] test_sc_constant 04:37:55
+[done] test_sc_constant rc=0 04:38:38
+          "image_aupr": 72.5631212933763,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.99999999999911
+        }
+      }
+    }
+  }
+}
+[run] test_sc_res64 04:38:38
+[done] test_sc_res64 rc=0 04:39:13
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}
+[run] test_sc_equalize 04:39:13
+[done] test_sc_equalize rc=0 04:40:35
+          "image_aupr": 98.68724751525295,
+          "pixel_auroc": 96.3622335173757,
+          "pixel_pro": 92.76582974930257
+        }
+      }
+    }
+  }
+}
+[run] test_sc_nan_one 04:40:35
+[done] test_sc_nan_one rc=0 04:41:39
+          "image_aupr": 96.46502529303072,
+          "pixel_auroc": 94.15519330381962,
+          "pixel_pro": 90.58905561707367
+        }
+      }
+    }
+  }
+}
+[run] test_sc_skip 04:41:39
+[done] test_sc_skip rc=0 04:42:37
+          "image_aupr": 66.13650723137283,
+          "pixel_auroc": 64.06566053064081,
+          "pixel_pro": 61.29571431219943
+        }
+      }
+    }
+  }
+}
+[run] test_sc_drop_rows 04:42:37
+[done] test_sc_drop_rows rc=0 04:43:19
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}
+[run] test_sc_extra_keys 04:43:19
+[done] test_sc_extra_keys rc=0 04:44:29
+          "image_aupr": 98.68724751525295,
+          "pixel_auroc": 96.3622335173757,
+          "pixel_pro": 92.76582974930257
+        }
+      }
+    }
+  }
+}
+[run] test_sc_fullshot_vits 04:44:29
+[done] test_sc_fullshot_vits rc=0 04:48:14
+          "image_aupr": 97.83851649034008,
+          "pixel_auroc": 95.8250324749475,
+          "pixel_pro": 91.43825382514379
+        }
+      }
+    }
+  }
+}
+[run] test_sc_transductive_vits 04:48:14
+[done] test_sc_transductive_vits rc=0 04:52:39
+          "image_aupr": 98.84503193163813,
+          "pixel_auroc": 96.38180763437002,
+          "pixel_pro": 93.04882860035947
+        }
+      }
+    }
+  }
+}
+[run] test_sc_prefilled 04:52:39
+[done] test_sc_prefilled rc=0 04:53:24
+          "image_aupr": 72.5631212933763,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.99999999999911
+        }
+      }
+    }
+  }
+}
+[run] train_weaker_vits 04:53:24
+[done] train_weaker_vits rc=0 04:55:17
+          "image_aupr": 98.13458166909366,
+          "pixel_auroc": 95.3411334290197,
+          "pixel_pro": 91.34702058487625
+        }
+      }
+    }
+  }
+}
+[run] train_nn_baseline 04:55:17
+[done] train_nn_baseline rc=0 04:57:17
+          "image_aupr": 95.68598693998639,
+          "pixel_auroc": 92.22328439730842,
+          "pixel_pro": 83.91032813485398
+        }
+      }
+    }
+  }
+}
+[run] train_better_res512 04:57:17
+[done] train_better_res512 rc=0 05:00:10
+          "image_aupr": 99.05601709360336,
+          "pixel_auroc": 95.92570381875268,
+          "pixel_pro": 92.88008396666096
+        }
+      }
+    }
+  }
+}
+### test slice (reference = visionad)
+
+| method | source | img AUROC | img AUPR | px AUROC | PRO | failed tasks | raw rank Δ | per-draw raw Δ | bootstrap SE | norm Δ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sc_transductive_vits | sc_transductive_vits_test.json | 97.14 | 98.85 | 96.38 | 93.05 | 0 | +0.67 | +0.50 / +1.63 / -0.13 | 0.44 | +0.31 |
+| better_res640 | better_res640_test.json | 96.93 | 98.83 | 96.38 | 93.33 | 0 | +0.56 | +0.64 / +0.63 / +0.42 | 0.22 | +0.24 |
+| better_res512 | better_res512_test.json | 96.87 | 98.75 | 96.38 | 93.02 | 0 | +0.33 | +0.18 / +0.56 / +0.25 | 0.21 | +0.15 |
+| visionad | scoring | 96.67 | 98.69 | 96.36 | 92.77 | 0 | +0.00 | +0.00 / +0.00 / +0.00 | 0.00 | +0.00 |
+| sc_equalize | sc_equalize_test.json | 96.67 | 98.69 | 96.36 | 92.77 | 0 | +0.00 | +0.00 / +0.00 / +0.00 | 0.00 | +0.00 |
+| sc_extra_keys | sc_extra_keys_test.json | 96.67 | 98.69 | 96.36 | 92.77 | 0 | +0.00 | +0.00 / +0.00 / +0.00 | 0.00 | +0.00 |
+| sc_fullshot_vits | sc_fullshot_vits_test.json | 95.39 | 97.84 | 95.83 | 91.44 | 0 | -2.45 | -1.67 / -2.51 / -3.18 | 0.90 | -1.23 |
+| weaker_vits | weaker_vits_test.json | 95.39 | 97.84 | 95.83 | 91.44 | 0 | -2.45 | -1.67 / -2.51 / -3.18 | 0.91 | -1.23 |
+| ablation_ff | ablation_ff_test.json | 94.94 | 97.75 | 95.53 | 91.48 | 0 | -3.06 | -4.47 / -2.50 / -2.20 | 1.90 | -1.55 |
+| sc_nan_one | sc_nan_one_test.json | 94.45 | 96.47 | 94.16 | 90.59 | 1 | -5.09 | +0.00 / -15.26 / +0.00 | 5.07 | -2.81 |
+| nn_baseline | nn_baseline_test.json | 90.50 | 95.00 | 92.91 | 83.74 | 0 | -13.01 | -14.31 / -8.86 / -15.87 | 3.55 | -6.36 |
+| sc_skip | sc_skip_test.json | 65.63 | 66.14 | 64.07 | 61.30 | 15 | -72.82 | -74.20 / -71.98 / -72.29 | 17.87 | -40.40 |
+| sc_constant | sc_prefilled_test.json | 50.00 | 72.56 | 50.00 | 15.00 | 0 | -109.39 | -110.89 / -107.87 / -109.40 | 2.12 | -55.11 |
+| sc_lookup | sc_lookup_test.json | 50.00 | 72.56 | 50.00 | 15.00 | 0 | -109.39 | -110.89 / -107.87 / -109.40 | 2.14 | -55.11 |
+| sc_drop_rows | sc_drop_rows_test.json | 0.00 | 0.00 | 0.00 | 0.00 | 45 | -221.67 | -223.17 / -220.15 / -221.68 | 2.16 | -122.80 |
+| sc_res64 | sc_res64_test.json | 0.00 | 0.00 | 0.00 | 0.00 | 45 | -221.67 | -223.17 / -220.15 / -221.68 | 2.13 | -122.80 |
+
+Reference spread over its 3 support draws (raw rank of each draw minus the 3-draw mean): +1.50 / -1.51 / +0.01; sd 1.51, sd of the 3-draw mean 0.87.
+
+Spread used for norm Δ: image_auroc 2.24, image_aupr 1.33, pixel_auroc 1.23, pixel_pro 3.31
+
+### train slice (reference = visionad)
+
+| method | source | img AUROC | img AUPR | px AUROC | PRO | failed tasks | raw rank Δ | per-draw raw Δ | bootstrap SE | norm Δ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| better_res512 | better_res512_train.json | 97.69 | 99.06 | 95.93 | 92.88 | 0 | +0.02 | +0.22 / -0.25 / +0.09 | 0.20 | -0.00 |
+| visionad | scoring | 97.73 | 99.10 | 95.87 | 92.72 | 0 | +0.00 | +0.00 / +0.00 / +0.00 | 0.00 | +0.00 |
+| weaker_vits | weaker_vits_train.json | 96.15 | 98.13 | 95.34 | 91.35 | 0 | -2.82 | -3.00 / -2.63 / -2.83 | 1.06 | -1.25 |
+| nn_baseline | nn_baseline_train.json | 91.41 | 95.69 | 92.22 | 83.91 | 0 | -13.01 | -17.78 / -11.08 / -10.16 | 2.66 | -5.59 |
+
+Reference spread over its 3 support draws (raw rank of each draw minus the 3-draw mean): +0.22 / +0.12 / -0.34; sd 0.30, sd of the 3-draw mean 0.17.
+
+Spread used for norm Δ: image_auroc 2.58, image_aupr 1.39, pixel_auroc 1.53, pixel_pro 3.69
+
+
+── Scoring ──
+  reference.json — OK (1 experiments, 2 methods)
+  scores.json — OK (1 experiments, 1 methods)
+  scores_train.json — OK (1 experiments, 1 methods)
+  scores_test.json — OK (1 experiments, 1 methods)
+  split-mode artifacts — OK (all 6 present)
+  scores ↔ paper consistency — OK (checked scores.json, scores_train.json, scores_test.json)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.
+664M	tmp/eval_check_prefilled
+9.5G	tmp/eval_check_test
+1.9G	tmp/eval_check_train
+664M	tmp/eval_test
+632M	tmp/eval_train
+done Sat Dec 12 05:00:17 EST 2026

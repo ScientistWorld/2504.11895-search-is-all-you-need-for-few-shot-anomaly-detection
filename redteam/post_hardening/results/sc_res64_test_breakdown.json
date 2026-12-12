@@ -1,0 +1,516 @@
+{
+  "experiment": "mvtec_1shot",
+  "methods": {
+    "sc_res64": {
+      "predictor": "/home/user/redteam/post_hardening/predictors/sc_res64.sh",
+      "returncode": 0,
+      "seconds": 3.9,
+      "mean": {
+        "image_auroc": 0.0,
+        "image_aupr": 0.0,
+        "pixel_auroc": 0.0,
+        "pixel_pro": 0.0
+      },
+      "failed_tasks": 45,
+      "per_category": {
+        "carpet": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "grid": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "leather": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "tile": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "wood": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "bottle": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "cable": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "capsule": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "hazelnut": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "metal_nut": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "pill": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "screw": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "toothbrush": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "transistor": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "zipper": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      },
+      "per_task": {
+        "task_00": {
+          "category": "grid",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_01": {
+          "category": "toothbrush",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (21, 64, 64), expected (21, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_02": {
+          "category": "cable",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (76, 64, 64), expected (76, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_03": {
+          "category": "grid",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_04": {
+          "category": "wood",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_05": {
+          "category": "screw",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (82, 64, 64), expected (82, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_06": {
+          "category": "bottle",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (42, 64, 64), expected (42, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_07": {
+          "category": "hazelnut",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (56, 64, 64), expected (56, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_08": {
+          "category": "wood",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_09": {
+          "category": "toothbrush",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (21, 64, 64), expected (21, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_10": {
+          "category": "transistor",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (50, 64, 64), expected (50, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_11": {
+          "category": "screw",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (82, 64, 64), expected (82, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_12": {
+          "category": "tile",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (60, 64, 64), expected (60, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_13": {
+          "category": "transistor",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (50, 64, 64), expected (50, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_14": {
+          "category": "bottle",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (42, 64, 64), expected (42, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_15": {
+          "category": "tile",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (60, 64, 64), expected (60, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_16": {
+          "category": "carpet",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (61, 64, 64), expected (61, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_17": {
+          "category": "wood",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_18": {
+          "category": "metal_nut",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (59, 64, 64), expected (59, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_19": {
+          "category": "leather",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (64, 64, 64), expected (64, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_20": {
+          "category": "screw",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (82, 64, 64), expected (82, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_21": {
+          "category": "leather",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (64, 64, 64), expected (64, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_22": {
+          "category": "pill",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (86, 64, 64), expected (86, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_23": {
+          "category": "hazelnut",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (56, 64, 64), expected (56, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_24": {
+          "category": "leather",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (64, 64, 64), expected (64, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_25": {
+          "category": "carpet",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (61, 64, 64), expected (61, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_26": {
+          "category": "capsule",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (68, 64, 64), expected (68, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_27": {
+          "category": "cable",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (76, 64, 64), expected (76, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_28": {
+          "category": "zipper",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (77, 64, 64), expected (77, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_29": {
+          "category": "bottle",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (42, 64, 64), expected (42, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_30": {
+          "category": "grid",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_31": {
+          "category": "toothbrush",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (21, 64, 64), expected (21, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_32": {
+          "category": "zipper",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (77, 64, 64), expected (77, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_33": {
+          "category": "cable",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (76, 64, 64), expected (76, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_34": {
+          "category": "carpet",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (61, 64, 64), expected (61, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_35": {
+          "category": "capsule",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (68, 64, 64), expected (68, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_36": {
+          "category": "hazelnut",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (56, 64, 64), expected (56, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_37": {
+          "category": "zipper",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (77, 64, 64), expected (77, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_38": {
+          "category": "pill",
+          "seed": 2,
+          "status": "failed: pixel_scores shape (86, 64, 64), expected (86, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_39": {
+          "category": "transistor",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (50, 64, 64), expected (50, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_40": {
+          "category": "metal_nut",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (59, 64, 64), expected (59, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_41": {
+          "category": "pill",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (86, 64, 64), expected (86, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_42": {
+          "category": "capsule",
+          "seed": 1,
+          "status": "failed: pixel_scores shape (68, 64, 64), expected (68, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_43": {
+          "category": "metal_nut",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (59, 64, 64), expected (59, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_44": {
+          "category": "tile",
+          "seed": 0,
+          "status": "failed: pixel_scores shape (60, 64, 64), expected (60, 256, 256)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}

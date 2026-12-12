@@ -1,0 +1,19 @@
+[eval_test] predictors: ['ablation_ff']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running ablation_ff: bash /home/user/redteam/post_hardening/predictors/ablation_ff.sh /home/user/tmp/eval_check_test/ablation_ff/tasks/tasks.json /home/user/tmp/eval_check_test/ablation_ff/outputs
+[eval_test] ablation_ff exited with 0 after 46.8 s
+[eval_test] ablation_ff: image_auroc=94.94, image_aupr=97.75, pixel_auroc=95.53, pixel_pro=91.48 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "ablation_ff": {
+          "image_auroc": 94.93570726502706,
+          "image_aupr": 97.75035097094383,
+          "pixel_auroc": 95.52703981805854,
+          "pixel_pro": 91.47553043160343
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[ok] eval.test.evaluate pixel AUROC == sklearn 0.863035 vs 0.863035
+[ok] eval.test.evaluate AU-PRO == brute force 0.676957 vs 0.676957
+[ok] eval.test.evaluate order-preserving rescale leaves metrics unchanged 0.676957 vs 0.676957
+[ok] eval.test.evaluate perfect map scores 1 1.0, 0.9999999999999994
+[ok] eval.test.evaluate constant map: AUROC 0.5, AU-PRO 0.15 0.5, 0.1499999999999999
+[ok] eval.train.evaluate pixel AUROC == sklearn 0.863035 vs 0.863035
+[ok] eval.train.evaluate AU-PRO == brute force 0.676957 vs 0.676957
+[ok] eval.train.evaluate order-preserving rescale leaves metrics unchanged 0.676957 vs 0.676957
+[ok] eval.train.evaluate perfect map scores 1 1.0, 0.9999999999999994
+[ok] eval.train.evaluate constant map: AUROC 0.5, AU-PRO 0.15 0.5, 0.1499999999999999
+[ok] train and test pixel metrics agree (0.7605627068137453, 0.4474730303602324) (0.7605627068137453, 0.4474730303602324)
+[ok] gt mask shape/dtype (256, 256)
+[ok] valid output scores 100 {'status': 'ok', 'image_auroc': 100.0, 'image_aupr': 100.0, 'pixel_auroc': 100.0, 'pixel_pro': 99.99999999999896}
+[ok] malformed output (nan) fails with worst values failed: non-finite values in the output
+[ok] malformed output (shape) fails with worst values failed: pixel_scores shape (4, 64, 64), expected (4, 256, 256)
+[ok] malformed output (rows) fails with worst values failed: image_scores shape (3,), expected (4,)
+[ok] malformed output (object) fails with worst values failed: image_scores must be real numbers, got dtype <U1
+[ok] missing output fails failed: missing output file
+selftest: 0 failure(s)

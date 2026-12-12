@@ -1,0 +1,516 @@
+{
+  "experiment": "mvtec_1shot",
+  "methods": {
+    "nn_baseline": {
+      "predictor": "/home/user/baseline/predict_nn_baseline.sh",
+      "returncode": 0,
+      "seconds": 50.3,
+      "mean": {
+        "image_auroc": 90.49629206692667,
+        "image_aupr": 95.00371601922525,
+        "pixel_auroc": 92.90745654026371,
+        "pixel_pro": 83.73570994533574
+      },
+      "failed_tasks": 0,
+      "per_category": {
+        "carpet": {
+          "image_auroc": 99.89868287740627,
+          "image_aupr": 99.97105225068752,
+          "pixel_auroc": 97.7867757255761,
+          "pixel_pro": 93.4222752344275
+        },
+        "grid": {
+          "image_auroc": 80.3030303030303,
+          "image_aupr": 88.98664536877682,
+          "pixel_auroc": 95.01552976890359,
+          "pixel_pro": 78.98879900462566
+        },
+        "leather": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 95.8208995965096,
+          "pixel_pro": 91.35667460870934
+        },
+        "tile": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.00000000000004,
+          "pixel_auroc": 93.3391135874075,
+          "pixel_pro": 78.24023120723812
+        },
+        "wood": {
+          "image_auroc": 98.92473118279571,
+          "image_aupr": 99.68563540363749,
+          "pixel_auroc": 96.40541284141496,
+          "pixel_pro": 89.97908051324902
+        },
+        "bottle": {
+          "image_auroc": 98.95833333333333,
+          "image_aupr": 99.6919060395623,
+          "pixel_auroc": 97.90243209092073,
+          "pixel_pro": 93.29244709167604
+        },
+        "cable": {
+          "image_auroc": 74.19907067742724,
+          "image_aupr": 81.10779193949894,
+          "pixel_auroc": 82.23570739004761,
+          "pixel_pro": 57.23666015797097
+        },
+        "capsule": {
+          "image_auroc": 68.00595238095237,
+          "image_aupr": 88.17290895571222,
+          "pixel_auroc": 94.81057303944777,
+          "pixel_pro": 88.52353104282254
+        },
+        "hazelnut": {
+          "image_auroc": 93.51851851851852,
+          "image_aupr": 96.7300767581285,
+          "pixel_auroc": 98.90125258364935,
+          "pixel_pro": 93.60294959698824
+        },
+        "metal_nut": {
+          "image_auroc": 96.52777777777777,
+          "image_aupr": 99.20150521532229,
+          "pixel_auroc": 95.25223100058508,
+          "pixel_pro": 88.33448516300037
+        },
+        "pill": {
+          "image_auroc": 95.99578503688092,
+          "image_aupr": 99.27959510865378,
+          "pixel_auroc": 83.30815491066795,
+          "pixel_pro": 91.48347920414368
+        },
+        "screw": {
+          "image_auroc": 65.88602654176425,
+          "image_aupr": 82.47989292911444,
+          "pixel_auroc": 93.5917259544997,
+          "pixel_pro": 76.8546908565353
+        },
+        "toothbrush": {
+          "image_auroc": 91.48148148148148,
+          "image_aupr": 95.71245983500886,
+          "pixel_auroc": 97.59996432878974,
+          "pixel_pro": 92.35422400664628
+        },
+        "transistor": {
+          "image_auroc": 95.11111111111113,
+          "image_aupr": 94.3970356398517,
+          "pixel_auroc": 78.83906114667715,
+          "pixel_pro": 58.22624696890915
+        },
+        "zipper": {
+          "image_auroc": 98.63387978142076,
+          "image_aupr": 99.639234844424,
+          "pixel_auroc": 92.80301413885867,
+          "pixel_pro": 84.13987452309381
+        }
+      },
+      "per_task": {
+        "task_00": {
+          "category": "grid",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 97.57575757575758,
+          "image_aupr": 99.22939068100358,
+          "pixel_auroc": 98.57324764788278,
+          "pixel_pro": 94.0132302535151
+        },
+        "task_01": {
+          "category": "toothbrush",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 86.66666666666667,
+          "image_aupr": 92.3163818752054,
+          "pixel_auroc": 97.5726549903059,
+          "pixel_pro": 91.26946391160351
+        },
+        "task_02": {
+          "category": "cable",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 80.77769625825385,
+          "image_aupr": 87.95950567571911,
+          "pixel_auroc": 85.4557477468488,
+          "pixel_pro": 63.59237007753886
+        },
+        "task_03": {
+          "category": "grid",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 75.15151515151514,
+          "image_aupr": 83.52289118288971,
+          "pixel_auroc": 96.28497100488443,
+          "pixel_pro": 83.56426299851866
+        },
+        "task_04": {
+          "category": "wood",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 99.35483870967742,
+          "image_aupr": 99.80449657869013,
+          "pixel_auroc": 96.49005038259438,
+          "pixel_pro": 90.97601345674772
+        },
+        "task_05": {
+          "category": "screw",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 67.8376268540203,
+          "image_aupr": 84.13072429505286,
+          "pixel_auroc": 90.39962000134086,
+          "pixel_pro": 68.03720954588492
+        },
+        "task_06": {
+          "category": "bottle",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 97.5,
+          "image_aupr": 99.26807133838385,
+          "pixel_auroc": 97.85619457586749,
+          "pixel_pro": 92.927247367936
+        },
+        "task_07": {
+          "category": "hazelnut",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 92.22222222222223,
+          "image_aupr": 96.36980471200962,
+          "pixel_auroc": 98.79380796543309,
+          "pixel_pro": 93.0339626943789
+        },
+        "task_08": {
+          "category": "wood",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 98.06451612903227,
+          "image_aupr": 99.4479130535322,
+          "pixel_auroc": 96.46195954830694,
+          "pixel_pro": 89.06718339227712
+        },
+        "task_09": {
+          "category": "toothbrush",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 94.44444444444444,
+          "image_aupr": 97.59432234432235,
+          "pixel_auroc": 97.70806754369912,
+          "pixel_pro": 92.81931253896892
+        },
+        "task_10": {
+          "category": "transistor",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 90.16666666666667,
+          "image_aupr": 88.63552838817007,
+          "pixel_auroc": 80.3942493903876,
+          "pixel_pro": 56.271153561484425
+        },
+        "task_11": {
+          "category": "screw",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 66.51053864168618,
+          "image_aupr": 84.14170706760851,
+          "pixel_auroc": 95.38085254644452,
+          "pixel_pro": 82.55827441454294
+        },
+        "task_12": {
+          "category": "tile",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.00000000000003,
+          "pixel_auroc": 92.68206000294637,
+          "pixel_pro": 76.07019928712708
+        },
+        "task_13": {
+          "category": "transistor",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 98.0,
+          "image_aupr": 97.97580645161291,
+          "pixel_auroc": 74.3380154299624,
+          "pixel_pro": 58.53755017000716
+        },
+        "task_14": {
+          "category": "bottle",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 99.375,
+          "image_aupr": 99.80764678030303,
+          "pixel_auroc": 98.005541702774,
+          "pixel_pro": 93.61921254598849
+        },
+        "task_15": {
+          "category": "tile",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.00000000000003,
+          "pixel_auroc": 93.30838068661804,
+          "pixel_pro": 78.90227055413023
+        },
+        "task_16": {
+          "category": "carpet",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 97.93373215547734,
+          "pixel_pro": 94.55019598739594
+        },
+        "task_17": {
+          "category": "wood",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 99.35483870967742,
+          "image_aupr": 99.80449657869013,
+          "pixel_auroc": 96.26422859334359,
+          "pixel_pro": 89.89404469072221
+        },
+        "task_18": {
+          "category": "metal_nut",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 97.53787878787878,
+          "image_aupr": 99.44825793311819,
+          "pixel_auroc": 94.20523752216974,
+          "pixel_pro": 87.68291537545211
+        },
+        "task_19": {
+          "category": "leather",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 95.03948809351601,
+          "pixel_pro": 91.32640895103691
+        },
+        "task_20": {
+          "category": "screw",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 63.30991412958626,
+          "image_aupr": 79.16724742468196,
+          "pixel_auroc": 94.99470531571372,
+          "pixel_pro": 79.96858860917807
+        },
+        "task_21": {
+          "category": "leather",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 95.89101305295287,
+          "pixel_pro": 89.80638463214541
+        },
+        "task_22": {
+          "category": "pill",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 95.46891464699684,
+          "image_aupr": 99.13454893177163,
+          "pixel_auroc": 82.84571688374221,
+          "pixel_pro": 90.97822963898089
+        },
+        "task_23": {
+          "category": "hazelnut",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 93.33333333333333,
+          "image_aupr": 96.39161461755867,
+          "pixel_auroc": 98.90518659765594,
+          "pixel_pro": 93.3330647730671
+        },
+        "task_24": {
+          "category": "leather",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 96.53219764305994,
+          "pixel_pro": 92.9372302429457
+        },
+        "task_25": {
+          "category": "carpet",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 99.69604863221885,
+          "image_aupr": 99.91315675206255,
+          "pixel_auroc": 97.5645555246564,
+          "pixel_pro": 92.28478592133781
+        },
+        "task_26": {
+          "category": "capsule",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 69.19642857142857,
+          "image_aupr": 88.11084906955826,
+          "pixel_auroc": 95.11299051628573,
+          "pixel_pro": 89.43244984690007
+        },
+        "task_27": {
+          "category": "cable",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 54.512105649303,
+          "image_aupr": 61.75616553943721,
+          "pixel_auroc": 74.61382276948673,
+          "pixel_pro": 36.05878831000748
+        },
+        "task_28": {
+          "category": "zipper",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 98.5655737704918,
+          "image_aupr": 99.60821453172711,
+          "pixel_auroc": 92.13210547707851,
+          "pixel_pro": 82.68778258101716
+        },
+        "task_29": {
+          "category": "bottle",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 97.84555999412066,
+          "pixel_pro": 93.33088136110365
+        },
+        "task_30": {
+          "category": "grid",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 68.18181818181819,
+          "image_aupr": 84.20765424243719,
+          "pixel_auroc": 90.18837065394355,
+          "pixel_pro": 59.388903761843224
+        },
+        "task_31": {
+          "category": "toothbrush",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 93.33333333333333,
+          "image_aupr": 97.22667528549881,
+          "pixel_auroc": 97.51917045236424,
+          "pixel_pro": 92.9738955693664
+        },
+        "task_32": {
+          "category": "zipper",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 98.05327868852459,
+          "image_aupr": 99.4929653290236,
+          "pixel_auroc": 93.07629657957015,
+          "pixel_pro": 84.45246853033183
+        },
+        "task_33": {
+          "category": "cable",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 87.30741012472488,
+          "image_aupr": 93.60770460334047,
+          "pixel_auroc": 86.63755165380731,
+          "pixel_pro": 72.05882208636658
+        },
+        "task_34": {
+          "category": "carpet",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 97.86203949659462,
+          "pixel_pro": 93.43184379454877
+        },
+        "task_35": {
+          "category": "capsule",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 65.47619047619048,
+          "image_aupr": 87.43997462321414,
+          "pixel_auroc": 94.55366370699659,
+          "pixel_pro": 86.76075050091039
+        },
+        "task_36": {
+          "category": "hazelnut",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 95.0,
+          "image_aupr": 97.4288109448172,
+          "pixel_auroc": 99.004763187859,
+          "pixel_pro": 94.4418213235187
+        },
+        "task_37": {
+          "category": "zipper",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 99.2827868852459,
+          "image_aupr": 99.81652467252127,
+          "pixel_auroc": 93.20064035992739,
+          "pixel_pro": 85.27937245793242
+        },
+        "task_38": {
+          "category": "pill",
+          "seed": 2,
+          "status": "ok",
+          "image_auroc": 98.52476290832455,
+          "image_aupr": 99.7449183529949,
+          "pixel_auroc": 82.95016579530143,
+          "pixel_pro": 91.30895738567388
+        },
+        "task_39": {
+          "category": "transistor",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 97.16666666666667,
+          "image_aupr": 96.57977207977208,
+          "pixel_auroc": 81.78491861968146,
+          "pixel_pro": 59.87003717523586
+        },
+        "task_40": {
+          "category": "metal_nut",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 96.96969696969697,
+          "image_aupr": 99.33710085870638,
+          "pixel_auroc": 96.78752077776065,
+          "pixel_pro": 90.59726565616974
+        },
+        "task_41": {
+          "category": "pill",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 93.99367755532138,
+          "image_aupr": 98.9593180411948,
+          "pixel_auroc": 84.1285820529602,
+          "pixel_pro": 92.16325058777623
+        },
+        "task_42": {
+          "category": "capsule",
+          "seed": 1,
+          "status": "ok",
+          "image_auroc": 69.34523809523809,
+          "image_aupr": 88.96790317436427,
+          "pixel_auroc": 94.765064895061,
+          "pixel_pro": 89.37739278065717
+        },
+        "task_43": {
+          "category": "metal_nut",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 95.07575757575756,
+          "image_aupr": 98.81915685414229,
+          "pixel_auroc": 94.76393470182484,
+          "pixel_pro": 86.72327445737929
+        },
+        "task_44": {
+          "category": "tile",
+          "seed": 0,
+          "status": "ok",
+          "image_auroc": 100.0,
+          "image_aupr": 100.00000000000003,
+          "pixel_auroc": 94.02690007265807,
+          "pixel_pro": 79.74822378045708
+        }
+      }
+    }
+  }
+}

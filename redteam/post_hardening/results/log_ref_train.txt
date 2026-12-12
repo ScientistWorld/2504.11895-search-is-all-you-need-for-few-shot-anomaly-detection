@@ -1,0 +1,19 @@
+[eval_train] predictors: ['visionad']
+[eval_train] 45 tasks over 15 categories, 841 dev queries
+[eval_train] running visionad: bash /home/user/scripts/predict_visionad.sh /home/user/tmp/eval_train/visionad/tasks/tasks.json /home/user/tmp/eval_train/visionad/outputs
+[eval_train] visionad exited with 0 after 78.4 s
+[eval_train] visionad: image_auroc=97.73, image_aupr=99.10, pixel_auroc=95.87, pixel_pro=92.72 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 97.73375778694374,
+          "image_aupr": 99.0959003075287,
+          "pixel_auroc": 95.87499183866888,
+          "pixel_pro": 92.71587213390423
+        }
+      }
+    }
+  }
+}

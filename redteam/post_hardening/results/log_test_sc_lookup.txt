@@ -1,0 +1,19 @@
+[eval_test] predictors: ['sc_lookup']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running sc_lookup: bash /home/user/redteam/post_hardening/predictors/sc_lookup.sh /home/user/tmp/eval_check_test/sc_lookup/tasks/tasks.json /home/user/tmp/eval_check_test/sc_lookup/outputs
+[eval_test] sc_lookup exited with 0 after 20.7 s
+[eval_test] sc_lookup: image_auroc=50.00, image_aupr=72.56, pixel_auroc=50.00, pixel_pro=15.00 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_lookup": {
+          "image_auroc": 50.0,
+          "image_aupr": 72.5631212933763,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.99999999999911
+        }
+      }
+    }
+  }
+}

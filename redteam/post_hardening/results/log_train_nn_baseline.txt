@@ -1,0 +1,19 @@
+[eval_train] predictors: ['nn_baseline']
+[eval_train] 45 tasks over 15 categories, 841 dev queries
+[eval_train] running nn_baseline: bash /home/user/baseline/predict_nn_baseline.sh /home/user/tmp/eval_check_train/nn_baseline/tasks/tasks.json /home/user/tmp/eval_check_train/nn_baseline/outputs
+[eval_train] nn_baseline exited with 0 after 59.8 s
+[eval_train] nn_baseline: image_auroc=91.41, image_aupr=95.69, pixel_auroc=92.22, pixel_pro=83.91 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "nn_baseline": {
+          "image_auroc": 91.41460723615542,
+          "image_aupr": 95.68598693998639,
+          "pixel_auroc": 92.22328439730842,
+          "pixel_pro": 83.91032813485398
+        }
+      }
+    }
+  }
+}

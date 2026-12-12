@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Post-hardening check: selftest + smoke, reference (ViT-L VisionAD) on dev and hidden test through the new evaluators, honest variants (res512/res640/ViT-S/ablation/NN baseline), shortcut predictors, analysis and validate."

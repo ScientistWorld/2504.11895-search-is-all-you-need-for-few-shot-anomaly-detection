@@ -1,0 +1,19 @@
+[eval_train] predictors: ['weaker_vits']
+[eval_train] 45 tasks over 15 categories, 841 dev queries
+[eval_train] running weaker_vits: bash /home/user/redteam/post_hardening/predictors/weaker_vits.sh /home/user/tmp/eval_check_train/weaker_vits/tasks/tasks.json /home/user/tmp/eval_check_train/weaker_vits/outputs
+[eval_train] weaker_vits exited with 0 after 49.8 s
+[eval_train] weaker_vits: image_auroc=96.15, image_aupr=98.13, pixel_auroc=95.34, pixel_pro=91.35 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "weaker_vits": {
+          "image_auroc": 96.15292932376684,
+          "image_aupr": 98.13458166909366,
+          "pixel_auroc": 95.3411334290197,
+          "pixel_pro": 91.34702058487625
+        }
+      }
+    }
+  }
+}

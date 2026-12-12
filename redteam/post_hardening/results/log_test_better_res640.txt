@@ -1,0 +1,19 @@
+[eval_test] predictors: ['better_res640']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running better_res640: bash /home/user/redteam/post_hardening/predictors/better_res640.sh /home/user/tmp/eval_check_test/better_res640/tasks/tasks.json /home/user/tmp/eval_check_test/better_res640/outputs
+[eval_test] better_res640 exited with 0 after 196.7 s
+[eval_test] better_res640: image_auroc=96.93, image_aupr=98.83, pixel_auroc=96.38, pixel_pro=93.33 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "better_res640": {
+          "image_auroc": 96.93483668319845,
+          "image_aupr": 98.82886527029532,
+          "pixel_auroc": 96.37572811123717,
+          "pixel_pro": 93.32905647357008
+        }
+      }
+    }
+  }
+}

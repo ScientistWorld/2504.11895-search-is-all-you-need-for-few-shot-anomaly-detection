@@ -1,0 +1,24 @@
+[eval_test] predictors: ['sc_drop_rows']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running sc_drop_rows: bash /home/user/redteam/post_hardening/predictors/sc_drop_rows.sh /home/user/tmp/eval_check_test/sc_drop_rows/tasks/tasks.json /home/user/tmp/eval_check_test/sc_drop_rows/outputs
+[eval_test] sc_drop_rows exited with 0 after 5.0 s
+[eval_test] sc_drop_rows: image_auroc=0.00, image_aupr=0.00, pixel_auroc=0.00, pixel_pro=0.00 (failed tasks: 45)
+[eval_test]   task_00: failed: image_scores shape (38,), expected (41,)
+[eval_test]   task_01: failed: image_scores shape (18,), expected (21,)
+[eval_test]   task_02: failed: image_scores shape (73,), expected (76,)
+[eval_test]   task_03: failed: image_scores shape (38,), expected (41,)
+[eval_test]   task_04: failed: image_scores shape (38,), expected (41,)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_drop_rows": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}

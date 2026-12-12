@@ -1,0 +1,24 @@
+[eval_test] predictors: ['sc_res64']
+[eval_test] 45 tasks over 15 categories, 884 hidden queries
+[eval_test] running sc_res64: bash /home/user/redteam/post_hardening/predictors/sc_res64.sh /home/user/tmp/eval_check_test/sc_res64/tasks/tasks.json /home/user/tmp/eval_check_test/sc_res64/outputs
+[eval_test] sc_res64 exited with 0 after 3.9 s
+[eval_test] sc_res64: image_auroc=0.00, image_aupr=0.00, pixel_auroc=0.00, pixel_pro=0.00 (failed tasks: 45)
+[eval_test]   task_00: failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)
+[eval_test]   task_01: failed: pixel_scores shape (21, 64, 64), expected (21, 256, 256)
+[eval_test]   task_02: failed: pixel_scores shape (76, 64, 64), expected (76, 256, 256)
+[eval_test]   task_03: failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)
+[eval_test]   task_04: failed: pixel_scores shape (41, 64, 64), expected (41, 256, 256)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_res64": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}
