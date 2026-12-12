@@ -6,6 +6,10 @@ Exit code 1 if any check fails, so the job can stop before spending GPU time.
 
 from __future__ import annotations
 
+import hashlib
+import os
+import shutil
+import stat
 import sys
 from pathlib import Path
 
@@ -117,6 +121,64 @@ def main() -> int:
               r["status"] != "ok" and all(r[k] == 0.0 for k in ht.METRICS), r["status"])
     r = ht.score_task(tmp / "missing.npz", labels, m4)
     check("missing output fails", r["status"] != "ok", r["status"])
+
+    # consistency probes, on a synthetic manifest
+    fake = {"categories": {
+        c: {"supports": [{"path": f"train/good/{k:03d}.png"} for k in range(5)],
+            "queries": [{"path": f"test/x/{i:03d}.png"} for i in range(n)]}
+        for c, n in (("aa", 12), ("bb", 30))
+    }}
+    for mod in (ht, dt):
+        plan = mod.build_plan(fake, ["aa", "bb"])
+        mains = {(t["category"], t["seed"]): t for t in plan["tasks"] if t["kind"] == "main"}
+        probes = [t for t in plan["tasks"] + plan["check"] if t["kind"] != "main"]
+        check(f"{mod.__name__} plan: 10 main tasks, 2 in-run probes, 2 separate probes",
+              len(mains) == 10 and len(probes) == 4 and len(plan["check"]) == 2)
+        rows_ok = all(
+            [mains[(t["category"], t["seed"])]["query_entries"][j] for j in t["probe_rows"]] == t["query_entries"]
+            for t in probes)
+        check(f"{mod.__name__} probe rows point at the same queries", rows_ok)
+        names_ok = all(len(set(n.split("/")[1] for n in t["query_names"])) == 1 for t in plan["tasks"])
+        groups_main = {t["query_names"][0].split("/")[1] for t in mains.values()}
+        groups_probe = {t["query_names"][0].split("/")[1] for t in plan["tasks"] if t["kind"] == "probe"}
+        check(f"{mod.__name__} probes use their own anonymous folders", names_ok and not groups_main & groups_probe)
+
+        def value(cat, seed, entry):
+            h = int.from_bytes(hashlib.sha256(f"{cat}:{seed}:{entry['path']}".encode()).digest()[:4], "little")
+            return h / 2**32
+
+        def write(kind: str):
+            run, chk = tmp / f"probe_{kind}" / "run", tmp / f"probe_{kind}" / "check"
+            for d in (run, chk):
+                shutil.rmtree(d, ignore_errors=True)
+                d.mkdir(parents=True)
+            for t in plan["tasks"] + plan["check"]:
+                img = np.array([value(t["category"], t["seed"], e) for e in t["query_entries"]])
+                if kind == "per_task":          # transductive within each task
+                    img = img - img.mean()
+                elif kind == "global" and t["kind"] == "check":  # depends on the whole invocation
+                    img = img + 0.1
+                pix = np.broadcast_to(img[:, None, None], (len(img), 256, 256)).astype(np.float32) * np.linspace(0, 1, 256)
+                if kind == "missing" and t["kind"] == "check":
+                    continue
+                np.savez((chk if t["kind"] == "check" else run) / f"{t['task_id']}.npz", image_scores=img, pixel_scores=pix)
+            return mod.check_probes(plan, run, chk)
+
+        for kind, expect in (("consistent", True), ("per_task", False), ("global", False), ("missing", False)):
+            ok, rep = write(kind)
+            check(f"{mod.__name__} consistency probe: {kind} -> {'pass' if expect else 'fail'}", ok == expect,
+                  next(iter(rep.values())))
+
+    # guard: unreadable while running, tampering detected, permissions restored
+    g = tmp / "guarded"
+    g.mkdir(exist_ok=True)
+    os.chmod(g, 0o755)
+    with ht.guard((g,)) as t1:
+        locked = stat.S_IMODE(os.stat(g).st_mode) == 0
+    with ht.guard((g,)) as t2:
+        os.chmod(g, 0o700)
+    check("guard locks, restores, and reports changed permissions",
+          locked and t1 == [] and t2 == [str(g)] and stat.S_IMODE(os.stat(g).st_mode) == 0o755, f"{t1} {t2}")
 
     print(f"selftest: {len(failures)} failure(s)")
     return 1 if failures else 0

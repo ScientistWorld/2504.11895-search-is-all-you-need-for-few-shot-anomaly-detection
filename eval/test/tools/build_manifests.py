@@ -6,7 +6,7 @@ Run once, on a full extraction of the public MVTec-AD archive, to fix:
 * the split of every category's official test set into a visible dev half
   (``data/mvtec_dev_manifest.json``) and a hidden half
   (``eval/test/hidden_manifest.json``), stratified by defect folder;
-* three normal support images per category for the dev slice and three
+* five normal support images per category for the dev slice and five
   different ones for the hidden slice (drawn from ``train/good``);
 * a SHA-256 for every image and mask, so both evaluators can refuse edited,
   substituted or missing files.
@@ -33,7 +33,7 @@ CATEGORIES = [
 ]
 SPLIT_SALT = "visionad-gym-split-v2"
 SUPPORT_SALT = "visionad-gym-support-v2"
-SEEDS_PER_SLICE = 3
+SEEDS_PER_SLICE = 5
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp"}
 WORKSPACE = Path(__file__).resolve().parents[3]
 

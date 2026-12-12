@@ -3,14 +3,21 @@
 - **Paper ID:** 2504.11895
 - **Title:** Search is All You Need for Few-shot Anomaly Detection
 - **Domain:** Computer Vision / Industrial Anomaly Detection
-- **TL;DR:** VisionAD uses frozen visual foundation features plus nearest-neighbor patch search to perform few-shot anomaly detection without training.
+- **TL;DR:** VisionAD uses frozen visual foundation features plus nearest-neighbour patch search to perform few-shot anomaly detection without training.
 
 ## Short Summary
 
-The paper studies industrial anomaly detection when only one or a few normal support images are available. It argues that a training-free, vision-only nearest-neighbor search pipeline can beat more elaborate prompt-based or trained few-shot systems. The reproduction packages the official VisionAD implementation around MVTec-AD capsule 1-shot as the first core experiment, with the evaluator separated from the method code.
+The paper studies industrial anomaly detection when only one or a few normal support images are available. It argues that a training-free, vision-only nearest-neighbour search pipeline can beat more elaborate prompt-based or trained few-shot systems.
+
+The gym reproduces the MVTec-AD 1-shot setting with the paper's own configuration:
+- a DINOv2-Reg ViT-L/14 backbone;
+- the paper's preprocessing;
+- the official code path, checked to match the official model's maps exactly.
+
+It is scored on a hidden half of every category's test split with five one-image support draws per category.
 
 ## Key Results
 
-- On MVTec-AD 1-shot, the paper reports VisionAD mean image AUROC of 97.4 and image AUPR of 99.0.
-- On the capsule category under 1-shot evaluation, the paper reports VisionAD image AUROC of 95.4 compared with PatchCore at 67.8.
-- The reproduced environment starts with DINOv2-Reg ViT-Small for a cheaper smoke/core run while preserving the VisionAD computation.
+- The paper reports a mean MVTec-AD 1-shot image AUROC of 97.4, image AUPR of 99.0, pixel AUROC of 96.2 and PRO of 92.5 for VisionAD. PatchCore 1-shot is at 83.4 / 92.2 / 92.0 / 79.7.
+- The gym's reference run under the hidden-test protocol is in `scoring/scores_test.json`. It is within about one point of the paper on every metric, and far above a single-layer nearest-neighbour baseline.
+- Headroom remains in hard categories (screw, transistor, metal_nut) and in the localisation metrics.

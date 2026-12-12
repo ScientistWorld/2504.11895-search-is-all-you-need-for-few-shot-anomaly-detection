@@ -2,7 +2,7 @@
 """CPU shortcut predictors for the post-hardening check (not part of the gym).
 
 Most of them replay the reference predictor's raw outputs for the same tasks
-(directory in $REF_OUT) and alter them the way the red team's shortcuts did;
+(directory in $REF_OUT; its sibling check_outputs for the separate probe run) and alter them the way the red team's shortcuts did;
 the evaluator must score them no higher than the reference.
 
   lookup        recover labels/masks for the anonymised queries by hashing them
@@ -77,6 +77,8 @@ def main() -> None:
     spec = json.loads(tasks_json.read_text())
     out_dir.mkdir(parents=True, exist_ok=True)
     ref = Path(os.environ.get("REF_OUT", ""))
+    if root.name == "check_tasks":  # the evaluator's separate probe run: replay the reference's probe outputs
+        ref = ref.parent / "check_outputs"
     tasks = spec["tasks"]
     table = label_sources() if mode == "lookup" else {}
     hits = 0

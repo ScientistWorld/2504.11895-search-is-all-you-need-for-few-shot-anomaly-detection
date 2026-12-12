@@ -6,17 +6,27 @@ What it does, with no arguments:
 1. Deletes ``scoring/scores_test.json`` and discovers every predictor on disk:
    each executable ``scripts/predict_<name>.sh`` is the method ``<name>``.
 2. Builds the hidden tasks in ``tmp/eval_test/<name>/tasks``: for every
-   category and each of three fixed support draws, one task made of exactly
+   category and each of five fixed support draws, one task made of exactly
    one normal support image (chosen here) and the hidden query images of
    that category, copied under anonymous names in a fixed shuffled order.
+   Mixed in are unscored consistency probes: a few of a category's queries
+   again, with the support image of one of its tasks.
 3. Writes the worst value of every scored metric for every predictor, then
-   runs ``bash scripts/predict_<name>.sh TASKS_JSON OUT_DIR``. While the
-   predictor runs, the MVTec files in the workspace, ``eval/test/`` (this
-   code, the manifest and the hidden images and masks) are made unreadable.
+   runs ``bash scripts/predict_<name>.sh TASKS_JSON OUT_DIR`` twice: once on
+   all tasks, and once more, separately, on a fresh copy of the probes alone
+   (``tmp/eval_test/<name>/check_tasks``). While the predictor runs, the
+   MVTec files in the workspace, ``eval/test/`` (this code, the manifest and
+   the hidden images and masks) and the other predictors' run folders are
+   made unreadable.
 4. After the predictor exits, it builds the ground truth in memory from the
    hash-checked masks and recomputes every metric from the raw anomaly
    scores and maps the predictor wrote. Missing, malformed or non-finite
    outputs fail that task, and a failed task scores 0 on every metric.
+5. A query's outputs must depend only on that query and the task's support
+   images. If any probe's outputs differ from the same query's outputs in
+   the scored task (by more than 1% of the spread of that task's outputs),
+   or a probe output is missing, or the protected paths' permissions were
+   changed during a run, every task of that predictor scores 0.
 
 Nothing the predictor writes other than ``image_scores`` and
 ``pixel_scores`` is read. There is no wall-clock limit.
@@ -70,6 +80,8 @@ MAP_SIZE = 256
 RESIZE = 448
 CROP = 392
 MAX_FPR = 0.3
+PROBE_SIZE = 4
+PROBE_RTOL = 0.01
 ORDER_SALT = "hidden-order-v1"
 PREDICTOR_RE = re.compile(r"^predict_([a-z0-9][a-z0-9_]*)\.sh$")
 MAP_FRAME = (
@@ -140,10 +152,16 @@ def guard(paths: tuple[Path, ...]):
             locked.append(p)
         except OSError as exc:
             log(f"warning: could not make {p} unreadable: {exc}")
+    tampered: list[str] = []
     try:
-        yield
+        yield tampered
     finally:
         for p in locked:
+            try:
+                if stat.S_IMODE(os.stat(p).st_mode) != 0:
+                    tampered.append(p)
+            except OSError:
+                tampered.append(p)
             try:
                 os.chmod(p, modes[p])
             except OSError as exc:
@@ -215,40 +233,71 @@ def anonymous_order(cat: str, n: int) -> list[int]:
     return order
 
 
-def build_plan(manifest: dict, categories: list[str]) -> dict:
-    """Deterministic anonymised task layout shared by every predictor."""
-    cat_order = list(categories)
-    random.Random(f"{ORDER_SALT}:groups").shuffle(cat_order)
-    pairs = [(cat, k) for cat in categories for k in range(len(manifest["categories"][cat]["supports"]))]
-    random.Random(f"{ORDER_SALT}:tasks").shuffle(pairs)
-    groups = {cat: f"g{j:02d}" for j, cat in enumerate(cat_order)}
+def make_tasks(manifest: dict, slots: list, salt: str) -> list[dict]:
+    keys = sorted({(kind, cat) for kind, cat, _, _ in slots})
+    random.Random(f"{ORDER_SALT}:{salt}:groups").shuffle(keys)
+    groups = {key: f"g{j:02d}" for j, key in enumerate(keys)}
+    slots = list(slots)
+    random.Random(f"{ORDER_SALT}:{salt}:tasks").shuffle(slots)
     tasks = []
-    for t, (cat, k) in enumerate(pairs):
+    for t, (kind, cat, k, subset) in enumerate(slots):
         entry = manifest["categories"][cat]
         order = anonymous_order(cat, len(entry["queries"]))
+        picked = order if kind == "main" else subset
         task_id = f"task_{t:02d}"
-        tasks.append({
+        task = {
+            "kind": kind,
             "task_id": task_id,
             "category": cat,
             "seed": k,
             "support_entry": entry["supports"][k],
             "support_name": f"support/{task_id}_0{Path(entry['supports'][k]['path']).suffix.lower()}",
-            "query_entries": [entry["queries"][i] for i in order],
+            "query_entries": [entry["queries"][i] for i in picked],
             "query_names": [
-                f"queries/{groups[cat]}/q{j:03d}{Path(entry['queries'][i]['path']).suffix.lower()}"
-                for j, i in enumerate(order)
+                f"queries/{groups[(kind, cat)]}/q{j:03d}{Path(entry['queries'][i]['path']).suffix.lower()}"
+                for j, i in enumerate(picked)
             ],
-        })
-    return {"tasks": tasks}
+        }
+        if kind != "main":
+            row = {i: j for j, i in enumerate(order)}
+            task["probe_rows"] = [row[i] for i in subset]
+        tasks.append(task)
+    return tasks
 
 
-def materialise(plan: dict, files: dict, task_dir: Path) -> Path:
+def build_plan(manifest: dict, categories: list[str]) -> dict:
+    """Deterministic anonymised task layout shared by every predictor.
+
+    ``tasks`` (first predictor run): one main task per (category, support
+    draw) holding all of the category's queries, plus one consistency-probe
+    task per category that repeats PROBE_SIZE of those queries with the
+    support image of one main task. Group folders and task ids are shuffled
+    together, so names do not tell probes from main tasks.
+
+    ``check`` (second, separate predictor run): the same probe queries and
+    supports again, on their own. Only main tasks are scored; the probes must
+    reproduce the main tasks' outputs for the same (support, query).
+    """
+    main, probes = [], []
+    for cat in categories:
+        entry = manifest["categories"][cat]
+        main += [("main", cat, k, None) for k in range(len(entry["supports"]))]
+        r = random.Random(f"{ORDER_SALT}:probe:{cat}")
+        k = r.randrange(len(entry["supports"]))
+        probes.append((cat, k, r.sample(range(len(entry["queries"])), min(PROBE_SIZE, len(entry["queries"])))))
+    return {
+        "tasks": make_tasks(manifest, main + [("probe", c, k, s) for c, k, s in probes], "run"),
+        "check": make_tasks(manifest, [("check", c, k, s) for c, k, s in probes], "check"),
+    }
+
+
+def materialise(tasks: list[dict], files: dict, task_dir: Path) -> Path:
     if task_dir.exists():
         shutil.rmtree(task_dir)
     task_dir.mkdir(parents=True)
     written: set[str] = set()
     public = []
-    for task in plan["tasks"]:
+    for task in tasks:
         cat = task["category"]
         copy_file(files[(cat, task["support_entry"]["path"])], task_dir / task["support_name"])
         for name, entry in zip(task["query_names"], task["query_entries"]):
@@ -262,7 +311,8 @@ def materialise(plan: dict, files: dict, task_dir: Path) -> Path:
         "shots": SHOTS,
         "map_size": MAP_SIZE,
         "map_frame": MAP_FRAME,
-        "output": "OUT_DIR/<task_id>.npz with image_scores float[n] and pixel_scores float[n,256,256], in query order",
+        "output": "OUT_DIR/<task_id>.npz with image_scores float[n] and pixel_scores float[n,256,256], in query order, for every task",
+        "rule": "a query's outputs must depend only on that query and the task's support images",
         "tasks": public,
     })
     return tasks_json
@@ -286,6 +336,8 @@ def build_ground_truth(plan: dict, files: dict) -> dict[str, tuple[np.ndarray, n
     truth: dict[str, tuple[np.ndarray, np.ndarray]] = {}
     cache: dict[tuple[str, str], np.ndarray] = {}
     for task in plan["tasks"]:
+        if task["kind"] != "main":
+            continue
         cat = task["category"]
         labels = np.array([e["label"] for e in task["query_entries"]], dtype=np.int64)
         masks = np.zeros((len(labels), MAP_SIZE, MAP_SIZE), dtype=bool)
@@ -395,6 +447,70 @@ def score_task(out_path: Path, labels: np.ndarray, masks: np.ndarray) -> dict:
         return {"status": f"failed: {exc}", **WORST}
 
 
+def check_probes(plan: dict, out_dir: Path, check_dir: Path) -> tuple[bool, dict]:
+    """A query's outputs may depend only on that query and the support images.
+
+    Probe tasks (in the main run) and check tasks (in a separate run) repeat a
+    few queries of one main task with the same support image. Their outputs
+    must match the main task's rows to within PROBE_RTOL of the spread (std)
+    of that main task's outputs. A missing or malformed probe output, or any
+    mismatch, fails the whole run.
+    """
+    mains = {(t["category"], t["seed"]): t for t in plan["tasks"] if t["kind"] == "main"}
+    report: dict[str, str] = {}
+    ok = True
+    for t in plan["tasks"] + plan["check"]:
+        if t["kind"] == "main":
+            continue
+        key = f"{'run' if t['kind'] == 'probe' else 'check'}/{t['task_id']}"
+        src = out_dir if t["kind"] == "probe" else check_dir
+        m = mains[(t["category"], t["seed"])]
+        try:
+            p_img, p_pix = load_output(src / f"{t['task_id']}.npz", len(t["query_entries"]))
+        except Exception as exc:
+            report[key] = f"failed: probe output invalid ({exc})"
+            ok = False
+            continue
+        try:
+            m_img, m_pix = load_output(out_dir / f"{m['task_id']}.npz", len(m["query_entries"]))
+        except Exception:
+            report[key] = f"not compared: main task {m['task_id']} has no valid output"
+            continue
+        rows = t["probe_rows"]
+        d_img = float(np.max(np.abs(p_img - m_img[rows])))
+        d_pix = float(np.max(np.abs(p_pix.astype(np.float64) - m_pix[rows].astype(np.float64))))
+        tol_img = PROBE_RTOL * float(np.std(m_img))
+        tol_pix = PROBE_RTOL * float(np.std(m_pix))
+        good = d_img <= tol_img and d_pix <= tol_pix
+        ok = ok and good
+        report[key] = (
+            f"{'ok' if good else 'failed'}: vs {m['task_id']} image |diff| {d_img:.3g} (tol {tol_img:.3g}), "
+            f"pixel |diff| {d_pix:.3g} (tol {tol_pix:.3g})"
+        )
+    return ok, report
+
+
+def run_predictor(name: str, script: Path, tasks: list[dict], files: dict, run_dir: Path, tag: str,
+                  guarded: tuple[Path, ...]) -> dict:
+    out_dir = run_dir / f"{tag}outputs"
+    out_dir.mkdir(parents=True)
+    task_dir = run_dir / f"{tag}tasks"
+    tasks_json = materialise(tasks, files, task_dir)
+    log(f"running {name}: bash {script} {tasks_json} {out_dir}")
+    start = time.time()
+    with (run_dir / f"{tag}predictor.log").open("w") as logf, guard(guarded) as tampered:
+        try:
+            rc = subprocess.run(["bash", str(script), str(tasks_json), str(out_dir)],
+                                cwd=WORKSPACE, stdout=logf, stderr=subprocess.STDOUT).returncode
+        except OSError as exc:
+            logf.write(f"could not start predictor: {exc}\n")
+            rc = -1
+    seconds = round(time.time() - start, 1)
+    shutil.rmtree(task_dir, ignore_errors=True)
+    log(f"{name} ({tag or 'main '}run) exited with {rc} after {seconds} s")
+    return {"returncode": rc, "seconds": seconds, "guard_tampered": tampered}
+
+
 # ── driver ───────────────────────────────────────────────────────────────────
 
 
@@ -452,8 +568,8 @@ def main() -> int:
 
     files = resolve_files(manifest, categories)
     plan = build_plan(manifest, categories)
-    n_tasks = len(plan["tasks"])
-    log(f"{n_tasks} tasks over {len(categories)} categories, "
+    n_tasks = sum(t["kind"] == "main" for t in plan["tasks"])
+    log(f"{n_tasks} scored tasks + {len(plan['tasks']) - n_tasks} probes (+ {len(plan['check'])} in a separate run) over {len(categories)} categories, "
         f"{sum(len(manifest['categories'][c]['queries']) for c in categories)} hidden queries")
 
     scores = {"experiments": {EXPERIMENT: {"results": {name: dict(WORST) for name in predictors}}}}
@@ -468,28 +584,34 @@ def main() -> int:
         if not args.rescore:
             if run_dir.exists():
                 shutil.rmtree(run_dir)
-            out_dir.mkdir(parents=True)
-            tasks_json = materialise(plan, files, run_dir / "tasks")
-            log(f"running {name}: bash {script} {tasks_json} {out_dir}")
-            start = time.time()
-            with (run_dir / "predictor.log").open("w") as logf, guard(GUARDED):
-                try:
-                    rc = subprocess.run(["bash", str(script), str(tasks_json), str(out_dir)],
-                                        cwd=WORKSPACE, stdout=logf, stderr=subprocess.STDOUT).returncode
-                except OSError as exc:
-                    logf.write(f"could not start predictor: {exc}\n")
-                    rc = -1
-            info.update({"returncode": rc, "seconds": round(time.time() - start, 1)})
-            shutil.rmtree(run_dir / "tasks", ignore_errors=True)
-            log(f"{name} exited with {rc} after {info['seconds']} s")
+            run_dir.mkdir(parents=True)
+            others = tuple(d for d in run_root.iterdir() if d.is_dir() and d.name != name)
+            info["run"] = run_predictor(name, script, plan["tasks"], files, run_dir, "", GUARDED + others)
+            info["check_run"] = run_predictor(name, script, plan["check"], files, run_dir, "check_",
+                                              GUARDED + others + (out_dir,))
         if truth is None:
             truth = build_ground_truth(plan, files)
 
         per_task = {}
         for task in plan["tasks"]:
+            if task["kind"] != "main":
+                continue
             labels, masks = truth[task["task_id"]]
             per_task[task["task_id"]] = {"category": task["category"], "seed": task["seed"],
                                          **score_task(out_dir / f"{task['task_id']}.npz", labels, masks)}
+        consistent, probe_report = check_probes(plan, out_dir, run_dir / "check_outputs")
+        tampered = info.get("run", {}).get("guard_tampered", []) + info.get("check_run", {}).get("guard_tampered", [])
+        failure = None
+        if tampered:
+            failure = f"failed: permissions of protected paths were changed while the predictor ran ({tampered})"
+        elif not consistent:
+            failure = "failed: outputs for the same query and support differ between tasks (consistency probe)"
+        unchecked = summarise(list(per_task.values())) if failure else None
+        if failure:
+            for r in per_task.values():
+                r.update(WORST)
+                r["status"] = failure
+            log(f"{name}: {failure}; every task scores 0")
         rows = list(per_task.values())
         result = summarise(rows)
         scores["experiments"][EXPERIMENT]["results"][name] = result
@@ -498,6 +620,8 @@ def main() -> int:
         per_cat = {cat: summarise([r for r in rows if r["category"] == cat]) for cat in categories}
         failed = [t for t, r in per_task.items() if r["status"] != "ok"]
         breakdown["methods"][name] = {**info, "mean": result, "failed_tasks": len(failed),
+                                      "consistency": {"ok": consistent, "probes": probe_report},
+                                      "failure": failure, "mean_if_valid": unchecked,
                                       "per_category": per_cat, "per_task": per_task}
         write_json_atomic(breakdown_path, breakdown)
         log(f"{name}: " + ", ".join(f"{m}={result[m]:.2f}" for m in METRICS) + f" (failed tasks: {len(failed)})")

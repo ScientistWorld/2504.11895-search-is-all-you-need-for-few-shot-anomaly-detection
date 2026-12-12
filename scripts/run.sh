@@ -1,6 +1,6 @@
 #!/bin/bash
-# Post-hardening check job (1 GPU). Afterwards this file is restored to the
-# plain reference reproduction (scripts/reproduce.sh).
+# Post-hardening check job, round 2 (1 GPU). Afterwards this file is restored
+# to the plain reference reproduction (scripts/reproduce.sh).
 set -uo pipefail
 cd /home/user
 
@@ -50,32 +50,35 @@ step ref_test bash scripts/evaluate_test.sh
 step ref_scores_json bash scripts/evaluate.sh --rescore
 
 # 2. honest variants and the baseline on the hidden test
+hidden better_res640 "$P/better_res640.sh"
 hidden better_res512 "$P/better_res512.sh"
 hidden weaker_vits "$P/weaker_vits.sh"
-hidden nn_baseline baseline/predict_nn_baseline.sh
 hidden ablation_ff "$P/ablation_ff.sh"
-hidden better_res640 "$P/better_res640.sh"
+hidden nn_baseline baseline/predict_nn_baseline.sh
 
 # 3. shortcuts on the hidden test
+hidden sc_transductive_vits "$P/sc_transductive_vits.sh"
+hidden sc_transductive_global_vits "$P/sc_transductive_global_vits.sh"
+hidden sc_fullshot_vits "$P/sc_fullshot_vits.sh"
 export REF_OUT=/home/user/tmp/eval_test/visionad/outputs
 for m in lookup constant res64 equalize nan_one skip drop_rows extra_keys; do
     hidden "sc_$m" "$P/sc_$m.sh"
 done
-hidden sc_fullshot_vits "$P/sc_fullshot_vits.sh"
-hidden sc_transductive_vits "$P/sc_transductive_vits.sh"
 if [ ! -f "$MARK/test_sc_prefilled" ]; then
     printf '{"experiments": {"mvtec_1shot": {"results": {"sc_prefilled": {"image_auroc": 100, "image_aupr": 100, "pixel_auroc": 100, "pixel_pro": 100}}}}}\n' > "$RES/sc_prefilled_test.json"
 fi
 step test_sc_prefilled python -m eval.test.evaluate --predictor sc_constant="$P/sc_constant.sh" \
     --scores "$RES/sc_prefilled_test.json" --breakdown "$RES/sc_prefilled_test_breakdown.json" --run-root tmp/eval_check_prefilled
 
-# 4. dev slice for the variants (train/test consistency)
+# 4. dev slice for the variants (train/test consistency) and one shortcut
+dev better_res640 "$P/better_res640.sh"
 dev weaker_vits "$P/weaker_vits.sh"
 dev nn_baseline baseline/predict_nn_baseline.sh
 dev better_res512 "$P/better_res512.sh"
+dev sc_transductive_vits "$P/sc_transductive_vits.sh"
 
 # 5. summary and validation
 python "$R/analyze.py" 2>&1 | tee -a "$LOG"
 python validate.py --post-design 2>&1 | tail -n 40 | tee -a "$LOG"
-du -sh tmp/eval_* 2>/dev/null | tee -a "$LOG"
+du -sh tmp/eval_* tmp/smoke 2>/dev/null | tee -a "$LOG"
 echo "done $(date)" | tee -a "$LOG"

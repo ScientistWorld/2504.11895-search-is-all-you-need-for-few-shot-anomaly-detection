@@ -1,25 +1,33 @@
 # Scientist Constraints
 
-## Data
+A method is a predictor `scripts/predict_<name>.sh TASKS_JSON OUT_DIR` (format in `briefing/evaluation.md`). It must satisfy all of the following.
 
-Use the provided MVTec-AD category data in `data/downloads/mvtec_anomaly_detection/`. Category test splits must not be used as support data, for threshold tuning, or for any optimization loop. The support budget for each benchmark target is exactly one normal training image selected by the fixed seed used in the reproduction scripts.
+## Data (enforced)
 
-## Training Budget
+- **One normal image per task.** The only normal reference for a task is the support image listed in that task. Do not use other MVTec images, the train split or other categories' images, as extra references or for any tuning.
+- **A query's outputs depend only on that query and the task's support image.** Do not use the other queries of a task or of the run: no mutual scoring, test-set statistics or normalisation across queries. Do not carry state between runs. The evaluator repeats some queries in other tasks and in a separate run. Differences above 1% of a task's output spread fail the whole run, which then scores 0. Inference must be deterministic per image.
+- **No access to the dataset or the evaluator during a run.** The MVTec files, `eval/` and other predictors' run folders are made unreadable while a predictor runs. Changing their permissions fails the run. Do not embed labels, masks, file hashes or test-image content in the method.
 
-The target setting is training-free few-shot anomaly detection. `training_steps` must remain zero for methods submitted to the default `mvtec_<category>_1shot` scores unless a new experiment is explicitly added with a different constraint.
+## Training budget (rule)
 
-## Model Resources
+- The method is training-free with respect to MVTec. There is no training, fine-tuning, test-time training or hyperparameter search on MVTec test images, and the hidden slice is never used for tuning.
+- Tune only on the dev slice (`scripts/evaluate_train.sh`).
 
-For direct comparison against the default score, use the same packaged pretrained image-encoder resource scale. Larger encoders, ensembles, extra pretraining data, or other substantial resource increases should be reported as separate experiments because resource scaling is not a direct methodological improvement under this benchmark target.
+## Model resources (rule)
 
-## Evaluation
+- Pretrained models must be frozen, generic, and publicly available. They must not be trained on industrial anomaly-detection data (MVTec-AD, VisA, Real-IAD, or similar).
+- The total size of pretrained models used at inference must not exceed that of the reference: one ViT-L/14, about 0.3B parameters.
+- No ensembles beyond that budget, and no other pure resource scaling presented as a method improvement. Changes in input resolution or feature processing are allowed.
 
-Evaluation must use `scripts/evaluate.sh` on saved prediction artifacts. Do not edit labels, masks, or evaluator code to improve results. Prediction artifacts must include image-level anomaly scores, pixel-level anomaly maps, and image paths for the full test split of each evaluated category. The evaluator derives labels and masks from the dataset files rather than trusting method-authored labels.
+## Outputs (enforced)
 
-## Compliance Checklist
+- Every task needs one `OUT_DIR/<task_id>.npz` with finite numeric `image_scores [n]` and `pixel_scores [n, 256, 256]`, in the frame described in `briefing/evaluation.md`.
+- Anything else in `OUT_DIR` is ignored. A missing or malformed output scores 0 for that task.
 
-- [ ] Uses only the provided MVTec-AD train/test data for the default targets
-- [ ] Uses exactly one normal support image for each 1-shot experiment
-- [ ] Does not train or tune on the category test splits
-- [ ] Reports `training_steps` truthfully
-- [ ] Evaluates through `scripts/evaluate.sh` without importing from `method/`
+## Compliance checklist
+
+- [ ] Uses only the given support image per task as normal reference
+- [ ] Each query's outputs are computed from that query and the support alone, deterministically
+- [ ] No training or tuning on MVTec test images; tuned on the dev slice only
+- [ ] Frozen generic pretrained models within the ViT-L budget, no AD-dataset training
+- [ ] Runs through `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh` without touching `eval/` or the data

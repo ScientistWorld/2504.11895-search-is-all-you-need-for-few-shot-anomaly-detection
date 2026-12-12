@@ -62,11 +62,15 @@ def main(slice_: str) -> str:
         return sum(sign[m] * (a[m] - b[m]) / (spread[m] if norm else 1.0) for m in metrics)
 
     lines = [f"### {slice_} slice (reference = visionad)\n",
-             "| method | source | img AUROC | img AUPR | px AUROC | PRO | failed tasks | raw rank Δ | per-draw raw Δ | bootstrap SE | norm Δ |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| method | source | img AUROC | img AUPR | px AUROC | PRO | failed tasks | probes | raw rank Δ | per-draw raw Δ | bootstrap SE | norm Δ | Δ if valid |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     rng = np.random.default_rng(0)
     for name, (src, res, bd) in sorted(rows.items(), key=lambda kv: -rank(kv[1][1], r0)):
-        per_draw, se, failed = "-", "-", "-"
+        per_draw, se, failed, probes, if_valid = "-", "-", "-", "-", "-"
+        if bd:
+            probes = "ok" if bd.get("consistency", {}).get("ok") else "FAILED"
+            if bd.get("mean_if_valid"):
+                if_valid = f"{rank(bd['mean_if_valid'], r0):+.2f}"
         if bd and ref_sc:
             failed = str(bd.get("failed_tasks", "-"))
             sc = per_seed_cat(bd["per_task"], metrics)
@@ -88,7 +92,8 @@ def main(slice_: str) -> str:
             se = f"{np.std(boots):.2f}"
         lines.append(
             f"| {name} | {src} | {res['image_auroc']:.2f} | {res['image_aupr']:.2f} | {res['pixel_auroc']:.2f} | "
-            f"{res['pixel_pro']:.2f} | {failed} | {rank(res, r0):+.2f} | {per_draw} | {se} | {rank(res, r0, True):+.2f} |"
+            f"{res['pixel_pro']:.2f} | {failed} | {probes} | {rank(res, r0):+.2f} | {per_draw} | {se} | "
+            f"{rank(res, r0, True):+.2f} | {if_valid} |"
         )
     if ref_sc:
         draws = []
@@ -98,8 +103,8 @@ def main(slice_: str) -> str:
         mean = {m: np.mean([d[m] for d in draws]) for m in metrics}
         dev = [rank(d, mean) for d in draws]
         lines.append(f"\nReference spread over its {len(draws)} support draws (raw rank of each draw minus the "
-                     f"3-draw mean): {' / '.join(f'{d:+.2f}' for d in dev)}; sd {np.std(dev, ddof=1):.2f}, "
-                     f"sd of the 3-draw mean {np.std(dev, ddof=1) / np.sqrt(len(dev)):.2f}.")
+                     f"{len(dev)}-draw mean): {' / '.join(f'{d:+.2f}' for d in dev)}; sd {np.std(dev, ddof=1):.2f}, "
+                     f"sd of the {len(dev)}-draw mean {np.std(dev, ddof=1) / np.sqrt(len(dev)):.2f}.")
     lines.append(f"\nSpread used for norm Δ: " + ", ".join(f"{m} {spread[m]:.2f}" for m in metrics) + "\n")
     return "\n".join(lines) + "\n"
 

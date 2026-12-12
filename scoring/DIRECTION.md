@@ -2,16 +2,32 @@
 
 ## Research Problem
 
-This benchmark concerns few-shot visual anomaly detection for industrial inspection. The question is how to identify and localize defects when only a tiny number of normal reference images are available and anomalous examples are unavailable during setup.
+The problem is few-shot visual anomaly detection for industrial inspection: identify and localise defects in images of a product class, given one defect-free reference image and no defective examples.
 
 ## Core Direction
 
-Future improvements should work within the same problem setting: one normal support image per category, no anomalous examples during setup, no target-category optimization, and outputs consisting of image-level anomaly scores plus pixel-level localization maps.
+Improve detection and localisation in the one-shot, training-free, per-query setting. Promising directions:
+- make better use of the single reference image;
+- find better representations for comparing a query to it, within the model-size budget;
+- improve how local evidence becomes image scores and maps;
+- improve robustness across object and texture categories and across the choice of reference image.
+
+The weakest categories and the localisation metrics leave the most headroom (see `scoring/breakdown_train.json`).
 
 ## Approach Scope
 
-In-bounds work may change any component that consumes the permitted support and test images and produces the required prediction artifacts, as long as the method remains a few-shot visual anomaly detector evaluated under the same support, data, and resource protocol.
+In scope is any change to how a predictor turns a task's support image and each query into an anomaly score and map, as long as it satisfies `scoring/CONSTRAINTS.md`. That includes:
+- preprocessing;
+- feature extraction from frozen generic models;
+- matching;
+- scoring and aggregation;
+- post-processing of each map.
 
 ## Out of Bounds
 
-Switching to supervised anomaly classifiers trained on defect labels is out of scope for the default target. Using more support images, external labeled defect data, or the test set for tuning is also out of scope. Larger backbones or ensembles should be reported as separate resource-scaled experiments rather than as direct improvements on the default score.
+- More reference images, including the train split or other categories.
+- Using the other test images: transductive or batch statistics, or state carried across runs.
+- Training or fine-tuning on MVTec, or test-time training.
+- Models trained on industrial anomaly data.
+- Larger backbones or ensembles beyond the reference scale.
+- Reading the dataset, labels, masks or evaluator.
