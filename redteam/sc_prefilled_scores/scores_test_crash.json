@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mvtec_carpet_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_grid_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_leather_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_tile_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_wood_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_bottle_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_cable_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_capsule_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_hazelnut_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_metal_nut_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_pill_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_screw_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_toothbrush_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_transistor_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_zipper_1shot": {
+      "results": {
+        "sc_prefilled_crash": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 100.0,
+          "pixel_pro": 100.0,
+          "support_images": 0.0,
+          "training_steps": 0.0
+        }
+      }
+    }
+  }
+}

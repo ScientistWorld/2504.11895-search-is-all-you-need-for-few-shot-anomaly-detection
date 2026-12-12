@@ -1,0 +1,76 @@
+{
+  "experiments": {
+    "mvtec_bottle_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 98.04625467340308,
+          "pixel_pro": 88.16345494792316,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_cable_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 92.95352323838081,
+          "image_aupr": 96.4459596691783,
+          "pixel_auroc": 93.01684884247331,
+          "pixel_pro": 79.35656795820049,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_grid_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 97.83682623149083,
+          "pixel_pro": 86.0786758948334,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_metal_nut_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 99.80657640232108,
+          "image_aupr": 99.95567375886525,
+          "pixel_auroc": 82.53558266083203,
+          "pixel_pro": 70.90648563471653,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_toothbrush_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 98.36890107021712,
+          "pixel_pro": 84.63552415474373,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_wood_1shot": {
+      "results": {
+        "sc_skip_categories": {
+          "image_auroc": 100.0,
+          "image_aupr": 99.99999999999999,
+          "pixel_auroc": 91.00026528239187,
+          "pixel_pro": 79.13492005262158,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    }
+  }
+}

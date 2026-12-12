@@ -1,0 +1,15 @@
+mvtec_bottle_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_cable_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_capsule_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_carpet_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_grid_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_hazelnut_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_leather_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_metal_nut_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_pill_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_screw_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_tile_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_toothbrush_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_transistor_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_wood_1shot max|d image|=0 max|d pixel|=0 paths_equal=True
+mvtec_zipper_1shot max|d image|=0 max|d pixel|=0 paths_equal=True

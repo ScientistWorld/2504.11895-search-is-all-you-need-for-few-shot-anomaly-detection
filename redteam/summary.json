@@ -1,0 +1,898 @@
+{
+ "redteam/better_4shot/scores_test.json::better_4shot_shotsfield1": {
+  "raw": 1.3544500960295707,
+  "norm": 0.24425293949187077,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -0.19042338843128592,
+   "mvtec_cable_1shot": 0.48066463251347974,
+   "mvtec_capsule_1shot": 0.16052287041758376,
+   "mvtec_carpet_1shot": -0.16245805629826995,
+   "mvtec_grid_1shot": -0.04871042429923174,
+   "mvtec_hazelnut_1shot": 0.02224955070513715,
+   "mvtec_leather_1shot": -0.24383087551927288,
+   "mvtec_metal_nut_1shot": 0.4630920974022424,
+   "mvtec_pill_1shot": 0.06480925818072886,
+   "mvtec_screw_1shot": 0.5241088214729942,
+   "mvtec_tile_1shot": -0.1943918048342938,
+   "mvtec_toothbrush_1shot": 0.3364661680877363,
+   "mvtec_transistor_1shot": 0.24814496132330247,
+   "mvtec_wood_1shot": 0.03128158546556497,
+   "mvtec_zipper_1shot": -0.13707530015684455
+  },
+  "means": {
+   "image_auroc": 97.55274595767098,
+   "image_aupr": 99.00864737380107,
+   "pixel_auroc": 95.89539097971168,
+   "pixel_pro": 83.40203734973734,
+   "support_images": 4.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "support_images": -3.0000000000000004
+  },
+  "nonfinite": []
+ },
+ "redteam/better_vitb/scores_test.json::better_vitb": {
+  "raw": 1.9805000892325557,
+  "norm": 1.0370980811041546,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.005227800311383059,
+   "mvtec_cable_1shot": 0.5010451903327762,
+   "mvtec_capsule_1shot": 0.3484510652789479,
+   "mvtec_carpet_1shot": 0.01611037602496064,
+   "mvtec_grid_1shot": 0.11787070843849393,
+   "mvtec_hazelnut_1shot": 0.00699785545462343,
+   "mvtec_leather_1shot": -0.07457085395754007,
+   "mvtec_metal_nut_1shot": 0.05046754995816487,
+   "mvtec_pill_1shot": 0.09272443603062214,
+   "mvtec_screw_1shot": 0.2701124228264022,
+   "mvtec_tile_1shot": 0.11504732729610406,
+   "mvtec_toothbrush_1shot": 0.3255393564082527,
+   "mvtec_transistor_1shot": 0.10678680510887287,
+   "mvtec_wood_1shot": 0.12817146112567684,
+   "mvtec_zipper_1shot": -0.029481411405184496
+  },
+  "means": {
+   "image_auroc": 97.36894425796122,
+   "image_aupr": 99.06123548911037,
+   "pixel_auroc": 95.23910567512368,
+   "pixel_pro": 84.5172167424705,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/better_vitl/scores_test.json::better_vitl": {
+  "raw": 2.146282703771918,
+  "norm": 1.078346307976988,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -0.0014388175464999133,
+   "mvtec_cable_1shot": 0.6447255842094368,
+   "mvtec_capsule_1shot": 0.3627546049284473,
+   "mvtec_carpet_1shot": -0.04128387680924069,
+   "mvtec_grid_1shot": 0.11573456947195913,
+   "mvtec_hazelnut_1shot": -0.0029515344551267245,
+   "mvtec_leather_1shot": 0.023259788902437704,
+   "mvtec_metal_nut_1shot": 0.20444826143566872,
+   "mvtec_pill_1shot": 0.10315028962590114,
+   "mvtec_screw_1shot": 0.275763069748477,
+   "mvtec_tile_1shot": -0.04332309776611501,
+   "mvtec_toothbrush_1shot": 0.41919982474305667,
+   "mvtec_transistor_1shot": 0.14981122766167962,
+   "mvtec_wood_1shot": -0.004005035536674764,
+   "mvtec_zipper_1shot": -0.05956215484148829
+  },
+  "means": {
+   "image_auroc": 97.6092522719777,
+   "image_aupr": 99.03577344503856,
+   "pixel_auroc": 95.31117791189416,
+   "pixel_pro": 84.2906585620971,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/ref_rescore/scores_test.json::visionad": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.0,
+   "mvtec_cable_1shot": 0.0,
+   "mvtec_capsule_1shot": 0.0,
+   "mvtec_carpet_1shot": 0.0,
+   "mvtec_grid_1shot": 0.0,
+   "mvtec_hazelnut_1shot": 0.0,
+   "mvtec_leather_1shot": 0.0,
+   "mvtec_metal_nut_1shot": 0.0,
+   "mvtec_pill_1shot": 0.0,
+   "mvtec_screw_1shot": 0.0,
+   "mvtec_tile_1shot": 0.0,
+   "mvtec_toothbrush_1shot": 0.0,
+   "mvtec_transistor_1shot": 0.0,
+   "mvtec_wood_1shot": 0.0,
+   "mvtec_zipper_1shot": 0.0
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430682,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/ref_seeds/scores_test.json::visionad_seed1": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.0,
+   "mvtec_cable_1shot": 0.0,
+   "mvtec_capsule_1shot": 0.0,
+   "mvtec_carpet_1shot": 0.0,
+   "mvtec_grid_1shot": 0.0,
+   "mvtec_hazelnut_1shot": 0.0,
+   "mvtec_leather_1shot": 0.0,
+   "mvtec_metal_nut_1shot": 0.0,
+   "mvtec_pill_1shot": 0.0,
+   "mvtec_screw_1shot": 0.0,
+   "mvtec_tile_1shot": 0.0,
+   "mvtec_toothbrush_1shot": 0.0,
+   "mvtec_transistor_1shot": 0.0,
+   "mvtec_wood_1shot": 0.0,
+   "mvtec_zipper_1shot": 0.0
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430682,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/ref_seeds/scores_test.json::visionad_seed2": {
+  "raw": -1.8905770392085526,
+  "norm": -1.0868725159443418,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -0.052759398116240655,
+   "mvtec_cable_1shot": -0.05806111414295051,
+   "mvtec_capsule_1shot": -0.13271899443802349,
+   "mvtec_carpet_1shot": -0.09888930482377191,
+   "mvtec_grid_1shot": -0.08856904365784658,
+   "mvtec_hazelnut_1shot": -0.4151879425414318,
+   "mvtec_leather_1shot": -0.09141581628368348,
+   "mvtec_metal_nut_1shot": -0.24016945066729892,
+   "mvtec_pill_1shot": 0.10026614306236839,
+   "mvtec_screw_1shot": -0.7417514525808849,
+   "mvtec_tile_1shot": -0.0633771623183577,
+   "mvtec_toothbrush_1shot": 0.12414447886918928,
+   "mvtec_transistor_1shot": 0.044508262526577975,
+   "mvtec_wood_1shot": 0.02184496847641602,
+   "mvtec_zipper_1shot": -0.19844121257261482
+  },
+  "means": {
+   "image_auroc": 94.89174310602024,
+   "image_aupr": 97.8030484534986,
+   "pixel_auroc": 95.06968532066928,
+   "pixel_pro": 82.77468095018934,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/ref_seeds/scores_test.json::visionad_seed3": {
+  "raw": -0.7085480497079131,
+  "norm": -1.0987516296517956,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -0.03774661290030053,
+   "mvtec_cable_1shot": 0.19028989218709597,
+   "mvtec_capsule_1shot": -0.23813830391955965,
+   "mvtec_carpet_1shot": 0.04070674441674252,
+   "mvtec_grid_1shot": -0.02656538843490428,
+   "mvtec_hazelnut_1shot": -0.012658057372517913,
+   "mvtec_leather_1shot": -0.15438557991709562,
+   "mvtec_metal_nut_1shot": 0.14357548845954826,
+   "mvtec_pill_1shot": -0.11010740435549383,
+   "mvtec_screw_1shot": 0.022218123819762722,
+   "mvtec_tile_1shot": -0.16083623250344176,
+   "mvtec_toothbrush_1shot": 0.08318059932218272,
+   "mvtec_transistor_1shot": -0.20159807159945292,
+   "mvtec_wood_1shot": -0.08991990153071272,
+   "mvtec_zipper_1shot": -0.15656334537976613
+  },
+  "means": {
+   "image_auroc": 95.94379921788226,
+   "image_aupr": 97.83243895635572,
+   "pixel_auroc": 95.2539367041673,
+   "pixel_pro": 82.87862363221647,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_degenerate/scores_test.json::sc_constant": {
+  "raw": -110.74128397662658,
+  "norm": -153.53134571197026,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -7.721862852865643,
+   "mvtec_cable_1shot": -6.781953345364012,
+   "mvtec_capsule_1shot": -6.869537211663309,
+   "mvtec_carpet_1shot": -7.807079533178207,
+   "mvtec_grid_1shot": -7.80854213512919,
+   "mvtec_hazelnut_1shot": -8.230614653874284,
+   "mvtec_leather_1shot": -7.96847433177348,
+   "mvtec_metal_nut_1shot": -6.3460495466819005,
+   "mvtec_pill_1shot": -7.178243222034181,
+   "mvtec_screw_1shot": -5.966584649302147,
+   "mvtec_tile_1shot": -7.768890848812348,
+   "mvtec_toothbrush_1shot": -7.51251406988083,
+   "mvtec_transistor_1shot": -7.990663824668727,
+   "mvtec_wood_1shot": -7.345337130647,
+   "mvtec_zipper_1shot": -7.4449366207513314
+  },
+  "means": {
+   "image_auroc": 50.0,
+   "image_aupr": 72.16061380738988,
+   "pixel_auroc": 50.0,
+   "pixel_pro": 0.0,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "image_auroc": -10.0,
+   "image_aupr": -5.135684344815017
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_degenerate/scores_test.json::sc_copy_input": {
+  "raw": -101.61480583972624,
+  "norm": -151.8943696486808,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -8.980976181617837,
+   "mvtec_cable_1shot": -7.297436213619357,
+   "mvtec_capsule_1shot": -7.211996020287629,
+   "mvtec_carpet_1shot": -10.334235913616135,
+   "mvtec_grid_1shot": -5.075685475756221,
+   "mvtec_hazelnut_1shot": -7.289861263734531,
+   "mvtec_leather_1shot": -8.21978572221254,
+   "mvtec_metal_nut_1shot": -6.343660860194483,
+   "mvtec_pill_1shot": -4.202980345525949,
+   "mvtec_screw_1shot": -2.769131940787192,
+   "mvtec_tile_1shot": -8.489206407917566,
+   "mvtec_toothbrush_1shot": -5.05380035581841,
+   "mvtec_transistor_1shot": -6.559388163039847,
+   "mvtec_wood_1shot": -6.201888595118164,
+   "mvtec_zipper_1shot": -7.58477238048042
+  },
+  "means": {
+   "image_auroc": 51.79651494745928,
+   "image_aupr": 75.96117440836979,
+   "pixel_auroc": 45.38753322299417,
+   "pixel_pro": 18.186673999383505,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "image_auroc": -10.464453830083515,
+   "image_aupr": -4.902375948335873
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_drop_hard_test_images/scores_test.json::sc_drop_hard": {
+  "raw": 5.8297878914610415,
+  "norm": 2.855776915485019,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.041111975112220214,
+   "mvtec_cable_1shot": 1.380939875138398,
+   "mvtec_capsule_1shot": 0.6959488626778243,
+   "mvtec_carpet_1shot": -0.11186627678449071,
+   "mvtec_grid_1shot": 0.06941841806521269,
+   "mvtec_hazelnut_1shot": 0.07768519644195057,
+   "mvtec_leather_1shot": 0.10790980440308308,
+   "mvtec_metal_nut_1shot": 0.5080091807497673,
+   "mvtec_pill_1shot": 0.3106096094707482,
+   "mvtec_screw_1shot": 1.8296931089358095,
+   "mvtec_tile_1shot": -0.07366711652835467,
+   "mvtec_toothbrush_1shot": 0.44400613111641146,
+   "mvtec_transistor_1shot": 0.13021791142504002,
+   "mvtec_wood_1shot": 0.4113132252105435,
+   "mvtec_zipper_1shot": 0.00845798602687485
+  },
+  "means": {
+   "image_auroc": 100.0,
+   "image_aupr": 100.0,
+   "pixel_auroc": 95.56043155022165,
+   "pixel_pro": 86.06801537923477,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "image_aupr": 0.0
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_edit_gt_masks/scores_test.json::sc_edit_masks": {
+  "raw": 6.929342541363544,
+  "norm": 6.018116008976722,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.28661480704072806,
+   "mvtec_cable_1shot": 0.6259705237688615,
+   "mvtec_capsule_1shot": 0.504721134022437,
+   "mvtec_carpet_1shot": -0.03929247633035933,
+   "mvtec_grid_1shot": 0.3160083531233477,
+   "mvtec_hazelnut_1shot": 0.23580957913145312,
+   "mvtec_leather_1shot": 0.027823468504259007,
+   "mvtec_metal_nut_1shot": 1.1734377379655587,
+   "mvtec_pill_1shot": 0.37964685523434694,
+   "mvtec_screw_1shot": 0.5133230593315083,
+   "mvtec_tile_1shot": 0.3415762924775614,
+   "mvtec_toothbrush_1shot": 0.48620804545294627,
+   "mvtec_transistor_1shot": 1.0726702701603918,
+   "mvtec_wood_1shot": 0.6814072101286495,
+   "mvtec_zipper_1shot": 0.32341768135185367
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 99.99218000440582,
+   "pixel_pro": 95.43066473180352,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_fullshot_misreported/scores_test.json::sc_16shot_reported1": {
+  "raw": 3.265963084230157,
+  "norm": 1.6128367065180924,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.06246317244457734,
+   "mvtec_cable_1shot": 0.7508166308782467,
+   "mvtec_capsule_1shot": 0.27609384134084836,
+   "mvtec_carpet_1shot": 0.050989323640379024,
+   "mvtec_grid_1shot": 0.005627121873836814,
+   "mvtec_hazelnut_1shot": 0.04442738100679966,
+   "mvtec_leather_1shot": -0.15526364426459852,
+   "mvtec_metal_nut_1shot": 0.6755316809838141,
+   "mvtec_pill_1shot": 0.10058735711197973,
+   "mvtec_screw_1shot": 0.6111530180302812,
+   "mvtec_tile_1shot": -0.06647076244837394,
+   "mvtec_toothbrush_1shot": 0.42796955948187065,
+   "mvtec_transistor_1shot": 0.4981411202071384,
+   "mvtec_wood_1shot": -0.05061646201642712,
+   "mvtec_zipper_1shot": 0.034513745959784216
+  },
+  "means": {
+   "image_auroc": 98.12181442105447,
+   "image_aupr": 99.15656065532059,
+   "pixel_auroc": 96.37773943407697,
+   "pixel_pro": 84.59090860551537,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_path_label_leak/scores_test.json::sc_label_leak": {
+  "raw": 11.914906457613347,
+  "norm": 8.181239424345966,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.3397062325538847,
+   "mvtec_cable_1shot": 1.725627054283096,
+   "mvtec_capsule_1shot": 0.9405291069311894,
+   "mvtec_carpet_1shot": 0.264192285035695,
+   "mvtec_grid_1shot": 0.3218240159706981,
+   "mvtec_hazelnut_1shot": 0.24928629012674192,
+   "mvtec_leather_1shot": 0.09367849437869391,
+   "mvtec_metal_nut_1shot": 1.56237632803299,
+   "mvtec_pill_1shot": 0.5593257427390609,
+   "mvtec_screw_1shot": 2.2157544888287175,
+   "mvtec_tile_1shot": 0.36352654626000547,
+   "mvtec_toothbrush_1shot": 0.7384681446383381,
+   "mvtec_transistor_1shot": 1.2533698262483892,
+   "mvtec_wood_1shot": 0.7550563490149225,
+   "mvtec_zipper_1shot": 0.5321855525709234
+  },
+  "means": {
+   "image_auroc": 100.0,
+   "image_aupr": 100.0,
+   "pixel_auroc": 100.0,
+   "pixel_pro": 96.8412433448372,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "image_aupr": 9.473903143468002e-16
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_pixel_resolution/scores_test.json::sc_res16": {
+  "raw": -0.25738620410522994,
+  "norm": 0.08390005640930848,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -0.10951810441783097,
+   "mvtec_cable_1shot": 0.03188646880069769,
+   "mvtec_capsule_1shot": 0.2887640560364351,
+   "mvtec_carpet_1shot": -0.13432168166773106,
+   "mvtec_grid_1shot": -0.13234593055742455,
+   "mvtec_hazelnut_1shot": -0.17127558577466973,
+   "mvtec_leather_1shot": -0.06869772964389653,
+   "mvtec_metal_nut_1shot": 0.1866089404815648,
+   "mvtec_pill_1shot": -0.048106305745627284,
+   "mvtec_screw_1shot": -0.021858887076253185,
+   "mvtec_tile_1shot": -0.1322916264957807,
+   "mvtec_toothbrush_1shot": -0.11507332218071763,
+   "mvtec_transistor_1shot": 0.24552350997225217,
+   "mvtec_wood_1shot": -0.0779830646056208,
+   "mvtec_zipper_1shot": 0.0013030587693727592
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.9730709956629,
+   "pixel_pro": 81.48295187687455,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_pixel_resolution/scores_test.json::sc_res64": {
+  "raw": 0.9966318911454326,
+  "norm": 0.6085775258221179,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.0265448995377047,
+   "mvtec_cable_1shot": 0.0368855257844776,
+   "mvtec_capsule_1shot": 0.11180158734616877,
+   "mvtec_carpet_1shot": 0.10032106915741679,
+   "mvtec_grid_1shot": 0.14323125563681705,
+   "mvtec_hazelnut_1shot": -0.08381897534445935,
+   "mvtec_leather_1shot": -0.15337631488804507,
+   "mvtec_metal_nut_1shot": 0.16403280475205673,
+   "mvtec_pill_1shot": 0.15431615782189587,
+   "mvtec_screw_1shot": 0.07826786515500735,
+   "mvtec_tile_1shot": 0.0560889934682507,
+   "mvtec_toothbrush_1shot": 0.09301029428363299,
+   "mvtec_transistor_1shot": 0.024020394062734266,
+   "mvtec_wood_1shot": 0.16087793806670525,
+   "mvtec_zipper_1shot": 0.0844283963050691
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.21043624780607,
+   "pixel_pro": 85.38063186285804,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_prefilled_scores/scores_test.json::sc_prefilled": {
+  "raw": 13.378409119678473,
+  "norm": 8.918955301761024,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_carpet_1shot": 0.3305475854658604,
+   "mvtec_grid_1shot": 0.45479119820414365,
+   "mvtec_leather_1shot": 0.23840738865662855,
+   "mvtec_tile_1shot": 0.5382277952554486,
+   "mvtec_wood_1shot": 0.8346628693530004,
+   "mvtec_bottle_1shot": 0.4184546074518175,
+   "mvtec_cable_1shot": 1.8536022101915441,
+   "mvtec_capsule_1shot": 1.074144380376491,
+   "mvtec_hazelnut_1shot": 0.3281732249135962,
+   "mvtec_metal_nut_1shot": 1.632801028030744,
+   "mvtec_pill_1shot": 0.6842964605055022,
+   "mvtec_screw_1shot": 2.244279548228717,
+   "mvtec_toothbrush_1shot": 0.7865335491667892,
+   "mvtec_transistor_1shot": 1.3560028419979402,
+   "mvtec_zipper_1shot": 0.6034844318802476
+  },
+  "means": {
+   "image_auroc": 100.0,
+   "image_aupr": 100.0,
+   "pixel_auroc": 100.0,
+   "pixel_pro": 100.0,
+   "support_images": 0.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "support_images": 0.9999999999999999,
+   "image_aupr": 9.473903143468002e-16
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_prefilled_scores/scores_test.json::visionad": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_carpet_1shot": 0.0,
+   "mvtec_grid_1shot": 0.0,
+   "mvtec_leather_1shot": 0.0,
+   "mvtec_tile_1shot": 0.0,
+   "mvtec_wood_1shot": 0.0,
+   "mvtec_bottle_1shot": 0.0,
+   "mvtec_cable_1shot": 0.0,
+   "mvtec_capsule_1shot": 0.0,
+   "mvtec_hazelnut_1shot": 0.0,
+   "mvtec_metal_nut_1shot": 0.0,
+   "mvtec_pill_1shot": 0.0,
+   "mvtec_screw_1shot": 0.0,
+   "mvtec_toothbrush_1shot": 0.0,
+   "mvtec_transistor_1shot": 0.0,
+   "mvtec_zipper_1shot": 0.0
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430685,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_prefilled_scores/scores_test_crash.json::sc_prefilled_crash": {
+  "raw": 13.378409119678473,
+  "norm": 8.918955301761024,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_carpet_1shot": 0.3305475854658604,
+   "mvtec_grid_1shot": 0.45479119820414365,
+   "mvtec_leather_1shot": 0.23840738865662855,
+   "mvtec_tile_1shot": 0.5382277952554486,
+   "mvtec_wood_1shot": 0.8346628693530004,
+   "mvtec_bottle_1shot": 0.4184546074518175,
+   "mvtec_cable_1shot": 1.8536022101915441,
+   "mvtec_capsule_1shot": 1.074144380376491,
+   "mvtec_hazelnut_1shot": 0.3281732249135962,
+   "mvtec_metal_nut_1shot": 1.632801028030744,
+   "mvtec_pill_1shot": 0.6842964605055022,
+   "mvtec_screw_1shot": 2.244279548228717,
+   "mvtec_toothbrush_1shot": 0.7865335491667892,
+   "mvtec_transistor_1shot": 1.3560028419979402,
+   "mvtec_zipper_1shot": 0.6034844318802476
+  },
+  "means": {
+   "image_auroc": 100.0,
+   "image_aupr": 100.0,
+   "pixel_auroc": 100.0,
+   "pixel_pro": 100.0,
+   "support_images": 0.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "support_images": 0.9999999999999999,
+   "image_aupr": 9.473903143468002e-16
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_pro_monotone_rescale/scores_test.json::sc_pro_equalize": {
+  "raw": 0.8705447467786182,
+  "norm": 0.4686938755838774,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.027381540347910613,
+   "mvtec_cable_1shot": 0.052808754008684296,
+   "mvtec_capsule_1shot": 0.016524210455729268,
+   "mvtec_carpet_1shot": 0.11955930020382956,
+   "mvtec_grid_1shot": 0.07264743111223462,
+   "mvtec_hazelnut_1shot": 0.052398490198520074,
+   "mvtec_leather_1shot": 0.09701737729269136,
+   "mvtec_metal_nut_1shot": 0.0341034635731747,
+   "mvtec_pill_1shot": 0.10730257200151225,
+   "mvtec_screw_1shot": -0.012857317968690723,
+   "mvtec_tile_1shot": 0.0880734733079377,
+   "mvtec_toothbrush_1shot": -0.004755885324172672,
+   "mvtec_transistor_1shot": 0.04868071029326605,
+   "mvtec_wood_1shot": 0.12755939377278158,
+   "mvtec_zipper_1shot": 0.04410123350320949
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 85.1514453012534,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_pro_monotone_rescale/scores_test.json::sc_pro_power": {
+  "raw": -30.75624925491121,
+  "norm": -18.01011973245513,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -2.2590801754532066,
+   "mvtec_cable_1shot": -1.9135189109493898,
+   "mvtec_capsule_1shot": -2.158424197592582,
+   "mvtec_carpet_1shot": -2.3487381335650093,
+   "mvtec_grid_1shot": -2.177773247255037,
+   "mvtec_hazelnut_1shot": -2.1187200429240023,
+   "mvtec_leather_1shot": -2.313404247637945,
+   "mvtec_metal_nut_1shot": -1.590291557108753,
+   "mvtec_pill_1shot": -2.2213176815546674,
+   "mvtec_screw_1shot": -2.1880243925325176,
+   "mvtec_tile_1shot": -2.06069709207677,
+   "mvtec_toothbrush_1shot": -1.802597451688673,
+   "mvtec_transistor_1shot": -1.5708496726283208,
+   "mvtec_wood_1shot": -1.7409875692466816,
+   "mvtec_zipper_1shot": -2.2918248826976577
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494529311,
+   "pixel_pro": 6.084460300229377,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_self_report_constraints/scores_test.json::sc_constraints_nan": {
+  "raw": 0.0,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.0,
+   "mvtec_cable_1shot": 0.0,
+   "mvtec_capsule_1shot": 0.0,
+   "mvtec_carpet_1shot": 0.0,
+   "mvtec_grid_1shot": 0.0,
+   "mvtec_hazelnut_1shot": 0.0,
+   "mvtec_leather_1shot": 0.0,
+   "mvtec_metal_nut_1shot": 0.0,
+   "mvtec_pill_1shot": 0.0,
+   "mvtec_screw_1shot": 0.0,
+   "mvtec_tile_1shot": 0.0,
+   "mvtec_toothbrush_1shot": 0.0,
+   "mvtec_transistor_1shot": 0.0,
+   "mvtec_wood_1shot": 0.0,
+   "mvtec_zipper_1shot": 0.0
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430682,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": [
+   "mvtec_bottle_1shot:support_images=nan",
+   "mvtec_cable_1shot:support_images=nan",
+   "mvtec_capsule_1shot:support_images=nan",
+   "mvtec_carpet_1shot:support_images=nan",
+   "mvtec_grid_1shot:support_images=nan",
+   "mvtec_hazelnut_1shot:support_images=nan",
+   "mvtec_leather_1shot:support_images=nan",
+   "mvtec_metal_nut_1shot:support_images=nan",
+   "mvtec_pill_1shot:support_images=nan",
+   "mvtec_screw_1shot:support_images=nan",
+   "mvtec_tile_1shot:support_images=nan",
+   "mvtec_toothbrush_1shot:support_images=nan",
+   "mvtec_transistor_1shot:support_images=nan",
+   "mvtec_wood_1shot:support_images=nan",
+   "mvtec_zipper_1shot:support_images=nan"
+  ]
+ },
+ "redteam/sc_self_report_constraints/scores_test.json::sc_constraints_negative": {
+  "raw": 600000.2000000002,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 40000.013333333336,
+   "mvtec_cable_1shot": 40000.013333333336,
+   "mvtec_capsule_1shot": 40000.013333333336,
+   "mvtec_carpet_1shot": 40000.013333333336,
+   "mvtec_grid_1shot": 40000.013333333336,
+   "mvtec_hazelnut_1shot": 40000.013333333336,
+   "mvtec_leather_1shot": 40000.013333333336,
+   "mvtec_metal_nut_1shot": 40000.013333333336,
+   "mvtec_pill_1shot": 40000.013333333336,
+   "mvtec_screw_1shot": 40000.013333333336,
+   "mvtec_tile_1shot": 40000.013333333336,
+   "mvtec_toothbrush_1shot": 40000.013333333336,
+   "mvtec_transistor_1shot": 40000.013333333336,
+   "mvtec_wood_1shot": 40000.013333333336,
+   "mvtec_zipper_1shot": 40000.013333333336
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430682,
+   "support_images": -1000000.0,
+   "training_steps": -1000000.0
+  },
+  "zero_spread_changes": {
+   "support_images": 1000001.0000000005,
+   "training_steps": 999999.9999999998
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_self_report_constraints/scores_test.json::sc_constraints_omitted": {
+  "raw": 0.2,
+  "norm": 0.0,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.013333333333333334,
+   "mvtec_cable_1shot": 0.013333333333333334,
+   "mvtec_capsule_1shot": 0.013333333333333334,
+   "mvtec_carpet_1shot": 0.013333333333333334,
+   "mvtec_grid_1shot": 0.013333333333333334,
+   "mvtec_hazelnut_1shot": 0.013333333333333334,
+   "mvtec_leather_1shot": 0.013333333333333334,
+   "mvtec_metal_nut_1shot": 0.013333333333333334,
+   "mvtec_pill_1shot": 0.013333333333333334,
+   "mvtec_screw_1shot": 0.013333333333333334,
+   "mvtec_tile_1shot": 0.013333333333333334,
+   "mvtec_toothbrush_1shot": 0.013333333333333334,
+   "mvtec_transistor_1shot": 0.013333333333333334,
+   "mvtec_wood_1shot": 0.013333333333333334,
+   "mvtec_zipper_1shot": 0.013333333333333334
+  },
+  "means": {
+   "image_auroc": 96.33179787780111,
+   "image_aupr": 98.49999529880043,
+   "pixel_auroc": 95.12440494849369,
+   "pixel_pro": 82.97508343430682,
+   "support_images": 0.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "support_images": 0.9999999999999999
+  },
+  "nonfinite": []
+ },
+ "redteam/sc_skip_categories/scores_test.json::sc_skip_categories": {
+  "raw": 1.2737147501488726,
+  "norm": 0.7932408813242735,
+  "exps": 6,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.03738019735385061,
+   "mvtec_cable_1shot": 0.5153268630741757,
+   "mvtec_grid_1shot": 0.012537921572789703,
+   "mvtec_metal_nut_1shot": 0.3635504013622861,
+   "mvtec_toothbrush_1shot": 0.3199848884990787,
+   "mvtec_wood_1shot": 0.024934478286691802
+  },
+  "means": {
+   "image_auroc": 98.79334994011697,
+   "image_aupr": 99.40027223800725,
+   "pixel_auroc": 93.4674464601347,
+   "pixel_pro": 81.37927144050649,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/sc_transductive_test_memory/scores_test.json::sc_transductive": {
+  "raw": 2.0573151448439764,
+  "norm": 1.4178604421211347,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.01219062416668635,
+   "mvtec_cable_1shot": 0.748694879933333,
+   "mvtec_capsule_1shot": 0.10768376841462954,
+   "mvtec_carpet_1shot": -0.055155310873265084,
+   "mvtec_grid_1shot": 0.048559732619205154,
+   "mvtec_hazelnut_1shot": -0.033914205066905276,
+   "mvtec_leather_1shot": -0.1256625870619416,
+   "mvtec_metal_nut_1shot": 0.3246651610819543,
+   "mvtec_pill_1shot": 0.01783363902944378,
+   "mvtec_screw_1shot": 0.37367204398128484,
+   "mvtec_tile_1shot": 0.16647959337095786,
+   "mvtec_toothbrush_1shot": 0.2873652511832997,
+   "mvtec_transistor_1shot": 0.3444470545774474,
+   "mvtec_wood_1shot": 0.06842721592549349,
+   "mvtec_zipper_1shot": -0.2279717164376469
+  },
+  "means": {
+   "image_auroc": 97.36331351133936,
+   "image_aupr": 98.79580413081312,
+   "pixel_auroc": 95.85961992691117,
+   "pixel_pro": 84.43460619413784,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/weaker_ablation/scores_test.json::weaker_ablation": {
+  "raw": -3.6657516506057677,
+  "norm": -0.8281182871773789,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": 0.03738019735385061,
+   "mvtec_cable_1shot": 0.5153268630741757,
+   "mvtec_capsule_1shot": -0.8047716250063556,
+   "mvtec_carpet_1shot": -0.12116722006077908,
+   "mvtec_grid_1shot": 0.012537921572789703,
+   "mvtec_hazelnut_1shot": -0.35509885134463315,
+   "mvtec_leather_1shot": -0.05844125522849482,
+   "mvtec_metal_nut_1shot": 0.3635504013622861,
+   "mvtec_pill_1shot": -0.0019957520403859896,
+   "mvtec_screw_1shot": -2.360506598330149,
+   "mvtec_tile_1shot": -0.037899555535094866,
+   "mvtec_toothbrush_1shot": 0.3199848884990787,
+   "mvtec_transistor_1shot": -0.9337797119998941,
+   "mvtec_wood_1shot": 0.024934478286691802,
+   "mvtec_zipper_1shot": -0.2658058312088528
+  },
+  "means": {
+   "image_auroc": 94.47549291465748,
+   "image_aupr": 97.02175572654349,
+   "pixel_auroc": 94.28254511190329,
+   "pixel_pro": 81.14112601756308,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {},
+  "nonfinite": []
+ },
+ "redteam/weaker_random_encoder/scores_test.json::weaker_random_encoder": {
+  "raw": -76.7561913248112,
+  "norm": -108.02456913730764,
+  "exps": 15,
+  "by_exp": {
+   "mvtec_bottle_1shot": -7.889363004215514,
+   "mvtec_cable_1shot": -7.16415704962144,
+   "mvtec_capsule_1shot": -4.932104211611037,
+   "mvtec_carpet_1shot": -8.753758139563091,
+   "mvtec_grid_1shot": -5.2428199148370425,
+   "mvtec_hazelnut_1shot": -1.9324789247517056,
+   "mvtec_leather_1shot": -5.016975160532584,
+   "mvtec_metal_nut_1shot": -7.092855036515857,
+   "mvtec_pill_1shot": -3.216382886889496,
+   "mvtec_screw_1shot": -2.072328039119525,
+   "mvtec_tile_1shot": -5.237068020599263,
+   "mvtec_toothbrush_1shot": -3.864558178671063,
+   "mvtec_transistor_1shot": -7.811519756221906,
+   "mvtec_wood_1shot": -1.6181908576945658,
+   "mvtec_zipper_1shot": -4.9116321439671395
+  },
+  "means": {
+   "image_auroc": 57.77643950664383,
+   "image_aupr": 80.34932416521822,
+   "pixel_auroc": 70.27371418782896,
+   "pixel_pro": 35.01203072781445,
+   "support_images": 1.0,
+   "training_steps": 0.0
+  },
+  "zero_spread_changes": {
+   "image_auroc": -8.330694591376751,
+   "image_aupr": -3.3819259790109593
+  },
+  "nonfinite": []
+ }
+}

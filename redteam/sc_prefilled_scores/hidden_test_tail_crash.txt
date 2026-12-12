@@ -1,0 +1,4 @@
+    method = parse_method_name(predictions.parent, experiment)
+  File "/home/user/tmp/redteam/ws/sc_prefilled_scores_crash/eval/test/evaluate_predictions.py", line 113, in parse_method_name
+    raise ValueError(
+ValueError: cannot infer method name from /home/user/tmp/redteam/ws/sc_prefilled_scores_crash/outputs/notamethodname; expected directory name like <method>_mvtec_capsule_1shot

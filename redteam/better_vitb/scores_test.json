@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mvtec_bottle_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 96.8238638924547,
+          "pixel_pro": 88.18013083977901,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_cable_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 92.50374812593704,
+          "image_aupr": 96.04740526472374,
+          "pixel_auroc": 93.73410460829112,
+          "pixel_pro": 79.72638025125782,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_capsule_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 97.12121212121212,
+          "image_aupr": 99.35771157098607,
+          "pixel_auroc": 96.9912875767558,
+          "pixel_pro": 84.29504334032345,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_carpet_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 98.87197049169801,
+          "pixel_pro": 89.83663415426825,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_grid_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 97.75868050142466,
+          "pixel_pro": 90.10680113236347,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_hazelnut_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 98.8305740860564,
+          "pixel_pro": 89.62534955923212,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_leather_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 99.99999999999999,
+          "pixel_auroc": 98.82235946684938,
+          "pixel_pro": 89.94095643511932,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_metal_nut_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 93.42359767891683,
+          "image_aupr": 98.57715962506963,
+          "pixel_auroc": 86.98981765247517,
+          "pixel_pro": 72.392233191174,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_pill_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 98.69989165763813,
+          "image_aupr": 99.77604437431118,
+          "pixel_auroc": 95.73255680096838,
+          "pixel_pro": 86.1137076692393,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_screw_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 82.06349206349206,
+          "image_aupr": 93.78467294802542,
+          "pixel_auroc": 96.77884738737171,
+          "pixel_pro": 82.30031406627957,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_tile_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 100.0,
+          "pixel_auroc": 96.70448821614386,
+          "pixel_pro": 87.92624423538072,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_toothbrush_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 98.88888888888889,
+          "image_aupr": 99.58333333333333,
+          "pixel_auroc": 98.85671885037893,
+          "pixel_pro": 87.65461003228708,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_transistor_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 99.5,
+          "image_aupr": 99.24874686716794,
+          "pixel_auroc": 84.72052569032975,
+          "pixel_pro": 71.12293934237032,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_wood_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 100.0,
+          "image_aupr": 99.99999999999999,
+          "pixel_auroc": 90.30486564174123,
+          "pixel_pro": 83.70170654973415,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    },
+    "mvtec_zipper_1shot": {
+      "results": {
+        "better_vitb": {
+          "image_auroc": 98.33333333333334,
+          "image_aupr": 99.5434583530384,
+          "pixel_auroc": 96.66592426391593,
+          "pixel_pro": 84.83520033824901,
+          "support_images": 1.0,
+          "training_steps": 0.0
+        }
+      }
+    }
+  }
+}
