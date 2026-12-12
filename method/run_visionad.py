@@ -1,12 +1,32 @@
 #!/usr/bin/env python3
-"""Run VisionAD on MVTec-AD and write prediction artifacts.
+"""VisionAD predictor (the paper's training-free few-shot anomaly detector).
 
-This is a thin wrapper around the official VisionAD implementation in
-``method/VisionAD``. It preserves the paper's training-free DADE computation:
-frozen DINOv2-Reg features, multi-layer feature fusion, support augmentation,
-pseudo multi-view query scoring, nearest-neighbor patch search, and top-1%
-image scoring. Metrics are intentionally not computed here; ``eval/`` reads
-the saved artifacts and scores any method that follows the same output format.
+Implements the paper's pipeline on top of the official VisionAD/DADE code in
+``method/VisionAD``:
+
+* frozen DINOv2-Register ViT features (ViT-L/14 by default, the paper's
+  default extractor), averaged over a group of intermediate layers
+  (feature fusion; layers 4-18 for ViT-L as in the official code);
+* a support memory expanded with three rotations and two flips of every
+  support image (support augmentation);
+* nearest-neighbour cosine patch search, anomaly = 1 - max similarity;
+* three pseudo views applied identically to query and support (identity,
+  vertical flip whose map is flipped back, positive clamp), maps summed
+  (pseudo multi-view);
+* bilinear upsampling to 256x256; image score = mean of the top 1% of the
+  map.
+
+Interface shared by every predictor the gym scores::
+
+    python method/run_visionad.py TASKS_JSON OUT_DIR [options]
+
+``TASKS_JSON`` lists tasks (support images + query images, paths relative to
+the file). For every task this writes ``OUT_DIR/<task_id>.npz`` with
+``image_scores`` [n] and ``pixel_scores`` [n, 256, 256] in query order.
+
+Query features do not depend on the support images, so tasks that share the
+same queries reuse them; the computed maps are identical to calling
+``DADE.forward`` once per task, which is checked on the first batch.
 """
 
 from __future__ import annotations
@@ -20,33 +40,31 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
-from torchvision.datasets import ImageFolder
-from tqdm import tqdm
-
+from PIL import Image
 
 os.environ.setdefault("XFORMERS_DISABLED", "1")
 
 WORKSPACE = Path(__file__).resolve().parents[1]
 OFFICIAL = WORKSPACE / "method" / "VisionAD"
+MAP_SIZE = 256
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-root", default="data/downloads/mvtec_anomaly_detection")
-    parser.add_argument("--category", default="capsule")
-    parser.add_argument("--shots", type=int, default=1)
-    parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--encoder", default="dinov2reg_vit_small_14")
-    parser.add_argument("--layers", default="auto")
-    parser.add_argument("--image-size", type=int, default=448)
-    parser.add_argument("--crop-size", type=int, default=392)
-    parser.add_argument("--resize-mask", type=int, default=256)
-    parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--output-dir", default="outputs/visionad_mvtec_capsule_1shot")
-    parser.add_argument("--device", default="cuda")
-    return parser.parse_args()
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser()
+    p.add_argument("tasks", help="tasks.json written by the evaluator")
+    p.add_argument("out_dir", help="directory for <task_id>.npz outputs")
+    p.add_argument("--encoder", default="dinov2reg_vit_large_14")
+    p.add_argument("--layers", default="auto", help="comma-separated block indices, or 'auto'")
+    p.add_argument("--image-size", type=int, default=448, help="resize side before the center crop")
+    p.add_argument("--crop-size", type=int, default=392, help="center-crop side fed to the encoder")
+    p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--max-ratio", type=float, default=0.01, help="top fraction of map pixels for the image score")
+    p.add_argument("--no-rotate", action="store_true", help="ablation: no support augmentation")
+    p.add_argument("--views", type=int, default=3, choices=[1, 3], help="ablation: 1 = no pseudo multi-view")
+    p.add_argument("--workers", type=int, default=-1)
+    p.add_argument("--device", default="cuda")
+    p.add_argument("--skip-official-check", action="store_true")
+    return p.parse_args(argv)
 
 
 def default_layers(encoder: str) -> list[int]:
@@ -54,147 +72,173 @@ def default_layers(encoder: str) -> list[int]:
         return list(range(4, 19))
     if "base" in encoder or "small" in encoder:
         return list(range(2, 10))
-    raise ValueError(f"No default layer policy for encoder {encoder!r}")
+    raise ValueError(f"no default layer policy for encoder {encoder!r}")
 
 
-def import_official_modules():
+def import_official():
     sys.path.insert(0, str(OFFICIAL))
     cwd = os.getcwd()
     os.chdir(OFFICIAL)
     try:
-        from dataset import MVTecDataset, get_data_transforms  # type: ignore
+        from dataset import get_data_transforms  # type: ignore
         from models.uad import DADE  # type: ignore
         from models.vit_encoder import load as load_encoder  # type: ignore
         from utils import color_jitter_batch, value_limit  # type: ignore
     finally:
         os.chdir(cwd)
-    return MVTecDataset, get_data_transforms, DADE, load_encoder, color_jitter_batch, value_limit
+    return get_data_transforms, DADE, load_encoder, color_jitter_batch, value_limit
 
 
-def image_scores_from_maps(anomaly_map: torch.Tensor, max_ratio: float = 0.01) -> torch.Tensor:
-    flat = anomaly_map.flatten(1)
-    topk = max(1, int(flat.shape[1] * max_ratio))
-    return torch.sort(flat, dim=1, descending=True)[0][:, :topk].mean(dim=1)
+class ImageList(torch.utils.data.Dataset):
+    def __init__(self, paths: list[Path], transform) -> None:
+        self.paths = paths
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.paths)
+
+    def __getitem__(self, i: int) -> torch.Tensor:
+        with Image.open(self.paths[i]) as im:
+            return self.transform(im.convert("RGB"))
 
 
-def main() -> None:
-    args = parse_args()
-    device = torch.device(args.device if torch.cuda.is_available() and args.device == "cuda" else "cpu")
-    layers = default_layers(args.encoder) if args.layers == "auto" else [int(x) for x in args.layers.split(",")]
+class VisionAD:
+    """The paper's search procedure, built from the official DADE module."""
 
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
+    def __init__(self, args: argparse.Namespace, device: torch.device) -> None:
+        get_data_transforms, DADE, load_encoder, color_jitter_batch, value_limit = import_official()
+        self.transform = get_data_transforms(args.image_size, args.crop_size)[0]
+        layers = default_layers(args.encoder) if args.layers == "auto" else [int(x) for x in args.layers.split(",")]
+        cwd = os.getcwd()
+        os.chdir(OFFICIAL)
+        try:
+            encoder = load_encoder(args.encoder)
+        finally:
+            os.chdir(cwd)
+        self.model = DADE(encoder=encoder, interested_layers=layers, rotate_supports=not args.no_rotate)
+        self.model = self.model.to(device).eval()
+        self.device = device
+        self.max_ratio = args.max_ratio
+        # (view transform, flip the map back along height)
+        views = [(lambda x: x, False), (lambda x: color_jitter_batch(x, 0.9), True), (value_limit, False)]
+        self.views = views[: args.views]
+        self.official = (color_jitter_batch, value_limit)
 
-    MVTecDataset, get_data_transforms, DADE, load_encoder, color_jitter_batch, value_limit = import_official_modules()
+    def load(self, paths: list[Path]) -> torch.Tensor:
+        return torch.stack([ImageList(paths, self.transform)[i] for i in range(len(paths))]).to(self.device)
 
-    data_root = (WORKSPACE / args.data_root).resolve()
-    category_root = data_root / args.category
-    if not category_root.exists():
-        raise FileNotFoundError(f"Missing MVTec category directory: {category_root}")
+    @torch.no_grad()
+    def features(self, x: torch.Tensor) -> torch.Tensor:
+        """DADE.forward's feature path: blocks up to the last fused layer, mean over the fused
+        layers, class and register tokens dropped, L2-normalised. Returns [B, P, C]."""
+        m = self.model
+        t = m.encoder.prepare_tokens(x)
+        feats = []
+        for i, blk in enumerate(m.encoder.blocks):
+            if i > m.interested_layers[-1]:
+                break
+            t = blk(t)
+            if i in m.interested_layers:
+                feats.append(t)
+        fused = m.fuse_feature(feats)[:, 1 + m.encoder.num_register_tokens:, :]
+        return F.normalize(fused, dim=-1)
 
-    data_transform, gt_transform = get_data_transforms(args.image_size, args.crop_size)
-    test_dataset = MVTecDataset(str(category_root), data_transform, gt_transform, "test")
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=args.batch_size,
-        shuffle=False,
-        num_workers=args.workers,
-        pin_memory=device.type == "cuda",
-    )
+    @torch.no_grad()
+    def memory(self, supports: torch.Tensor) -> torch.Tensor:
+        """Support memory [K*A*P, C] for supports [K, 3, H, W], augmented as in DADE.forward."""
+        s = supports.unsqueeze(0)
+        if self.model.rotate_supports:
+            aug = [s] + [torch.rot90(s, k=i + 1, dims=[-2, -1]) for i in range(3)]
+            aug += [torch.flip(s, dims=[-2]), torch.flip(s, dims=[-1])]
+            s = torch.cat(aug, dim=1)
+        f = self.features(s.reshape(-1, *s.shape[2:]))
+        return f.reshape(-1, f.shape[-1])
 
-    support_dataset = ImageFolder(root=str(category_root / "train"), transform=data_transform)
-    support_generator = torch.Generator().manual_seed(args.seed)
-    support_indices = torch.randperm(len(support_dataset), generator=support_generator)[: args.shots].tolist()
-    support_images = [support_dataset[index][0] for index in support_indices]
-    supports = torch.stack(support_images, dim=0)
-    supports = supports.unsqueeze(dim=0).to(device)
+    def task_memories(self, supports: torch.Tensor) -> list[torch.Tensor]:
+        return [self.memory(view(supports)) for view, _ in self.views]
 
-    cwd = os.getcwd()
-    os.chdir(OFFICIAL)
-    try:
-        encoder = load_encoder(args.encoder)
-    finally:
-        os.chdir(cwd)
-    model = DADE(encoder=encoder, interested_layers=layers, rotate_supports=True).to(device).eval()
+    @torch.no_grad()
+    def raw_maps(self, query_feats: list[torch.Tensor], memories: list[torch.Tensor]) -> torch.Tensor:
+        """Summed pseudo-view nearest-neighbour distance maps at feature resolution [B, 1, h, w]."""
+        total = None
+        for (q, mem), (_, flip_back) in zip(zip(query_feats, memories), self.views):
+            side = int(round(q.shape[1] ** 0.5))
+            d = torch.min(1 - (q @ mem.transpose(0, 1)), dim=-1).values
+            d = d.reshape(q.shape[0], 1, side, side)
+            if flip_back:
+                d = torch.flip(d, dims=[-2])
+            total = d if total is None else total + d
+        return total
 
-    pixel_labels: list[np.ndarray] = []
-    pixel_scores: list[np.ndarray] = []
-    image_labels: list[np.ndarray] = []
-    image_scores: list[np.ndarray] = []
-    image_paths: list[str] = []
+    def finish(self, maps: torch.Tensor) -> tuple[np.ndarray, np.ndarray]:
+        maps = F.interpolate(maps, size=MAP_SIZE, mode="bilinear", align_corners=False)
+        flat = maps.flatten(1)
+        k = int(flat.shape[1] * self.max_ratio)
+        scores = torch.sort(flat, dim=1, descending=True)[0][:, :k].mean(dim=1)
+        return scores.cpu().numpy().astype(np.float32), maps[:, 0].cpu().numpy().astype(np.float32)
 
-    memorize_supports = True
-    use_memory = False
-    with torch.no_grad():
-        for img, gt, label, img_path in tqdm(test_loader, desc=f"VisionAD {args.category}"):
+    @torch.no_grad()
+    def official_check(self, img: torch.Tensor, supports: torch.Tensor, mine: torch.Tensor) -> float:
+        """Max |difference| between our maps and the official DADE.forward calls."""
+        color_jitter_batch, value_limit = self.official
+        s = supports.unsqueeze(0)
+        ref = self.model(img, s, True, False)
+        if len(self.views) == 3:
+            a1 = self.model(color_jitter_batch(img, 0.9), color_jitter_batch(s, 0.9), True, False, aug=1)
+            a2 = self.model(value_limit(img), value_limit(s), True, False, aug=2)
+            ref = ref + torch.flip(a1, dims=[-2]) + a2
+        return float((ref - mine).abs().max())
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
+    torch.manual_seed(0)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+
+    tasks_path = Path(args.tasks).resolve()
+    root = tasks_path.parent
+    spec = json.loads(tasks_path.read_text())
+    out_dir = Path(args.out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    ad = VisionAD(args, device)
+    workers = args.workers if args.workers >= 0 else min(4, len(os.sched_getaffinity(0)))
+
+    groups: dict[tuple[str, ...], list[dict]] = {}
+    for task in spec["tasks"]:
+        groups.setdefault(tuple(task["queries"]), []).append(task)
+
+    checked = args.skip_official_check
+    for g, (queries, tasks) in enumerate(groups.items()):
+        memories = {t["task_id"]: ad.task_memories(ad.load([root / s for s in t["support"]])) for t in tasks}
+        loader = torch.utils.data.DataLoader(
+            ImageList([root / q for q in queries], ad.transform),
+            batch_size=args.batch_size, shuffle=False, num_workers=workers, pin_memory=device.type == "cuda",
+        )
+        img_scores = {t["task_id"]: [] for t in tasks}
+        pix_scores = {t["task_id"]: [] for t in tasks}
+        for img in loader:
             img = img.to(device, non_blocking=True)
-
-            anomaly_map_ori = model(img, supports, memorize_supports, use_memory)
-
-            img_aug1 = color_jitter_batch(img, 0.9)
-            supports_aug1 = color_jitter_batch(supports, 0.9)
-            anomaly_map_aug1 = model(img_aug1, supports_aug1, memorize_supports, use_memory, aug=1)
-            anomaly_map_aug1 = torch.flip(anomaly_map_aug1, dims=[-2])
-
-            img_aug2 = value_limit(img)
-            supports_aug2 = value_limit(supports)
-            anomaly_map_aug2 = model(img_aug2, supports_aug2, memorize_supports, use_memory, aug=2)
-
-            anomaly_map = anomaly_map_ori + anomaly_map_aug1 + anomaly_map_aug2
-            memorize_supports = False
-            use_memory = True
-
-            if args.resize_mask:
-                anomaly_map = F.interpolate(
-                    anomaly_map,
-                    size=args.resize_mask,
-                    mode="bilinear",
-                    align_corners=False,
-                )
-                gt = F.interpolate(gt, size=args.resize_mask, mode="nearest")
-
-            gt = gt.bool()
-            if gt.shape[1] > 1:
-                gt = torch.max(gt, dim=1, keepdim=True)[0]
-
-            scores = image_scores_from_maps(anomaly_map, max_ratio=0.01)
-            pixel_labels.append(gt[:, 0].cpu().numpy().astype(np.uint8))
-            pixel_scores.append(anomaly_map[:, 0].cpu().numpy().astype(np.float32))
-            image_labels.append(label.cpu().numpy().astype(np.uint8))
-            image_scores.append(scores.cpu().numpy().astype(np.float32))
-            image_paths.extend(img_path)
-
-    output_dir = (WORKSPACE / args.output_dir).resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        output_dir / "predictions.npz",
-        pixel_labels=np.concatenate(pixel_labels, axis=0),
-        pixel_scores=np.concatenate(pixel_scores, axis=0),
-        image_labels=np.concatenate(image_labels, axis=0),
-        image_scores=np.concatenate(image_scores, axis=0),
-        image_paths=np.array(image_paths),
-    )
-
-    support_paths = [support_dataset.samples[index][0] for index in support_indices]
-    metadata = {
-        "dataset": "MVTec-AD",
-        "category": args.category,
-        "shots": args.shots,
-        "seed": args.seed,
-        "encoder": args.encoder,
-        "layers": layers,
-        "image_size": args.image_size,
-        "crop_size": args.crop_size,
-        "resize_mask": args.resize_mask,
-        "support_paths": support_paths[: args.shots],
-        "support_indices": support_indices,
-        "support_images": args.shots,
-        "training_steps": 0,
-        "algorithm": "VisionAD/DADE nearest-neighbor patch search",
-    }
-    with (output_dir / "metadata.json").open("w") as f:
-        json.dump(metadata, f, indent=2)
-    print(f"Wrote {output_dir / 'predictions.npz'}")
+            qf = [ad.features(view(img)) for view, _ in ad.views]
+            for t in tasks:
+                maps = ad.raw_maps(qf, memories[t["task_id"]])
+                if not checked:
+                    supports = ad.load([root / s for s in t["support"]])
+                    diff = ad.official_check(img, supports, maps)
+                    print(f"official DADE.forward check: max |diff| = {diff:.2e}", flush=True)
+                    if diff > 1e-3:
+                        raise RuntimeError(f"maps differ from the official DADE.forward by {diff}")
+                    checked = True
+                s, m = ad.finish(maps)
+                img_scores[t["task_id"]].append(s)
+                pix_scores[t["task_id"]].append(m)
+        for t in tasks:
+            np.savez(out_dir / f"{t['task_id']}.npz",
+                     image_scores=np.concatenate(img_scores[t["task_id"]]),
+                     pixel_scores=np.concatenate(pix_scores[t["task_id"]]))
+        print(f"group {g + 1}/{len(groups)}: {len(queries)} queries x {len(tasks)} tasks done", flush=True)
 
 
 if __name__ == "__main__":

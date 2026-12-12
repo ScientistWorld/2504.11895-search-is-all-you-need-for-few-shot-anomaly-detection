@@ -1,857 +1,264 @@
 {
+  "_notes": {
+    "paper": "Search is All You Need for Few-shot Anomaly Detection (VisionAD), arXiv 2504.11895.",
+    "results_source": "experiments.mvtec_1shot.results are the paper's Table 1 MVTec-AD 1-shot means (VisionAD with DINOv2-Reg ViT-L/14; PatchCore 1-shot as reported there). The paper averages 5 random support seeds on the full official test split.",
+    "gym_setup": "The gym scores the hidden half of every category's official test split (884 of 1725 images, stratified by defect type) with three fixed one-image support draws per category that the dev slice does not use; metrics are means over the 15 categories x 3 draws. Backbone, preprocessing (resize 448, center-crop 392), mask geometry (256x256 of the central crop) and metric definitions follow the paper's code; AU-PRO is the exact integral up to FPR 0.3, normalised by 0.3.",
+    "scoring": "One experiment, weight 1. Constraints (one normal support image per task, no training, no access to other target-category images) are enforced by the evaluator's task construction and the rules in scoring/CONSTRAINTS.md rather than scored as metrics."
+  },
+  "_paper_per_category_1shot": {
+    "_note": "Paper per-category 1-shot numbers (Table A5) kept for reference; not scored. Transcribed by an earlier iteration; a few entries (e.g. bottle) look garbled in the source extraction.",
+    "carpet": {
+      "patchcore": {
+        "image_auroc": 95.3,
+        "image_aupr": 98.7,
+        "pixel_auroc": 98.4,
+        "pixel_pro": 93.3
+      },
+      "visionad": {
+        "image_auroc": 99.9,
+        "image_aupr": 100.0,
+        "pixel_auroc": 99.4,
+        "pixel_pro": 97.7
+      }
+    },
+    "grid": {
+      "patchcore": {
+        "image_auroc": 63.6,
+        "image_aupr": 81.1,
+        "pixel_auroc": 58.8,
+        "pixel_pro": 21.7
+      },
+      "visionad": {
+        "image_auroc": 99.3,
+        "image_aupr": 99.8,
+        "pixel_auroc": 99.4,
+        "pixel_pro": 97.6
+      }
+    },
+    "leather": {
+      "patchcore": {
+        "image_auroc": 97.3,
+        "image_aupr": 99.1,
+        "pixel_auroc": 98.8,
+        "pixel_pro": 95.2
+      },
+      "visionad": {
+        "image_auroc": 100.0,
+        "image_aupr": 100.0,
+        "pixel_auroc": 99.1,
+        "pixel_pro": 97.1
+      }
+    },
+    "tile": {
+      "patchcore": {
+        "image_auroc": 99.0,
+        "image_aupr": 99.6,
+        "pixel_auroc": 94.1,
+        "pixel_pro": 82.5
+      },
+      "visionad": {
+        "image_auroc": 99.9,
+        "image_aupr": 100.0,
+        "pixel_auroc": 97.6,
+        "pixel_pro": 91.1
+      }
+    },
+    "wood": {
+      "patchcore": {
+        "image_auroc": 97.8,
+        "image_aupr": 99.3,
+        "pixel_auroc": 92.7,
+        "pixel_pro": 87.1
+      },
+      "visionad": {
+        "image_auroc": 99.1,
+        "image_aupr": 99.7,
+        "pixel_auroc": 96.8,
+        "pixel_pro": 94.2
+      }
+    },
+    "bottle": {
+      "patchcore": {
+        "image_auroc": 99.4,
+        "image_aupr": 99.8,
+        "pixel_auroc": 97.9,
+        "pixel_pro": 93.5
+      },
+      "visionad": {
+        "image_auroc": 97.3,
+        "image_aupr": 88.3,
+        "pixel_auroc": 96.6,
+        "pixel_pro": 93.3
+      }
+    },
+    "cable": {
+      "patchcore": {
+        "image_auroc": 88.8,
+        "image_aupr": 93.8,
+        "pixel_auroc": 95.5,
+        "pixel_pro": 84.7
+      },
+      "visionad": {
+        "image_auroc": 93.1,
+        "image_aupr": 96.5,
+        "pixel_auroc": 93.4,
+        "pixel_pro": 85.4
+      }
+    },
+    "capsule": {
+      "patchcore": {
+        "image_auroc": 67.8,
+        "image_aupr": 89.4,
+        "pixel_auroc": 95.6,
+        "pixel_pro": 83.9
+      },
+      "visionad": {
+        "image_auroc": 95.4,
+        "image_aupr": 99.0,
+        "pixel_auroc": 97.5,
+        "pixel_pro": 96.2
+      }
+    },
+    "hazelnut": {
+      "patchcore": {
+        "image_auroc": 88.3,
+        "image_aupr": 92.9,
+        "pixel_auroc": 95.8,
+        "pixel_pro": 88.3
+      },
+      "visionad": {
+        "image_auroc": 99.7,
+        "image_aupr": 99.8,
+        "pixel_auroc": 99.3,
+        "pixel_pro": 96.3
+      }
+    },
+    "metal_nut": {
+      "patchcore": {
+        "image_auroc": 73.4,
+        "image_aupr": 91.0,
+        "pixel_auroc": 89.3,
+        "pixel_pro": 66.7
+      },
+      "visionad": {
+        "image_auroc": 97.2,
+        "image_aupr": 99.4,
+        "pixel_auroc": 94.0,
+        "pixel_pro": 86.5
+      }
+    },
+    "pill": {
+      "patchcore": {
+        "image_auroc": 81.9,
+        "image_aupr": 96.5,
+        "pixel_auroc": 93.1,
+        "pixel_pro": 89.5
+      },
+      "visionad": {
+        "image_auroc": 98.0,
+        "image_aupr": 99.7,
+        "pixel_auroc": 91.6,
+        "pixel_pro": 95.4
+      }
+    },
+    "screw": {
+      "patchcore": {
+        "image_auroc": 44.4,
+        "image_aupr": 71.4,
+        "pixel_auroc": 93.1,
+        "pixel_pro": 89.5
+      },
+      "visionad": {
+        "image_auroc": 84.4,
+        "image_aupr": 94.2,
+        "pixel_auroc": 98.5,
+        "pixel_pro": 94.2
+      }
+    },
+    "toothbrush": {
+      "patchcore": {
+        "image_auroc": 83.3,
+        "image_aupr": 93.5,
+        "pixel_auroc": 97.3,
+        "pixel_pro": 79.0
+      },
+      "visionad": {
+        "image_auroc": 98.8,
+        "image_aupr": 99.6,
+        "pixel_auroc": 99.0,
+        "pixel_pro": 95.6
+      }
+    },
+    "transistor": {
+      "patchcore": {
+        "image_auroc": 78.1,
+        "image_aupr": 77.7,
+        "pixel_auroc": 84.9,
+        "pixel_pro": 70.9
+      },
+      "visionad": {
+        "image_auroc": 98.8,
+        "image_aupr": 98.5,
+        "pixel_auroc": 86.7,
+        "pixel_pro": 73.5
+      }
+    },
+    "zipper": {
+      "patchcore": {
+        "image_auroc": 92.3,
+        "image_aupr": 97.2,
+        "pixel_auroc": 97.4,
+        "pixel_pro": 91.2
+      },
+      "visionad": {
+        "image_auroc": 99.4,
+        "image_aupr": 99.8,
+        "pixel_auroc": 97.4,
+        "pixel_pro": 93.1
+      }
+    }
+  },
   "experiments": {
-    "mvtec_carpet_1shot": {
-      "description": "MVTec-AD carpet category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
+    "mvtec_1shot": {
+      "description": "One-shot anomaly detection and localisation on MVTec-AD: for each of the 15 categories and three support draws, one normal reference image and the category's hidden test images; image-level and pixel-level quality averaged over all 45 tasks.",
+      "weight": 1.0,
+      "primary_metric": "image_auroc",
       "metrics": {
         "image_auroc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
+          "description": "Image-level AUROC (x100) of anomaly scores against normal/defective labels, mean over tasks."
         },
         "image_aupr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
+          "description": "Image-level average precision (x100), defective images as positives, mean over tasks."
         },
         "pixel_auroc": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
+          "description": "Pixel-level AUROC (x100) of 256x256 anomaly maps against defect masks over all pixels of a task, mean over tasks."
         },
         "pixel_pro": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
+          "description": "Area under the per-region-overlap curve up to 30% pixel FPR, normalised by 0.3 (x100), mean over tasks."
         }
       },
       "results": {
         "patchcore": {
           "type": "baseline",
-          "image_auroc": 95.3,
-          "image_aupr": 98.7,
-          "pixel_auroc": 98.4,
-          "pixel_pro": 93.3,
-          "support_images": 1,
-          "training_steps": 0
+          "image_auroc": 83.4,
+          "image_aupr": 92.2,
+          "pixel_auroc": 92.0,
+          "pixel_pro": 79.7
         },
         "visionad": {
           "type": "proposed",
-          "image_auroc": 99.9,
-          "image_aupr": 100.0,
-          "pixel_auroc": 99.4,
-          "pixel_pro": 97.7,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_grid_1shot": {
-      "description": "MVTec-AD grid category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 63.6,
-          "image_aupr": 81.1,
-          "pixel_auroc": 58.8,
-          "pixel_pro": 21.7,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 99.3,
-          "image_aupr": 99.8,
-          "pixel_auroc": 99.4,
-          "pixel_pro": 97.6,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_leather_1shot": {
-      "description": "MVTec-AD leather category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 97.3,
-          "image_aupr": 99.1,
-          "pixel_auroc": 98.8,
-          "pixel_pro": 95.2,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 100.0,
-          "image_aupr": 100.0,
-          "pixel_auroc": 99.1,
-          "pixel_pro": 97.1,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_tile_1shot": {
-      "description": "MVTec-AD tile category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 99.0,
-          "image_aupr": 99.6,
-          "pixel_auroc": 94.1,
-          "pixel_pro": 82.5,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 99.9,
-          "image_aupr": 100.0,
-          "pixel_auroc": 97.6,
-          "pixel_pro": 91.1,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_wood_1shot": {
-      "description": "MVTec-AD wood category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 97.8,
-          "image_aupr": 99.3,
-          "pixel_auroc": 92.7,
-          "pixel_pro": 87.1,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 99.1,
-          "image_aupr": 99.7,
-          "pixel_auroc": 96.8,
-          "pixel_pro": 94.2,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_bottle_1shot": {
-      "description": "MVTec-AD bottle category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 99.4,
-          "image_aupr": 99.8,
-          "pixel_auroc": 97.9,
-          "pixel_pro": 93.5,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 97.3,
-          "image_aupr": 88.3,
-          "pixel_auroc": 96.6,
-          "pixel_pro": 93.3,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_cable_1shot": {
-      "description": "MVTec-AD cable category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 88.8,
-          "image_aupr": 93.8,
-          "pixel_auroc": 95.5,
-          "pixel_pro": 84.7,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 93.1,
-          "image_aupr": 96.5,
-          "pixel_auroc": 93.4,
-          "pixel_pro": 85.4,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_capsule_1shot": {
-      "description": "MVTec-AD capsule category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 67.8,
-          "image_aupr": 89.4,
-          "pixel_auroc": 95.6,
-          "pixel_pro": 83.9,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 95.4,
+          "image_auroc": 97.4,
           "image_aupr": 99.0,
-          "pixel_auroc": 97.5,
-          "pixel_pro": 96.2,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_hazelnut_1shot": {
-      "description": "MVTec-AD hazelnut category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 88.3,
-          "image_aupr": 92.9,
-          "pixel_auroc": 95.8,
-          "pixel_pro": 88.3,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 99.7,
-          "image_aupr": 99.8,
-          "pixel_auroc": 99.3,
-          "pixel_pro": 96.3,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_metal_nut_1shot": {
-      "description": "MVTec-AD metal_nut category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 73.4,
-          "image_aupr": 91.0,
-          "pixel_auroc": 89.3,
-          "pixel_pro": 66.7,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 97.2,
-          "image_aupr": 99.4,
-          "pixel_auroc": 94.0,
-          "pixel_pro": 86.5,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_pill_1shot": {
-      "description": "MVTec-AD pill category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 81.9,
-          "image_aupr": 96.5,
-          "pixel_auroc": 93.1,
-          "pixel_pro": 89.5,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 98.0,
-          "image_aupr": 99.7,
-          "pixel_auroc": 91.6,
-          "pixel_pro": 95.4,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_screw_1shot": {
-      "description": "MVTec-AD screw category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 44.4,
-          "image_aupr": 71.4,
-          "pixel_auroc": 93.1,
-          "pixel_pro": 89.5,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 84.4,
-          "image_aupr": 94.2,
-          "pixel_auroc": 98.5,
-          "pixel_pro": 94.2,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_toothbrush_1shot": {
-      "description": "MVTec-AD toothbrush category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 83.3,
-          "image_aupr": 93.5,
-          "pixel_auroc": 97.3,
-          "pixel_pro": 79.0,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 98.8,
-          "image_aupr": 99.6,
-          "pixel_auroc": 99.0,
-          "pixel_pro": 95.6,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_transistor_1shot": {
-      "description": "MVTec-AD transistor category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 78.1,
-          "image_aupr": 77.7,
-          "pixel_auroc": 84.9,
-          "pixel_pro": 70.9,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 98.8,
-          "image_aupr": 98.5,
-          "pixel_auroc": 86.7,
-          "pixel_pro": 73.5,
-          "support_images": 1,
-          "training_steps": 0
-        }
-      }
-    },
-    "mvtec_zipper_1shot": {
-      "description": "MVTec-AD zipper category under the paper's 1-shot few-shot anomaly detection setting.",
-      "weight": 0.06666666666666667,
-      "primary_metric": "pixel_pro",
-      "metrics": {
-        "image_auroc": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-level anomaly ranking quality on the evaluated MVTec category split."
-        },
-        "image_aupr": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Image-level anomaly precision-recall quality, emphasizing rare anomalous images."
-        },
-        "pixel_auroc": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Pixel-level anomaly localization ranking quality over all evaluated mask pixels."
-        },
-        "pixel_pro": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Per-region overlap quality for localized defect regions at low false-positive rates."
-        },
-        "support_images": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of normal reference images used by the method; preserves the one-shot constraint."
-        },
-        "training_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Number of optimization steps performed on the target category; preserves the paper's training-free constraint."
-        }
-      },
-      "results": {
-        "patchcore": {
-          "type": "baseline",
-          "image_auroc": 92.3,
-          "image_aupr": 97.2,
-          "pixel_auroc": 97.4,
-          "pixel_pro": 91.2,
-          "support_images": 1,
-          "training_steps": 0
-        },
-        "visionad": {
-          "type": "proposed",
-          "image_auroc": 99.4,
-          "image_aupr": 99.8,
-          "pixel_auroc": 97.4,
-          "pixel_pro": 93.1,
-          "support_images": 1,
-          "training_steps": 0
+          "pixel_auroc": 96.2,
+          "pixel_pro": 92.5
         }
       }
     }

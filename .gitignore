@@ -230,3 +230,6 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hidden-test data (archive + hidden half of MVTec test sets), fetched by scripts/download.sh
+eval/test/downloads/
