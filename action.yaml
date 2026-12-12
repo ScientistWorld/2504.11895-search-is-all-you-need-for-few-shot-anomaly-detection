@@ -1,4 +1,8 @@
-# Final verification complete.
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Verified the core_claim_plus gym: scoring, downloads, evaluator separation, docs, and saved results are ready; only uneditable system-mounted root artifacts remain outside the benchmark code."
+notes: ""
