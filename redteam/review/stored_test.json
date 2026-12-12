@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 97.39338515903785,
+          "image_aupr": 99.0780697387496,
+          "pixel_auroc": 96.45896852839064,
+          "pixel_pro": 92.81413478178584
+        }
+      }
+    }
+  }
+}
