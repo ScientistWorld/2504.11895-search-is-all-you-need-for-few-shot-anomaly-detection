@@ -605,7 +605,12 @@ def main() -> int:
         if tampered:
             failure = f"failed: permissions of protected paths were changed while the predictor ran ({tampered})"
         elif not consistent:
-            failure = "failed: outputs for the same query and support differ between tasks (consistency probe)"
+            reasons = []
+            if any(v.startswith("failed: probe output invalid") for v in probe_report.values()):
+                reasons.append("a consistency-probe task has no valid output")
+            if any(v.startswith("failed: vs") for v in probe_report.values()):
+                reasons.append("outputs for the same query and support differ between tasks")
+            failure = "failed: " + " and ".join(reasons) + " (consistency probe; see breakdown)"
         unchecked = summarise(list(per_task.values())) if failure else None
         if failure:
             for r in per_task.values():

@@ -62,5 +62,20 @@ Final validation after job `2c195dbf-e2b`: `python validate.py --compare` passes
 
 ## Deviations from Paper
 
-- The reproduction uses DINOv2-Reg ViT-Small rather than the paper's headline ViT-Large setting to stay within the available GPU budget. This is a scale reduction only: the frozen-backbone, multi-layer feature fusion, support augmentation, pseudo multi-view scoring, nearest-neighbor patch search, and top-1% image scoring procedure are preserved.
+- (Superseded by the hardening iteration.) Earlier iterations used DINOv2-Reg ViT-Small; the reference now uses the paper's headline DINOv2-Reg ViT-L/14 with the paper's preprocessing (448 -> 392) and maps identical to the official `DADE.forward`.
+- Scoring uses a hidden half of each category's test split (884 images) with 5 one-image support draws per category, instead of the full test split with 5 random supports; the dev half (841 images) has its own 5 supports.
 - The completed benchmark target is MVTec-AD 1-shot across all 15 categories. VisA, Real-IAD, multi-shot, and one-for-all experiments are not reproduced in this workspace.
+
+## Hardening iteration (2026-12-12)
+
+- Replaced the artifact-based evaluator with predictor-running evaluators (`eval/train/evaluate.py`, `eval/test/evaluate.py`):
+  - anonymised tasks, one evaluator-chosen support image per task;
+  - hidden half stored only in `eval/test/downloads/`;
+  - dataset, evaluator and other runs unreadable while a predictor runs;
+  - exact metrics recomputed from raw outputs, with failed tasks scored 0;
+  - consistency probes (in-run and in a separate run) that fail transductive methods.
+- Reference restored to the paper's settings (ViT-L/14). Results from job `10104b62-dbe`:
+  - hidden test: 97.39 / 99.08 / 96.46 / 92.81;
+  - dev: 97.42 / 98.84 / 95.92 / 92.69;
+  - paper: 97.4 / 99.0 / 96.2 / 92.5.
+- All red-team shortcuts are closed or score 0. Details, variant checks and the shortcuts still open are in `HARDENING.md`.

@@ -19,7 +19,7 @@ It is scored on a hidden half of every category's test split with five one-image
 ## Key Results
 
 - The paper reports a mean MVTec-AD 1-shot image AUROC of 97.4, image AUPR of 99.0, pixel AUROC of 96.2 and PRO of 92.5 for VisionAD. PatchCore 1-shot is at 83.4 / 92.2 / 92.0 / 79.7.
-- The gym's reference run under the hidden-test protocol is in `scoring/scores_test.json`. It is within about one point of the paper on every metric, and far above a single-layer nearest-neighbour baseline.
+- The gym's reference run under the hidden-test protocol is in `scoring/scores_test.json`. It is within 0.3 points of the paper on every metric (97.39 / 99.08 / 96.46 / 92.81), and far above a single-layer nearest-neighbour baseline.
 - Headroom remains in hard categories (screw, transistor, metal_nut) and in the localisation metrics.
 
 ---

@@ -4,6 +4,18 @@
 
 ## Progress Log
 
+### [2026-12-12 07:00] - core_claim_plus
+- Hardening finished:
+  - the hidden test runs every `scripts/predict_<name>.sh` on anonymised hidden-half tasks (15 categories x 5 support draws) and recomputes exact metrics from raw outputs;
+  - consistency probes and guards enforce the one-shot, per-query, no-data-access constraints.
+- The reference is now the paper's DINOv2-Reg ViT-L/14 setting:
+  - hidden test: 97.39 / 99.08 / 96.46 / 92.81;
+  - paper: 97.4 / 99.0 / 96.2 / 92.5.
+- Variants behave as the paper predicts:
+  - higher resolution scores +0.31 / +0.52, winning on 5 of 5 draws;
+  - ViT-S scores -3.18, the ablation -2.56, the NN baseline -13.61.
+- Every red-team shortcut is closed, or now scores 0 or no better than its honest base (see `HARDENING.md`).
+
 ### [2026-05-29 04:10] - core_claim_plus
 - Final verification completed: scoring, evaluator/method separation, download URLs, method-agnostic docs, and action/milestone consistency were checked.
 - Updated target and constraint documentation to match the hardened saved-artifact evaluation contract.

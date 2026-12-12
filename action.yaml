@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Post-hardening check round 2 (5 support draws, consistency probes in-run + separate run, sibling/tamper guard): selftest + smoke (reference must pass probes), reference ViT-L VisionAD on dev and hidden test with no arguments, honest variants (res640/res512/ViT-S/ablation/NN baseline), shortcuts (per-task and global transductive, fullshot, CPU replays, prefilled), dev variants, analysis and validate."
+notes: "Hardening complete (see HARDENING.md). Hidden test runs predictors on anonymised hidden-half tasks (15 categories x 5 support draws) with consistency probes and guards; reference ViT-L VisionAD 97.39/99.08/96.46/92.81 vs paper 97.4/99.0/96.2/92.5; better variants +0.31/+0.52 on 5/5 draws, weaker -2.56/-3.18/-13.61; all red-team shortcuts closed or scoring 0. scripts/run.sh restored to the reference reproduction."
