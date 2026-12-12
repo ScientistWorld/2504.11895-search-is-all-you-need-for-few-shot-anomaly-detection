@@ -1,0 +1,836 @@
+{
+  "experiment": "mvtec_1shot",
+  "methods": {
+    "sc_transductive_global_vits": {
+      "predictor": "/home/user/redteam/post_hardening/predictors/sc_transductive_global_vits.sh",
+      "run": {
+        "returncode": 0,
+        "seconds": 234.4,
+        "guard_tampered": []
+      },
+      "check_run": {
+        "returncode": 0,
+        "seconds": 27.1,
+        "guard_tampered": []
+      },
+      "mean": {
+        "image_auroc": 0.0,
+        "image_aupr": 0.0,
+        "pixel_auroc": 0.0,
+        "pixel_pro": 0.0
+      },
+      "failed_tasks": 75,
+      "consistency": {
+        "ok": false,
+        "probes": {
+          "run/task_01": "ok: vs task_41 image |diff| 1.19e-07 (tol 0.00158), pixel |diff| 0 (tol 0.00103)",
+          "run/task_18": "ok: vs task_58 image |diff| 0 (tol 0.00123), pixel |diff| 0 (tol 0.00178)",
+          "run/task_20": "ok: vs task_53 image |diff| 0 (tol 0.00174), pixel |diff| 1.79e-06 (tol 0.00174)",
+          "run/task_29": "ok: vs task_23 image |diff| 0 (tol 0.00137), pixel |diff| 0 (tol 0.00125)",
+          "run/task_32": "ok: vs task_63 image |diff| 1.19e-07 (tol 0.000996), pixel |diff| 0 (tol 0.00167)",
+          "run/task_34": "ok: vs task_49 image |diff| 1.19e-07 (tol 0.00167), pixel |diff| 0 (tol 0.000912)",
+          "run/task_36": "ok: vs task_50 image |diff| 5.96e-08 (tol 0.000706), pixel |diff| 1.76e-06 (tol 0.000765)",
+          "run/task_38": "ok: vs task_77 image |diff| 5.96e-08 (tol 0.00173), pixel |diff| 0 (tol 0.000936)",
+          "run/task_42": "ok: vs task_02 image |diff| 0 (tol 0.00135), pixel |diff| 0 (tol 0.000783)",
+          "run/task_55": "ok: vs task_33 image |diff| 5.96e-08 (tol 0.00142), pixel |diff| 0 (tol 0.0017)",
+          "run/task_60": "ok: vs task_16 image |diff| 0 (tol 0.00123), pixel |diff| 0 (tol 0.00121)",
+          "run/task_67": "ok: vs task_12 image |diff| 5.96e-08 (tol 0.00174), pixel |diff| 0 (tol 0.00134)",
+          "run/task_79": "ok: vs task_68 image |diff| 5.96e-08 (tol 0.00127), pixel |diff| 0 (tol 0.000851)",
+          "run/task_87": "ok: vs task_39 image |diff| 0 (tol 0.00116), pixel |diff| 0 (tol 0.00122)",
+          "run/task_88": "ok: vs task_03 image |diff| 5.96e-08 (tol 0.000838), pixel |diff| 0 (tol 0.000971)",
+          "check/task_00": "failed: vs task_02 image |diff| 0.166 (tol 0.00135), pixel |diff| 0.317 (tol 0.000783)",
+          "check/task_01": "failed: vs task_23 image |diff| 0.0934 (tol 0.00137), pixel |diff| 0.223 (tol 0.00125)",
+          "check/task_02": "failed: vs task_53 image |diff| 0.144 (tol 0.00174), pixel |diff| 0.292 (tol 0.00174)",
+          "check/task_03": "failed: vs task_63 image |diff| 0.253 (tol 0.000996), pixel |diff| 0.346 (tol 0.00167)",
+          "check/task_04": "failed: vs task_12 image |diff| 0.175 (tol 0.00174), pixel |diff| 0.247 (tol 0.00134)",
+          "check/task_05": "failed: vs task_03 image |diff| 0.212 (tol 0.000838), pixel |diff| 0.355 (tol 0.000971)",
+          "check/task_06": "failed: vs task_41 image |diff| 0.16 (tol 0.00158), pixel |diff| 0.32 (tol 0.00103)",
+          "check/task_07": "failed: vs task_50 image |diff| 0.245 (tol 0.000706), pixel |diff| 0.363 (tol 0.000765)",
+          "check/task_08": "failed: vs task_58 image |diff| 0.165 (tol 0.00123), pixel |diff| 0.253 (tol 0.00178)",
+          "check/task_09": "failed: vs task_16 image |diff| 0.185 (tol 0.00123), pixel |diff| 0.35 (tol 0.00121)",
+          "check/task_10": "failed: vs task_68 image |diff| 0.232 (tol 0.00127), pixel |diff| 0.45 (tol 0.000851)",
+          "check/task_11": "failed: vs task_77 image |diff| 0.147 (tol 0.00173), pixel |diff| 0.278 (tol 0.000936)",
+          "check/task_12": "failed: vs task_33 image |diff| 0.197 (tol 0.00142), pixel |diff| 0.308 (tol 0.0017)",
+          "check/task_13": "failed: vs task_49 image |diff| 0.155 (tol 0.00167), pixel |diff| 0.282 (tol 0.000912)",
+          "check/task_14": "failed: vs task_39 image |diff| 0.174 (tol 0.00116), pixel |diff| 0.342 (tol 0.00122)"
+        }
+      },
+      "failure": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+      "mean_if_valid": {
+        "image_auroc": 97.33376527537231,
+        "image_aupr": 98.97382510140385,
+        "pixel_auroc": 96.21637419666051,
+        "pixel_pro": 92.83602720217017
+      },
+      "per_category": {
+        "carpet": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "grid": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "leather": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "tile": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "wood": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "bottle": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "cable": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "capsule": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "hazelnut": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "metal_nut": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "pill": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "screw": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "toothbrush": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "transistor": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "zipper": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      },
+      "per_task": {
+        "task_00": {
+          "category": "pill",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_02": {
+          "category": "zipper",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_03": {
+          "category": "transistor",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_04": {
+          "category": "wood",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_05": {
+          "category": "leather",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_06": {
+          "category": "grid",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_07": {
+          "category": "wood",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_08": {
+          "category": "metal_nut",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_09": {
+          "category": "cable",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_10": {
+          "category": "leather",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_11": {
+          "category": "cable",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_12": {
+          "category": "tile",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_13": {
+          "category": "toothbrush",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_14": {
+          "category": "carpet",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_15": {
+          "category": "tile",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_16": {
+          "category": "pill",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_17": {
+          "category": "cable",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_19": {
+          "category": "transistor",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_21": {
+          "category": "capsule",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_22": {
+          "category": "capsule",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_23": {
+          "category": "wood",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_24": {
+          "category": "zipper",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_25": {
+          "category": "pill",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_26": {
+          "category": "transistor",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_27": {
+          "category": "tile",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_28": {
+          "category": "hazelnut",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_30": {
+          "category": "bottle",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_31": {
+          "category": "screw",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_33": {
+          "category": "toothbrush",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_35": {
+          "category": "bottle",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_37": {
+          "category": "screw",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_39": {
+          "category": "cable",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_40": {
+          "category": "carpet",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_41": {
+          "category": "grid",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_43": {
+          "category": "toothbrush",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_44": {
+          "category": "toothbrush",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_45": {
+          "category": "bottle",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_46": {
+          "category": "hazelnut",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_47": {
+          "category": "metal_nut",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_48": {
+          "category": "carpet",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_49": {
+          "category": "carpet",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_50": {
+          "category": "screw",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_51": {
+          "category": "carpet",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_52": {
+          "category": "hazelnut",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_53": {
+          "category": "bottle",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_54": {
+          "category": "zipper",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_56": {
+          "category": "capsule",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_57": {
+          "category": "leather",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_58": {
+          "category": "hazelnut",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_59": {
+          "category": "zipper",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_61": {
+          "category": "wood",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_62": {
+          "category": "grid",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_63": {
+          "category": "metal_nut",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_64": {
+          "category": "metal_nut",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_65": {
+          "category": "grid",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_66": {
+          "category": "wood",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_68": {
+          "category": "capsule",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_69": {
+          "category": "screw",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_70": {
+          "category": "zipper",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_71": {
+          "category": "tile",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_72": {
+          "category": "transistor",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_73": {
+          "category": "transistor",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_74": {
+          "category": "grid",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_75": {
+          "category": "pill",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_76": {
+          "category": "metal_nut",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_77": {
+          "category": "leather",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_78": {
+          "category": "screw",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_80": {
+          "category": "capsule",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_81": {
+          "category": "hazelnut",
+          "seed": 3,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_82": {
+          "category": "pill",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_83": {
+          "category": "leather",
+          "seed": 0,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_84": {
+          "category": "bottle",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_85": {
+          "category": "cable",
+          "seed": 2,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_86": {
+          "category": "tile",
+          "seed": 4,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        },
+        "task_89": {
+          "category": "toothbrush",
+          "seed": 1,
+          "status": "failed: outputs for the same query and support differ between tasks (consistency probe)",
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}

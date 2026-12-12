@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "ablation_ff": {
+          "image_auroc": 96.0891696749074,
+          "image_aupr": 98.27638482035167,
+          "pixel_auroc": 95.57876521260563,
+          "pixel_pro": 91.56685370777544
+        }
+      }
+    }
+  }
+}

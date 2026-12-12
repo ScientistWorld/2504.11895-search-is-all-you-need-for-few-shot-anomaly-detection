@@ -1,0 +1,21 @@
+[eval_test] predictors: ['visionad']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running visionad: bash /home/user/scripts/predict_visionad.sh /home/user/tmp/eval_test/visionad/tasks/tasks.json /home/user/tmp/eval_test/visionad/outputs
+[eval_test] visionad (main run) exited with 0 after 180.2 s
+[eval_test] running visionad: bash /home/user/scripts/predict_visionad.sh /home/user/tmp/eval_test/visionad/check_tasks/tasks.json /home/user/tmp/eval_test/visionad/check_outputs
+[eval_test] visionad (check_run) exited with 0 after 42.8 s
+[eval_test] visionad: image_auroc=97.39, image_aupr=99.08, pixel_auroc=96.46, pixel_pro=92.81 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 97.39338515903785,
+          "image_aupr": 99.0780697387496,
+          "pixel_auroc": 96.45896852839064,
+          "pixel_pro": 92.81413478178584
+        }
+      }
+    }
+  }
+}

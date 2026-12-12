@@ -1,0 +1,17 @@
+[eval_train] predictors: ['visionad']
+[eval_train] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 841 dev queries
+[eval_train] visionad: image_auroc=97.42, image_aupr=98.84, pixel_auroc=95.92, pixel_pro=92.69 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "visionad": {
+          "image_auroc": 97.42412659549156,
+          "image_aupr": 98.8392639782512,
+          "pixel_auroc": 95.92095797321772,
+          "pixel_pro": 92.68948122007644
+        }
+      }
+    }
+  }
+}

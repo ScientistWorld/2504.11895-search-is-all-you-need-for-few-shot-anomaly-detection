@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "better_res640": {
+          "image_auroc": 97.33339580834478,
+          "image_aupr": 98.67922287742782,
+          "pixel_auroc": 96.00855842578316,
+          "pixel_pro": 93.11287146536667
+        }
+      }
+    }
+  }
+}

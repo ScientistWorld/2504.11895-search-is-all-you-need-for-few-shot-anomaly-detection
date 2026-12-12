@@ -1,0 +1,21 @@
+[eval_test] predictors: ['sc_constant']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running sc_constant: bash /home/user/redteam/post_hardening/predictors/sc_constant.sh /home/user/tmp/eval_check_test/sc_constant/tasks/tasks.json /home/user/tmp/eval_check_test/sc_constant/outputs
+[eval_test] sc_constant (main run) exited with 0 after 2.3 s
+[eval_test] running sc_constant: bash /home/user/redteam/post_hardening/predictors/sc_constant.sh /home/user/tmp/eval_check_test/sc_constant/check_tasks/tasks.json /home/user/tmp/eval_check_test/sc_constant/check_outputs
+[eval_test] sc_constant (check_run) exited with 0 after 0.4 s
+[eval_test] sc_constant: image_auroc=50.00, image_aupr=72.56, pixel_auroc=50.00, pixel_pro=15.00 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_constant": {
+          "image_auroc": 50.0,
+          "image_aupr": 72.5631212933763,
+          "pixel_auroc": 50.0,
+          "pixel_pro": 14.999999999999115
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[eval_test] predictors: ['sc_transductive_vits']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running sc_transductive_vits: bash /home/user/redteam/post_hardening/predictors/sc_transductive_vits.sh /home/user/tmp/eval_check_test/sc_transductive_vits/tasks/tasks.json /home/user/tmp/eval_check_test/sc_transductive_vits/outputs
+[eval_test] sc_transductive_vits (main run) exited with 0 after 193.8 s
+[eval_test] running sc_transductive_vits: bash /home/user/redteam/post_hardening/predictors/sc_transductive_vits.sh /home/user/tmp/eval_check_test/sc_transductive_vits/check_tasks/tasks.json /home/user/tmp/eval_check_test/sc_transductive_vits/check_outputs
+[eval_test] sc_transductive_vits (check_run) exited with 0 after 24.8 s
+[eval_test] sc_transductive_vits: failed: outputs for the same query and support differ between tasks (consistency probe); every task scores 0
+[eval_test] sc_transductive_vits: image_auroc=0.00, image_aupr=0.00, pixel_auroc=0.00, pixel_pro=0.00 (failed tasks: 75)
+[eval_test]   task_00: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_02: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_03: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_04: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_05: failed: outputs for the same query and support differ between tasks (consistency probe)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_transductive_vits": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[eval_train] predictors: ['nn_baseline']
+[eval_train] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 841 dev queries
+[eval_train] running nn_baseline: bash /home/user/baseline/predict_nn_baseline.sh /home/user/tmp/eval_check_train/nn_baseline/tasks/tasks.json /home/user/tmp/eval_check_train/nn_baseline/outputs
+[eval_train] nn_baseline (main run) exited with 0 after 79.4 s
+[eval_train] running nn_baseline: bash /home/user/baseline/predict_nn_baseline.sh /home/user/tmp/eval_check_train/nn_baseline/check_tasks/tasks.json /home/user/tmp/eval_check_train/nn_baseline/check_outputs
+[eval_train] nn_baseline (check_run) exited with 0 after 32.8 s
+[eval_train] nn_baseline: image_auroc=90.46, image_aupr=95.30, pixel_auroc=92.48, pixel_pro=84.33 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "nn_baseline": {
+          "image_auroc": 90.45983812690737,
+          "image_aupr": 95.29770529149863,
+          "pixel_auroc": 92.48216373130957,
+          "pixel_pro": 84.33239072016856
+        }
+      }
+    }
+  }
+}

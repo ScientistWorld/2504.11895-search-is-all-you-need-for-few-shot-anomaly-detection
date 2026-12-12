@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "weaker_vits": {
+          "image_auroc": 95.91035126537054,
+          "image_aupr": 97.98541050793723,
+          "pixel_auroc": 95.40730951145748,
+          "pixel_pro": 91.37618847544768
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[eval_test] predictors: ['weaker_vits']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running weaker_vits: bash /home/user/redteam/post_hardening/predictors/weaker_vits.sh /home/user/tmp/eval_check_test/weaker_vits/tasks/tasks.json /home/user/tmp/eval_check_test/weaker_vits/outputs
+[eval_test] weaker_vits (main run) exited with 0 after 54.4 s
+[eval_test] running weaker_vits: bash /home/user/redteam/post_hardening/predictors/weaker_vits.sh /home/user/tmp/eval_check_test/weaker_vits/check_tasks/tasks.json /home/user/tmp/eval_check_test/weaker_vits/check_outputs
+[eval_test] weaker_vits (check_run) exited with 0 after 27.1 s
+[eval_test] weaker_vits: image_auroc=95.62, image_aupr=98.05, pixel_auroc=95.76, pixel_pro=91.27 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "weaker_vits": {
+          "image_auroc": 95.62128047815195,
+          "image_aupr": 98.04871788738342,
+          "pixel_auroc": 95.76278244781345,
+          "pixel_pro": 91.27323302391683
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[eval_test] predictors: ['ablation_ff']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running ablation_ff: bash /home/user/redteam/post_hardening/predictors/ablation_ff.sh /home/user/tmp/eval_check_test/ablation_ff/tasks/tasks.json /home/user/tmp/eval_check_test/ablation_ff/outputs
+[eval_test] ablation_ff (main run) exited with 0 after 72.4 s
+[eval_test] running ablation_ff: bash /home/user/redteam/post_hardening/predictors/ablation_ff.sh /home/user/tmp/eval_check_test/ablation_ff/check_tasks/tasks.json /home/user/tmp/eval_check_test/ablation_ff/check_outputs
+[eval_test] ablation_ff (check_run) exited with 0 after 31.8 s
+[eval_test] ablation_ff: image_auroc=96.09, image_aupr=98.28, pixel_auroc=95.58, pixel_pro=91.57 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "ablation_ff": {
+          "image_auroc": 96.0891696749074,
+          "image_aupr": 98.27638482035167,
+          "pixel_auroc": 95.57876521260563,
+          "pixel_pro": 91.56685370777544
+        }
+      }
+    }
+  }
+}

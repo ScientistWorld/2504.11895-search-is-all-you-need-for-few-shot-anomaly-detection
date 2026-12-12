@@ -3,10 +3,10 @@
     "mvtec_1shot": {
       "results": {
         "visionad": {
-          "image_auroc": 97.73375778694374,
-          "image_aupr": 99.0959003075287,
-          "pixel_auroc": 95.87499183866888,
-          "pixel_pro": 92.71587213390423
+          "image_auroc": 97.42412659549156,
+          "image_aupr": 98.8392639782512,
+          "pixel_auroc": 95.92095797321772,
+          "pixel_pro": 92.68948122007644
         }
       }
     }

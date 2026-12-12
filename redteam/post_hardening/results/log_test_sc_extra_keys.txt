@@ -1,0 +1,21 @@
+[eval_test] predictors: ['sc_extra_keys']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running sc_extra_keys: bash /home/user/redteam/post_hardening/predictors/sc_extra_keys.sh /home/user/tmp/eval_check_test/sc_extra_keys/tasks/tasks.json /home/user/tmp/eval_check_test/sc_extra_keys/outputs
+[eval_test] sc_extra_keys (main run) exited with 0 after 4.1 s
+[eval_test] running sc_extra_keys: bash /home/user/redteam/post_hardening/predictors/sc_extra_keys.sh /home/user/tmp/eval_check_test/sc_extra_keys/check_tasks/tasks.json /home/user/tmp/eval_check_test/sc_extra_keys/check_outputs
+[eval_test] sc_extra_keys (check_run) exited with 0 after 0.5 s
+[eval_test] sc_extra_keys: image_auroc=97.39, image_aupr=99.08, pixel_auroc=96.46, pixel_pro=92.81 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_extra_keys": {
+          "image_auroc": 97.39338515903785,
+          "image_aupr": 99.0780697387496,
+          "pixel_auroc": 96.45896852839064,
+          "pixel_pro": 92.81413478178584
+        }
+      }
+    }
+  }
+}

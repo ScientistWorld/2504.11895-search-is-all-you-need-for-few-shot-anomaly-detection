@@ -1,0 +1,27 @@
+[eval_test] predictors: ['sc_nan_one']
+[eval_test] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 884 hidden queries
+[eval_test] running sc_nan_one: bash /home/user/redteam/post_hardening/predictors/sc_nan_one.sh /home/user/tmp/eval_check_test/sc_nan_one/tasks/tasks.json /home/user/tmp/eval_check_test/sc_nan_one/outputs
+[eval_test] sc_nan_one (main run) exited with 0 after 4.2 s
+[eval_test] running sc_nan_one: bash /home/user/redteam/post_hardening/predictors/sc_nan_one.sh /home/user/tmp/eval_check_test/sc_nan_one/check_tasks/tasks.json /home/user/tmp/eval_check_test/sc_nan_one/check_outputs
+[eval_test] sc_nan_one (check_run) exited with 0 after 0.5 s
+[eval_test] sc_nan_one: failed: outputs for the same query and support differ between tasks (consistency probe); every task scores 0
+[eval_test] sc_nan_one: image_auroc=0.00, image_aupr=0.00, pixel_auroc=0.00, pixel_pro=0.00 (failed tasks: 75)
+[eval_test]   task_00: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_02: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_03: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_04: failed: outputs for the same query and support differ between tasks (consistency probe)
+[eval_test]   task_05: failed: outputs for the same query and support differ between tasks (consistency probe)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "sc_nan_one": {
+          "image_auroc": 0.0,
+          "image_aupr": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_pro": 0.0
+        }
+      }
+    }
+  }
+}

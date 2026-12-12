@@ -1,0 +1,21 @@
+[eval_train] predictors: ['better_res640']
+[eval_train] 75 scored tasks + 15 probes (+ 15 in a separate run) over 15 categories, 841 dev queries
+[eval_train] running better_res640: bash /home/user/redteam/post_hardening/predictors/better_res640.sh /home/user/tmp/eval_check_train/better_res640/tasks/tasks.json /home/user/tmp/eval_check_train/better_res640/outputs
+[eval_train] better_res640 (main run) exited with 0 after 411.7 s
+[eval_train] running better_res640: bash /home/user/redteam/post_hardening/predictors/better_res640.sh /home/user/tmp/eval_check_train/better_res640/check_tasks/tasks.json /home/user/tmp/eval_check_train/better_res640/check_outputs
+[eval_train] better_res640 (check_run) exited with 0 after 65.5 s
+[eval_train] better_res640: image_auroc=97.33, image_aupr=98.68, pixel_auroc=96.01, pixel_pro=93.11 (failed tasks: 0)
+{
+  "experiments": {
+    "mvtec_1shot": {
+      "results": {
+        "better_res640": {
+          "image_auroc": 97.33339580834478,
+          "image_aupr": 98.67922287742782,
+          "pixel_auroc": 96.00855842578316,
+          "pixel_pro": 93.11287146536667
+        }
+      }
+    }
+  }
+}

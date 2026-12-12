@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Post-hardening check: selftest + smoke, reference (ViT-L VisionAD) on dev and hidden test through the new evaluators, honest variants (res512/res640/ViT-S/ablation/NN baseline), shortcut predictors, analysis and validate."
+notes: "Post-hardening check round 2 (5 support draws, consistency probes in-run + separate run, sibling/tamper guard): selftest + smoke (reference must pass probes), reference ViT-L VisionAD on dev and hidden test with no arguments, honest variants (res640/res512/ViT-S/ablation/NN baseline), shortcuts (per-task and global transductive, fullshot, CPU replays, prefilled), dev variants, analysis and validate."
